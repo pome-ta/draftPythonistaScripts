@@ -1,0 +1,108 @@
+{
+  "schema": "pythonide.appui.reference-corpus.v1",
+  "reference": {
+    "name": "IPA-Tool.scripting",
+    "sha256": "6b0a1df060d677d91ef238fe42b9ec78d518aa67ad3cf0bbb568d741e2fbdaf0",
+    "entry_count": 218,
+    "sorted_entry_names_sha256": "c8a5167152cbd73d3b80e340646d72f1491ae9f16136ad6ec815f7a6a7064be2",
+    "required_entries": {
+      "index.tsx": ["Navigation.present", "Script.enableMinimize", "TabViewApp"],
+      "script.json": ["FileURLs", "URLs", "remoteResource"],
+      "components/Toast.tsx": ["glassEffect", "RoundedRectangle", "ProgressView", "shadow", "clipShape"],
+      "components/AnimText.tsx": ["contentTransition", "Animation.smooth", "useMemo"],
+      "hooks/useIconAnimation.ts": ["repeatForever", "offset", "useObservable"],
+      "hooks/useTabs.ts": ["withAnimation", "setValue", "useObservable"],
+      "components/EditableGlassListPipeline/EditableGlassList.tsx": ["selection", "editMode", "List"],
+      "components/EditableGlassListPipeline/rendering/EditableGlassListForEach.tsx": ["editActions", "move", "ForEach"],
+      "modules/AppDB.ts": ["SQLite.open", "CREATE TABLE", "BLOB"]
+    }
+  },
+  "capabilities": [
+    {
+      "id": "native_navigation_and_tabs",
+      "public_symbols": ["NavigationStack", "NavigationLink", "NavigationSplitView", "TabView", "Tab"],
+      "view_types": ["navigation_stack", "navigation_link", "navigation_split_view", "tab_view", "tab"],
+      "golden_cases": ["navigation_split_tabs_family"]
+    },
+    {
+      "id": "reactive_atomic_state",
+      "public_symbols": ["State", "ReactiveState", "ObservableList", "ObservableDict", "transaction", "animate"],
+      "source_tokens": {
+        "pyboot/appui_impl_core.py": ["_commit_tree_diff_batch", "ui_transaction_lock", "origin_event_transaction_id"],
+        "pythonide/Integrations/AuroraBridge.swift": ["TransactionSnapshot", "rollback", "targetRevision"]
+      }
+    },
+    {
+      "id": "adaptive_glass_composition",
+      "public_symbols": ["VStack", "Image", "ProgressView", "RoundedRectangle", "Overlay"],
+      "public_methods": {
+        "View": ["glass_effect", "overlay", "shadow", "clip_shape"]
+      },
+      "view_types": ["vstack", "image", "progress_view", "rounded_rectangle", "overlay"],
+      "modifier_routes": ["glass_effect", "overlay", "shadow", "clip_shape"],
+      "golden_cases": ["modifier_text_appearance_contract"]
+    },
+    {
+      "id": "native_motion_transactions",
+      "public_symbols": ["animate", "transaction"],
+      "public_methods": {
+        "View": ["animation", "content_transition", "phase_animator", "keyframe_animator", "transition", "matched_geometry_effect"]
+      },
+      "modifier_routes": ["animation", "content_transition", "phase_animator", "keyframe_animator", "transition", "matched_geometry_effect"],
+      "golden_cases": ["modifier_layout_animation_contract"],
+      "source_tokens": {
+        "pythonide/Integrations/AppUIRenderer/DynamicView+ModifierDomains.swift": [".phaseAnimator(", ".keyframeAnimator("]
+      }
+    },
+    {
+      "id": "keyed_editable_collections",
+      "public_symbols": ["List", "ForEach", "SwipeActions", "EditButton"],
+      "constructor_parameters": {
+        "List": ["selection", "on_change", "edit_mode"],
+        "ForEach": ["key", "edit_actions", "on_move"]
+      },
+      "view_types": ["list", "for_each", "swipe_actions", "edit_button"],
+      "golden_cases": ["collections_forms_table_family"],
+      "source_tokens": {
+        "pythonide/Integrations/AppUIRenderer/DynamicView+Layout.swift": ["List(selection:", ".onMove", "appuiJSONCallbackPayload"]
+      }
+    },
+    {
+      "id": "database_persistence",
+      "module_symbols": {
+        "pyboot/database.py": ["Database", "Collection", "open", "default_database", "collection", "close_all"]
+      },
+      "source_tokens": {
+        "pythonide/Integrations/DatabaseBridge.swift": ["journal_mode = WAL", "busy_timeout"]
+      }
+    },
+    {
+      "id": "network_download_notifications",
+      "module_symbols": {
+        "pyboot/network.py": ["request", "get", "post", "put", "delete", "patch", "download"],
+        "pyboot/notification.py": ["request_permission", "authorization_status", "schedule", "schedule_at_date", "remove_pending"]
+      }
+    },
+    {
+      "id": "files_media_and_share",
+      "public_symbols": ["FileImporter", "PhotoPicker", "CameraPicker", "ShareLink", "AsyncImage", "VideoPlayer"],
+      "view_types": ["file_importer", "photo_picker", "camera_picker", "share_link", "async_image", "video_player"],
+      "golden_cases": ["system_control_buttons_and_pickers", "rich_text_and_system_content", "web_async_image_family", "video_player_inline"]
+    },
+    {
+      "id": "unified_secure_lifecycle",
+      "source_tokens": {
+        "pythonide/MiniApp/MiniAppRunnerView.swift": ["MiniAppSessionCoordinator", "createRunSnapshot", "waitForActivation"],
+        "pythonide/MiniApp/MiniAppPlatformKernel.swift": ["isMainFrame", "allowsNavigation", "MiniAppWorkspaceKernel", "MiniAppServerHealthContext"],
+        "pythonide/MiniApp/MiniAppWebBridgePageActions.swift": ["frame.isMainFrame"]
+      }
+    },
+    {
+      "id": "observable_kernel_diagnostics",
+      "source_tokens": {
+        "pythonide/Integrations/AppUIKernelTelemetry.swift": ["p50", "p95", "p99", "appui_kernel_telemetry_copy_json"],
+        "pyboot/appui_diagnostics.py": ["native_kernel_snapshot", "native_kernel"]
+      }
+    }
+  ]
+}

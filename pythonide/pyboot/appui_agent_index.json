@@ -1,0 +1,2823 @@
+{
+  "functions": {
+    "adaptive": {
+      "overloads": [
+        "def adaptive(minimum: float = 50, maximum: Optional[float] = None) -> Dict[str, Any]:"
+      ],
+      "signature": "def adaptive(minimum: float = 50, maximum: Optional[float] = None) -> Dict[str, Any]:",
+      "summary": "Adaptive grid column that fits as many items as possible above ``minimum``."
+    },
+    "animate": {
+      "overloads": [
+        "def animate(action: Callable[[], None], type: str = 'default', completion: Optional[Callable[..., None]] = None) -> None:"
+      ],
+      "signature": "def animate(action: Callable[[], None], type: str = 'default', completion: Optional[Callable[..., None]] = None) -> None:",
+      "summary": "Wrap state changes in an animation."
+    },
+    "auto_refresh": {
+      "overloads": [
+        "def auto_refresh(interval: float = 1.0) -> None:"
+      ],
+      "signature": "def auto_refresh(interval: float = 1.0) -> None:",
+      "summary": "Force periodic UI rebuilds for live-updating content (clocks, dashboards)."
+    },
+    "bind": {
+      "overloads": [
+        "def bind(state: Union[State, ReactiveState], field_name: str, *, parse: Optional[Callable[[Any], Any]] = None, format: Optional[Callable[[Any], Any]] = None, validate: Optional[Callable[[Any], bool]] = None, codec: Optional[ValueCodec] = None) -> Binding:"
+      ],
+      "signature": "def bind(state: Union[State, ReactiveState], field_name: str, *, parse: Optional[Callable[[Any], Any]] = None, format: Optional[Callable[[Any], Any]] = None, validate: Optional[Callable[[Any], bool]] = None, codec: Optional[ValueCodec] = None) -> Binding:",
+      "summary": "Create a stable two-way binding for interactive components."
+    },
+    "call_native": {
+      "overloads": [
+        "def call_native(function_name: str, **kwargs: Any) -> None:"
+      ],
+      "signature": "def call_native(function_name: str, **kwargs: Any) -> None:",
+      "summary": "Invoke a native iOS function via the Aurora command buffer."
+    },
+    "computed": {
+      "overloads": [
+        "def computed(state: Union[State, ReactiveState], depends_on: Sequence[str]) -> Callable:"
+      ],
+      "signature": "def computed(state: Union[State, ReactiveState], depends_on: Sequence[str]) -> Callable:",
+      "summary": "Decorator: declaration-stable cached value recomputed when deps change."
+    },
+    "custom_font": {
+      "overloads": [
+        "def custom_font(name: str, size: float = 17) -> str:"
+      ],
+      "signature": "def custom_font(name: str, size: float = 17) -> str:",
+      "summary": "Reference a custom font by PostScript name."
+    },
+    "dismiss": {
+      "overloads": [
+        "def dismiss() -> None:"
+      ],
+      "signature": "def dismiss() -> None:",
+      "summary": "Dismiss the current appui presentation."
+    },
+    "dismiss_all": {
+      "overloads": [
+        "def dismiss_all(*, state: Optional[Union[State, ReactiveState]] = None) -> bool:"
+      ],
+      "signature": "def dismiss_all(*, state: Optional[Union[State, ReactiveState]] = None) -> bool:",
+      "summary": "Dismiss every currently presented registered slot."
+    },
+    "dynamic": {
+      "overloads": [
+        "def dynamic(func: Callable[[], Any], value_type: str = 'auto') -> Any:"
+      ],
+      "signature": "def dynamic(func: Callable[[], Any], value_type: str = 'auto') -> Any:",
+      "summary": "Create a dependency-tracked dynamic AppUI slot value."
+    },
+    "effect": {
+      "overloads": [
+        "def effect(state: Union[State, ReactiveState], depends_on: Sequence[str]) -> Callable:"
+      ],
+      "signature": "def effect(state: Union[State, ReactiveState], depends_on: Sequence[str]) -> Callable:",
+      "summary": "Decorator: run a declaration-stable effect when deps change."
+    },
+    "fixed": {
+      "overloads": [
+        "def fixed(size: float) -> Dict[str, Any]:"
+      ],
+      "signature": "def fixed(size: float) -> Dict[str, Any]:",
+      "summary": "Fixed-width grid column."
+    },
+    "flexible": {
+      "overloads": [
+        "def flexible(minimum: float = 10, maximum: Optional[float] = None) -> Dict[str, Any]:"
+      ],
+      "signature": "def flexible(minimum: float = 10, maximum: Optional[float] = None) -> Dict[str, Any]:",
+      "summary": "Flexible grid column that grows to fill space."
+    },
+    "get_native_lib": {
+      "overloads": [
+        "def get_native_lib() -> Optional[ctypes.CDLL]:"
+      ],
+      "signature": "def get_native_lib() -> Optional[ctypes.CDLL]:",
+      "summary": "Return the ctypes handle to the Aurora native library, or ``None``."
+    },
+    "grid_item": {
+      "overloads": [
+        "def grid_item(type: str = 'flexible', minimum: Optional[float] = None, maximum: Optional[float] = None, count: Optional[int] = None, spacing: Optional[float] = None, alignment: str = 'center') -> Dict[str, Any]:"
+      ],
+      "signature": "def grid_item(type: str = 'flexible', minimum: Optional[float] = None, maximum: Optional[float] = None, count: Optional[int] = None, spacing: Optional[float] = None, alignment: str = 'center') -> Dict[str, Any]:",
+      "summary": "Create a grid column/row specification."
+    },
+    "preload": {
+      "overloads": [
+        "def preload() -> None:"
+      ],
+      "signature": "def preload() -> None:",
+      "summary": "Pre-initialize the native bridge to reduce first-run latency."
+    },
+    "presentation_dismiss": {
+      "overloads": [
+        "def presentation_dismiss(field_name: str, *, state: Optional[Union[State, ReactiveState]] = None) -> bool:"
+      ],
+      "signature": "def presentation_dismiss(field_name: str, *, state: Optional[Union[State, ReactiveState]] = None) -> bool:",
+      "summary": "Dismiss a registered presentation by its ``show_*`` state field."
+    },
+    "presentation_dismiss_all": {
+      "overloads": [
+        "def presentation_dismiss_all(*, state: Optional[Union[State, ReactiveState]] = None) -> bool:"
+      ],
+      "signature": "def presentation_dismiss_all(*, state: Optional[Union[State, ReactiveState]] = None) -> bool:",
+      "summary": "Dismiss every currently presented registered slot (alias: ``dismiss_all``)."
+    },
+    "presentation_present": {
+      "overloads": [
+        "def presentation_present(field_name: str, *, state: Optional[Union[State, ReactiveState]] = None, value: bool = True) -> bool:"
+      ],
+      "signature": "def presentation_present(field_name: str, *, state: Optional[Union[State, ReactiveState]] = None, value: bool = True) -> bool:",
+      "summary": "Present a registered sheet/alert by its ``show_*`` state field."
+    },
+    "run": {
+      "overloads": [
+        "def run(body_func: Optional[Union[Callable[[], View], Callable[[Union[State, ReactiveState, None]], View]]] = None, state: Optional[Union[State, ReactiveState]] = None, hot_reload: bool = False, presentation: Optional[str] = 'sheet', body: Optional[Union[Callable[[], View], Callable[[Union[State, ReactiveState, None]], View]]] = None) -> None:"
+      ],
+      "signature": "def run(body_func: Optional[Union[Callable[[], View], Callable[[Union[State, ReactiveState, None]], View]]] = None, state: Optional[Union[State, ReactiveState]] = None, hot_reload: bool = False, presentation: Optional[str] = 'sheet', body: Optional[Union[Callable[[], View], Callable[[Union[State, ReactiveState, None]], View]]] = None) -> None:",
+      "summary": "Start the UI event loop."
+    },
+    "runtime_features": {
+      "overloads": [
+        "def runtime_features() -> Dict[str, Any]:"
+      ],
+      "signature": "def runtime_features() -> Dict[str, Any]:",
+      "summary": "Return the negotiated AppUI Platform Kernel feature catalog."
+    },
+    "set_custom_prop": {
+      "overloads": [
+        "def set_custom_prop(view_or_handle: Any, prop_name: str, value: Any) -> None:"
+      ],
+      "signature": "def set_custom_prop(view_or_handle: Any, prop_name: str, value: Any) -> None:",
+      "summary": "Push an arbitrary property via Aurora binary UPDATE_PROPS."
+    },
+    "supports": {
+      "overloads": [
+        "def supports(feature: str) -> bool:"
+      ],
+      "signature": "def supports(feature: str) -> bool:",
+      "summary": "Return whether the current runtime advertises ``feature``."
+    },
+    "transaction": {
+      "overloads": [
+        "def transaction(action: None = None, *, animation: str = 'default', type: Optional[str] = None, duration: float = 0.0, delay: float = 0.0, response: float = 0.45, damping_fraction: float = 0.82, blend_duration: float = 0.0, completion: Optional[Callable[..., None]] = None) -> _AppUITransactionContext:",
+        "def transaction(action: Callable[[], Any], *, animation: str = 'default', type: Optional[str] = None, duration: float = 0.0, delay: float = 0.0, response: float = 0.45, damping_fraction: float = 0.82, blend_duration: float = 0.0, completion: Optional[Callable[..., None]] = None) -> Any:"
+      ],
+      "signature": "def transaction(action: Callable[[], Any], *, animation: str = 'default', type: Optional[str] = None, duration: float = 0.0, delay: float = 0.0, response: float = 0.45, damping_fraction: float = 0.82, blend_duration: float = 0.0, completion: Optional[Callable[..., None]] = None) -> Any:",
+      "summary": "Public appui.transaction function."
+    }
+  },
+  "modifiers": {
+    "accessibility_action": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the accessibility_action schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_action(self, action: Callable[[], Any], name: Optional[str] = None, kind: str = 'default') -> Self:",
+      "summary": "Register a native default, escape, magic-tap, or named action."
+    },
+    "accessibility_add_traits": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_add_traits schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_add_traits(self, *traits: Union[str, Sequence[str]]) -> Self:",
+      "summary": "Add native SwiftUI accessibility traits."
+    },
+    "accessibility_adjustable_action": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "hints": [
+        "Use the accessibility_adjustable_action schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_adjustable_action(self, action: Callable[[str], Any]) -> Self:",
+      "summary": "Handle native ``'increment'`` and ``'decrement'`` actions."
+    },
+    "accessibility_element": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_element schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_element(self, children: str = 'contain') -> Self:",
+      "summary": "Control child exposure: ``'contain'``, ``'combine'``, or ``'ignore'``."
+    },
+    "accessibility_heading": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_heading schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_heading(self, level: str = 'unspecified') -> Self:",
+      "summary": "Mark a heading level: ``'unspecified'`` or ``'h1'``…``'h6'``."
+    },
+    "accessibility_hidden": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_hidden schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_hidden(self, value: bool = True) -> Self:",
+      "summary": "Hide from the accessibility tree."
+    },
+    "accessibility_hint": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_hint schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_hint(self, hint: str) -> Self:",
+      "summary": "VoiceOver usage hint for this view."
+    },
+    "accessibility_identifier": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_identifier schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_identifier(self, identifier: str) -> Self:",
+      "summary": "Stable identifier used by UI automation and assistive tools."
+    },
+    "accessibility_input_labels": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_input_labels schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_input_labels(self, labels: Union[str, Sequence[str]]) -> Self:",
+      "summary": "Set alternate labels for Voice Control input."
+    },
+    "accessibility_label": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_label schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_label(self, label: str) -> Self:",
+      "summary": "VoiceOver label for this view."
+    },
+    "accessibility_remove_traits": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_remove_traits schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_remove_traits(self, *traits: Union[str, Sequence[str]]) -> Self:",
+      "summary": "Remove native SwiftUI accessibility traits."
+    },
+    "accessibility_responds_to_user_interaction": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_responds_to_user_interaction schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_responds_to_user_interaction(self, value: bool = True) -> Self:",
+      "summary": "Declare whether this element responds to user interaction (iOS 17+)."
+    },
+    "accessibility_sort_priority": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_sort_priority schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_sort_priority(self, priority: float) -> Self:",
+      "summary": "Set VoiceOver traversal priority."
+    },
+    "accessibility_value": {
+      "events": {},
+      "hints": [
+        "Use the accessibility_value schema signature; do not invent parameters."
+      ],
+      "signature": "def accessibility_value(self, value: Any) -> Self:",
+      "summary": "VoiceOver value for this view."
+    },
+    "alert": {
+      "events": {
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "hints": [],
+      "signature": "def alert(self, title: str, message: str = '', is_presented: bool = False, on_dismiss: Optional[Callable] = None, actions: Optional[Sequence[Union[\"View\", Action]]] = None, isPresented: Optional[bool] = None, onDismiss: Optional[Callable] = None) -> Self:",
+      "summary": "Present an alert with typed or legacy button actions."
+    },
+    "alignment_guide": {
+      "events": {},
+      "hints": [
+        "Use the alignment_guide schema signature; do not invent parameters."
+      ],
+      "signature": "def alignment_guide(self, alignment: str = 'center', compute_value: Optional[float] = None) -> Self:",
+      "summary": "Provide a custom alignment guide offset."
+    },
+    "animation": {
+      "events": {},
+      "hints": [
+        "Use the animation schema signature; do not invent parameters."
+      ],
+      "signature": "def animation(self, type: Animation, value: Optional[Any] = None) -> Self:",
+      "summary": "Public AppUI animation contract."
+    },
+    "aspect_ratio": {
+      "events": {},
+      "hints": [
+        "Use the aspect_ratio schema signature; do not invent parameters."
+      ],
+      "signature": "def aspect_ratio(self, ratio: Optional[float] = None, content_mode: str = 'fit', **kwargs: Any) -> Self:",
+      "summary": "Set aspect ratio."
+    },
+    "background": {
+      "events": {},
+      "hints": [
+        "Use the background schema signature; do not invent parameters."
+      ],
+      "signature": "def background(self, color: Optional[ColorLike] = None, corner_radius: float = 0, gradient: Optional[Sequence[ColorLike]] = None, gradient_type: str = 'linear', material: Optional[str] = None, cornerRadius: Optional[float] = None, gradientType: Optional[str] = None, opacity: Optional[float] = None, **kwargs: Any) -> Self:",
+      "summary": "Set background color, gradient, or material."
+    },
+    "background_extension_effect": {
+      "events": {},
+      "hints": [
+        "Use the background_extension_effect schema signature; do not invent parameters."
+      ],
+      "signature": "def background_extension_effect(self, enabled: bool = True, is_enabled: Optional[bool] = None, isEnabled: Optional[bool] = None) -> Self:",
+      "summary": "Extend background material into surrounding bars/safe areas on iOS 26+."
+    },
+    "badge": {
+      "events": {},
+      "hints": [
+        "Use the badge schema signature; do not invent parameters."
+      ],
+      "signature": "def badge(self, count: Any) -> Self:",
+      "summary": "Show a numeric or text badge."
+    },
+    "blur": {
+      "events": {},
+      "hints": [
+        "Use the blur schema signature; do not invent parameters."
+      ],
+      "signature": "def blur(self, radius: float) -> Self:",
+      "summary": "Gaussian blur."
+    },
+    "bold": {
+      "events": {},
+      "hints": [
+        "Use the bold schema signature; do not invent parameters."
+      ],
+      "signature": "def bold(self) -> Self:",
+      "summary": "Apply bold weight."
+    },
+    "border": {
+      "events": {},
+      "hints": [
+        "Use the border schema signature; do not invent parameters."
+      ],
+      "signature": "def border(self, color: ColorLike, width: float = 1) -> Self:",
+      "summary": "Add a border stroke."
+    },
+    "brightness": {
+      "events": {},
+      "hints": [
+        "Use the brightness schema signature; do not invent parameters."
+      ],
+      "signature": "def brightness(self, amount: float) -> Self:",
+      "summary": "Adjust brightness (-1.0 to 1.0)."
+    },
+    "button_style": {
+      "events": {},
+      "hints": [
+        "Use the button_style schema signature; do not invent parameters."
+      ],
+      "signature": "def button_style(self, style: str) -> Self:",
+      "summary": "Button style: ``'automatic'``, ``'bordered'``, ``'bordered_prominent'``, ``'borderless'``, ``'plain'``."
+    },
+    "clip_shape": {
+      "events": {},
+      "hints": [
+        "Use the clip_shape schema signature; do not invent parameters."
+      ],
+      "signature": "def clip_shape(self, shape: str) -> Self:",
+      "summary": "Clip to a shape — ``'circle'``, ``'capsule'``, ``'rect'``, ``'rounded_rect'``."
+    },
+    "clipped": {
+      "events": {},
+      "hints": [
+        "Use the clipped schema signature; do not invent parameters."
+      ],
+      "signature": "def clipped(self) -> Self:",
+      "summary": "Clip content to the view's bounds."
+    },
+    "confirmation_dialog": {
+      "events": {
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "hints": [],
+      "signature": "def confirmation_dialog(self, title: str, is_presented: bool = False, actions: Optional[Sequence[Union[\"View\", Action]]] = None, message: str = '', on_dismiss: Optional[Callable] = None, isPresented: Optional[bool] = None, onDismiss: Optional[Callable] = None) -> Self:",
+      "summary": "Present a confirmation dialog with stable typed actions."
+    },
+    "container_relative_frame": {
+      "events": {},
+      "hints": [
+        "Use the container_relative_frame schema signature; do not invent parameters."
+      ],
+      "signature": "def container_relative_frame(self, axis: str = 'vertical', count: int = 1, span: int = 1, spacing: float = 8) -> Self:",
+      "summary": "Size relative to nearest scroll container (iOS 17+)."
+    },
+    "content_margins": {
+      "events": {},
+      "hints": [
+        "Use the content_margins schema signature; do not invent parameters."
+      ],
+      "signature": "def content_margins(self, edges: Union[str, Sequence[str]] = 'all', length: Optional[float] = None, **kwargs: Any) -> Self:",
+      "summary": "Set content margins for scrollable containers (iOS 17+)."
+    },
+    "content_shape": {
+      "events": {},
+      "hints": [
+        "Use the content_shape schema signature; do not invent parameters."
+      ],
+      "signature": "def content_shape(self, shape: str = 'rect') -> Self:",
+      "summary": "Define the hit-testing shape: ``'rect'``, ``'circle'``, ``'capsule'``."
+    },
+    "content_transition": {
+      "events": {},
+      "hints": [
+        "Use the content_transition schema signature; do not invent parameters."
+      ],
+      "signature": "def content_transition(self, type: str = 'opacity') -> Self:",
+      "summary": "Animate content changes."
+    },
+    "context_menu": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [],
+      "signature": "def context_menu(self, content: Optional[Sequence[Union[\"View\", Action]]] = None) -> Self:",
+      "summary": "Render complete context-menu action nodes with modifiers intact."
+    },
+    "contrast": {
+      "events": {},
+      "hints": [
+        "Use the contrast schema signature; do not invent parameters."
+      ],
+      "signature": "def contrast(self, amount: float) -> Self:",
+      "summary": "Adjust contrast (0.0 = gray, 1.0 = original)."
+    },
+    "corner_radius": {
+      "events": {},
+      "hints": [
+        "Use the corner_radius schema signature; do not invent parameters."
+      ],
+      "signature": "def corner_radius(self, value: float) -> Self:",
+      "summary": "Round all corners."
+    },
+    "date_picker_style": {
+      "events": {},
+      "hints": [
+        "Use the date_picker_style schema signature; do not invent parameters."
+      ],
+      "signature": "def date_picker_style(self, style: str) -> Self:",
+      "summary": "DatePicker style: ``'automatic'``, ``'compact'``, ``'wheel'``, ``'graphical'``."
+    },
+    "default_scroll_anchor": {
+      "events": {},
+      "hints": [
+        "Use the default_scroll_anchor schema signature; do not invent parameters."
+      ],
+      "signature": "def default_scroll_anchor(self, anchor: str = 'top') -> Self:",
+      "summary": "Set the default scroll anchor (iOS 17+)."
+    },
+    "disabled": {
+      "events": {},
+      "hints": [
+        "Use the disabled schema signature; do not invent parameters."
+      ],
+      "signature": "def disabled(self, value: bool = True) -> Self:",
+      "summary": "Disable user interaction."
+    },
+    "drawing_group": {
+      "events": {},
+      "hints": [
+        "Use the drawing_group schema signature; do not invent parameters."
+      ],
+      "signature": "def drawing_group(self) -> Self:",
+      "summary": "Composite the view into a single GPU-backed layer."
+    },
+    "environment": {
+      "events": {},
+      "hints": [
+        "Use the environment schema signature; do not invent parameters."
+      ],
+      "signature": "def environment_value(self, key: str, value: Any) -> Self:",
+      "summary": "Set an environment value."
+    },
+    "fill": {
+      "events": {},
+      "hints": [
+        "Use the fill schema signature; do not invent parameters."
+      ],
+      "signature": "def fill(self, color: Union[ColorLike, ShapeStyle]) -> Self:",
+      "summary": "Fill the shape with a color."
+    },
+    "fixed_size": {
+      "events": {},
+      "hints": [
+        "Use the fixed_size schema signature; do not invent parameters."
+      ],
+      "signature": "def fixed_size(self, horizontal: bool = True, vertical: bool = True) -> Self:",
+      "summary": "Prevent the view from being compressed below its ideal size."
+    },
+    "focused": {
+      "events": {},
+      "hints": [],
+      "signature": "def focused(self, field_id: Union[bool, str, Binding, None] = None, equals: Optional[Union[str, Binding]] = None, fieldId: Union[bool, str, Binding, None] = None, key: Optional[str] = None) -> Self:",
+      "summary": "Coordinate native focus with a Boolean or keyed Binding."
+    },
+    "font": {
+      "events": {},
+      "hints": [
+        "Use the font schema signature; do not invent parameters."
+      ],
+      "signature": "def font(self, name: Optional[str] = None, size: Optional[float] = None, weight: Optional[str] = None, design: Optional[str] = None) -> Self:",
+      "summary": "Set the font."
+    },
+    "foreground_color": {
+      "events": {},
+      "hints": [
+        "Use the foreground_color schema signature; do not invent parameters."
+      ],
+      "signature": "def foreground_color(self, color: ColorLike) -> Self:",
+      "summary": "Set the text/icon color."
+    },
+    "foreground_style": {
+      "events": {},
+      "hints": [],
+      "signature": "def foreground_style(self, style: Any) -> Self:",
+      "summary": "Apply a typed color, gradient, material, or hierarchy style."
+    },
+    "frame": {
+      "events": {},
+      "hints": [
+        "Use the frame schema signature; do not invent parameters."
+      ],
+      "signature": "def frame(self, width: Optional[float] = None, height: Optional[float] = None, min_width: Optional[float] = None, max_width: Optional[Union[float, str]] = None, min_height: Optional[float] = None, max_height: Optional[Union[float, str]] = None, alignment: Optional[str] = None, **kwargs: Any) -> Self:",
+      "summary": "Constrain the view's size."
+    },
+    "full_screen_cover": {
+      "events": {
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Callable content remains dormant while the cover is closed."
+      ],
+      "signature": "def full_screen_cover(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None) -> Self:",
+      "summary": "Present generation-owned full-screen content."
+    },
+    "gauge_style": {
+      "events": {},
+      "hints": [
+        "Use the gauge_style schema signature; do not invent parameters."
+      ],
+      "signature": "def gauge_style(self, style: str) -> Self:",
+      "summary": "Gauge style: ``'automatic'``, ``'linear'``, ``'circular'``, ``'accessory_circular'``, ``'accessory_linear'``, ``'linear_capacity'``, ``'accessory_circular_capacity'``, ``'accessory_linear_capacity'``."
+    },
+    "gesture_tree": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the gesture_tree schema signature; do not invent parameters."
+      ],
+      "signature": "def gesture(self, gesture: Gesture, action: Optional[Callable] = None, *, including: str = 'all') -> Self:",
+      "summary": "Attach a first-class native gesture or simultaneous composition."
+    },
+    "glass_effect": {
+      "events": {},
+      "hints": [
+        "Use the glass_effect schema signature; do not invent parameters."
+      ],
+      "signature": "def glass_effect(self, tint: Optional[ColorLike] = None, interactive: bool = False, shape: str = 'capsule', corner_radius: Optional[float] = None, cornerRadius: Optional[float] = None) -> Self:",
+      "summary": "Apply the iOS 26 Liquid Glass effect."
+    },
+    "glass_effect_id": {
+      "events": {},
+      "hints": [
+        "Use the glass_effect_id schema signature; do not invent parameters."
+      ],
+      "signature": "def glass_effect_id(self, id: Any) -> Self:",
+      "summary": "Assign an iOS 26 Liquid Glass matched-effect identity."
+    },
+    "glass_effect_transition": {
+      "events": {},
+      "hints": [
+        "Use the glass_effect_transition schema signature; do not invent parameters."
+      ],
+      "signature": "def glass_effect_transition(self, transition: str = 'matched_geometry') -> Self:",
+      "summary": "Set iOS 26 Liquid Glass transition: ``'matched_geometry'``, ``'materialize'``, or ``'identity'``."
+    },
+    "glass_effect_union": {
+      "events": {},
+      "hints": [
+        "Use the glass_effect_union schema signature; do not invent parameters."
+      ],
+      "signature": "def glass_effect_union(self, id: Any) -> Self:",
+      "summary": "Group iOS 26 Liquid Glass effects into the same union namespace."
+    },
+    "grayscale": {
+      "events": {},
+      "hints": [
+        "Use the grayscale schema signature; do not invent parameters."
+      ],
+      "signature": "def grayscale(self, amount: float) -> Self:",
+      "summary": "Apply grayscale (0.0 = full color, 1.0 = full gray)."
+    },
+    "hidden": {
+      "events": {},
+      "hints": [
+        "Use the hidden schema signature; do not invent parameters."
+      ],
+      "signature": "def hidden(self) -> Self:",
+      "summary": "Hide the view while preserving its layout space."
+    },
+    "high_priority_gesture": {
+      "events": {
+        "callback": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the high_priority_gesture schema signature; do not invent parameters."
+      ],
+      "signature": "def high_priority_gesture(self, gesture: Union[str, Gesture] = 'tap', callback: Optional[Callable] = None, min_duration: float = 0.5, including: str = 'all') -> Self:",
+      "summary": "Attach a gesture that overrides child gestures."
+    },
+    "id": {
+      "events": {},
+      "hints": [
+        "Use the id schema signature; do not invent parameters."
+      ],
+      "signature": "def id(self, key: str) -> Self:",
+      "summary": "Assign a stable identity key for diffing and scroll targets."
+    },
+    "ignores_safe_area": {
+      "events": {},
+      "hints": [
+        "Use the ignores_safe_area schema signature; do not invent parameters."
+      ],
+      "signature": "def ignore_safe_area(self, edges: Union[str, Sequence[str]] = 'all', regions: str = 'all') -> Self:",
+      "summary": "Extend the view into safe-area insets."
+    },
+    "image_scale": {
+      "events": {},
+      "hints": [
+        "Use the image_scale schema signature; do not invent parameters."
+      ],
+      "signature": "def image_scale(self, scale: str) -> Self:",
+      "summary": "Image scale: ``'small'``, ``'medium'``, ``'large'``."
+    },
+    "inspector": {
+      "events": {
+        "on_dismiss": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the inspector schema signature; do not invent parameters."
+      ],
+      "signature": "def inspector(self, is_presented: bool = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None) -> Self:",
+      "summary": "Show an inspector sidebar (iOS 17+, iPad)."
+    },
+    "italic": {
+      "events": {},
+      "hints": [
+        "Use the italic schema signature; do not invent parameters."
+      ],
+      "signature": "def italic(self) -> Self:",
+      "summary": "Apply italic style."
+    },
+    "keyboard_dismiss": {
+      "events": {},
+      "hints": [
+        "Use the keyboard_dismiss schema signature; do not invent parameters."
+      ],
+      "signature": "def keyboard_dismiss(self, mode: str = 'interactive') -> Self:",
+      "summary": "Keyboard dismissal on scroll: ``'interactive'`` or ``'immediately'``."
+    },
+    "keyframe_animator": {
+      "events": {},
+      "hints": [
+        "Use the keyframe_animator schema signature; do not invent parameters."
+      ],
+      "signature": "def keyframe_animator(self, keyframes: Optional[Sequence[Union[float, Mapping[str, float]]]] = None, effect: str = 'scale_opacity', initial_value: float = 0.0, repeating: bool = True, curve: str = 'easeInOut', scale_range: float = 0.1, opacity_range: float = 0.2, rotation_range: float = 360.0, offset_range: float = 40.0, trigger: Optional[Any] = None) -> Self:",
+      "summary": "Native SwiftUI keyframe animation (iOS 17+)."
+    },
+    "layout_priority": {
+      "events": {},
+      "hints": [
+        "Use the layout_priority schema signature; do not invent parameters."
+      ],
+      "signature": "def layout_priority(self, value: float) -> Self:",
+      "summary": "Set layout priority relative to siblings."
+    },
+    "line_limit": {
+      "events": {},
+      "hints": [
+        "Use the line_limit schema signature; do not invent parameters."
+      ],
+      "signature": "def line_limit(self, limit: Optional[int]) -> Self:",
+      "summary": "Maximum number of lines (``None`` = unlimited)."
+    },
+    "list_row_background": {
+      "events": {},
+      "hints": [
+        "Use the list_row_background schema signature; do not invent parameters."
+      ],
+      "signature": "def list_row_background(self, color: ColorLike) -> Self:",
+      "summary": "Background color for a List row."
+    },
+    "list_row_insets": {
+      "events": {},
+      "hints": [
+        "Use the list_row_insets schema signature; do not invent parameters."
+      ],
+      "signature": "def list_row_insets(self, top: float = 0, leading: float = 0, bottom: float = 0, trailing: float = 0) -> Self:",
+      "summary": "Custom insets for a List row."
+    },
+    "list_row_separator": {
+      "events": {},
+      "hints": [
+        "Use the list_row_separator schema signature; do not invent parameters."
+      ],
+      "signature": "def list_row_separator(self, visibility: str = 'hidden') -> Self:",
+      "summary": "Row separator: ``'visible'``, ``'hidden'``, ``'automatic'``."
+    },
+    "list_section_separator": {
+      "events": {},
+      "hints": [
+        "Use the list_section_separator schema signature; do not invent parameters."
+      ],
+      "signature": "def list_section_separator(self, visibility: str = 'hidden') -> Self:",
+      "summary": "List section boundary separator: ``'visible'``, ``'hidden'``, ``'automatic'``."
+    },
+    "list_style": {
+      "events": {},
+      "hints": [
+        "Use the list_style schema signature; do not invent parameters."
+      ],
+      "signature": "def list_style(self, style: str) -> Self:",
+      "summary": "List style: ``'automatic'``, ``'inset'``, ``'inset_grouped'``, ``'grouped'``, ``'plain'``, ``'sidebar'``."
+    },
+    "mask": {
+      "events": {},
+      "hints": [
+        "Use the mask schema signature; do not invent parameters."
+      ],
+      "signature": "def mask(self, content: \"View\") -> Self:",
+      "summary": "Mask the view with another view's alpha channel."
+    },
+    "matched_geometry_effect": {
+      "events": {},
+      "hints": [
+        "Use the matched_geometry_effect schema signature; do not invent parameters."
+      ],
+      "signature": "def matched_geometry_effect(self, ns_id: Optional[str] = None, namespace: Optional[str] = None, is_source: bool = True, nsId: Optional[str] = None, isSource: Optional[bool] = None) -> Self:",
+      "summary": "Shared geometry animation between views with the same ``ns_id``."
+    },
+    "matched_transition_source": {
+      "events": {},
+      "hints": [
+        "Use the matched_transition_source schema signature; do not invent parameters."
+      ],
+      "signature": "def matched_transition_source(self, id: Any, namespace: Optional[Union[str, Namespace]] = None) -> Self:",
+      "summary": "Mark an iOS 18 zoom-navigation source."
+    },
+    "minimum_scale_factor": {
+      "events": {},
+      "hints": [
+        "Use the minimum_scale_factor schema signature; do not invent parameters."
+      ],
+      "signature": "def minimum_scale_factor(self, factor: float) -> Self:",
+      "summary": "Minimum text scale factor before truncation (0.0–1.0)."
+    },
+    "multiline_text_alignment": {
+      "events": {},
+      "hints": [
+        "Use the multiline_text_alignment schema signature; do not invent parameters."
+      ],
+      "signature": "def multiline_text_alignment(self, alignment: str) -> Self:",
+      "summary": "Multiline text alignment: ``'leading'``, ``'center'``, ``'trailing'``."
+    },
+    "navigation_bar_back_button_hidden": {
+      "events": {},
+      "hints": [
+        "Use the navigation_bar_back_button_hidden schema signature; do not invent parameters."
+      ],
+      "signature": "def navigation_bar_back_button_hidden(self, value: bool = True) -> Self:",
+      "summary": "Hide the back button in a NavigationStack."
+    },
+    "navigation_bar_title_display_mode": {
+      "events": {},
+      "hints": [
+        "Use the navigation_bar_title_display_mode schema signature; do not invent parameters."
+      ],
+      "signature": "def navigation_bar_title_display_mode(self, mode: str) -> Self:",
+      "summary": "Title mode: ``'automatic'``, ``'inline'``, ``'large'``."
+    },
+    "navigation_destination": {
+      "events": {
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "hints": [],
+      "signature": "def navigation_destination(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None) -> Self:",
+      "summary": "Push generation-owned programmatic destination content."
+    },
+    "navigation_title": {
+      "events": {},
+      "hints": [
+        "Use the navigation_title schema signature; do not invent parameters."
+      ],
+      "signature": "def navigation_title(self, title: Union[str, \"View\"]) -> Self:",
+      "summary": "Set the navigation bar title."
+    },
+    "navigation_transition": {
+      "events": {},
+      "hints": [
+        "Use the navigation_transition schema signature; do not invent parameters."
+      ],
+      "signature": "def navigation_transition(self, style: str = 'zoom', source_id: Optional[Any] = None, namespace: Optional[Union[str, Namespace]] = None, sourceID: Optional[Any] = None) -> Self:",
+      "summary": "Apply an interruptible native page transition."
+    },
+    "offset": {
+      "events": {},
+      "hints": [
+        "Use the offset schema signature; do not invent parameters."
+      ],
+      "signature": "def offset(self, x: float = 0, y: float = 0) -> Self:",
+      "summary": "Shift the view by (x, y) points without affecting layout."
+    },
+    "on_appear": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_appear schema signature; do not invent parameters."
+      ],
+      "signature": "def on_appear(self, action: Callable) -> Self:",
+      "summary": "Called when the view appears on screen."
+    },
+    "on_disappear": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_disappear schema signature; do not invent parameters."
+      ],
+      "signature": "def on_disappear(self, action: Callable) -> Self:",
+      "summary": "Called when the view disappears."
+    },
+    "on_drag_gesture": {
+      "events": {
+        "on_changed": {
+          "delivery": "coalescible",
+          "payload": "None"
+        },
+        "on_ended": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_drag_gesture schema signature; do not invent parameters."
+      ],
+      "signature": "def on_drag(self, on_changed: Optional[Callable] = None, on_ended: Optional[Callable] = None, onChanged: Optional[Callable] = None, onEnded: Optional[Callable] = None, *, minimum_distance: float = 10.0, coordinate_space: str = 'local') -> Self:",
+      "summary": "Pan/drag gesture callbacks."
+    },
+    "on_drop": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_drop schema signature; do not invent parameters."
+      ],
+      "signature": "def on_drop(self, action: Callable) -> Self:",
+      "summary": "Called when content is dropped onto this view."
+    },
+    "on_geometry": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_geometry schema signature; do not invent parameters."
+      ],
+      "signature": "def on_geometry(self, action: Callable) -> Self:",
+      "summary": "Called with geometry info ``{'width': float, 'height': float}``."
+    },
+    "on_long_press_gesture": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        },
+        "on_pressing": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_long_press_gesture schema signature; do not invent parameters."
+      ],
+      "signature": "def on_long_press(self, action: Optional[Callable] = None, min_duration: float = 0.5, minDuration: Optional[float] = None, on_pressing: Optional[Callable] = None, onPressing: Optional[Callable] = None, *, maximum_distance: float = 10.0, maximumDistance: Optional[float] = None) -> Self:",
+      "summary": "Called on long press."
+    },
+    "on_magnification_gesture": {
+      "events": {
+        "on_changed": {
+          "delivery": "coalescible",
+          "payload": "None"
+        },
+        "on_ended": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_magnification_gesture schema signature; do not invent parameters."
+      ],
+      "signature": "def on_magnification(self, on_changed: Optional[Callable] = None, on_ended: Optional[Callable] = None, onChanged: Optional[Callable] = None, onEnded: Optional[Callable] = None, *, minimum_scale_delta: float = 0.01) -> Self:",
+      "summary": "Pinch-to-zoom gesture callbacks."
+    },
+    "on_rotation_gesture": {
+      "events": {
+        "on_changed": {
+          "delivery": "coalescible",
+          "payload": "None"
+        },
+        "on_ended": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_rotation_gesture schema signature; do not invent parameters."
+      ],
+      "signature": "def on_rotation(self, on_changed: Optional[Callable] = None, on_ended: Optional[Callable] = None, onChanged: Optional[Callable] = None, onEnded: Optional[Callable] = None, *, minimum_angle_delta: float = 0.01) -> Self:",
+      "summary": "Two-finger rotation gesture callbacks."
+    },
+    "on_scroll_geometry_change": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "Dict[str, float]"
+        }
+      },
+      "hints": [
+        "Use the on_scroll_geometry_change schema signature; do not invent parameters."
+      ],
+      "signature": "def on_scroll_geometry_change(self, action: Callable[[Dict[str, float]], Any], minimum_interval: float = 1 / 30) -> Self:",
+      "summary": "Observe native ScrollGeometry, coalesced off the frame loop (iOS 18+)."
+    },
+    "on_scroll_phase_change": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "Dict[str, Any]"
+        }
+      },
+      "hints": [
+        "Use the on_scroll_phase_change schema signature; do not invent parameters."
+      ],
+      "signature": "def on_scroll_phase_change(self, action: Callable[[Dict[str, Any]], Any]) -> Self:",
+      "summary": "Observe native idle/tracking/interacting/decelerating phases (iOS 18+)."
+    },
+    "on_scroll_visibility_change": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "bool"
+        }
+      },
+      "hints": [
+        "Use the on_scroll_visibility_change schema signature; do not invent parameters."
+      ],
+      "signature": "def on_scroll_visibility_change(self, action: Callable[[bool], Any], threshold: float = 0.5) -> Self:",
+      "summary": "Report whether the modified view is visible in its scroll view (iOS 18+)."
+    },
+    "on_submit": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_submit schema signature; do not invent parameters."
+      ],
+      "signature": "def on_submit(self, action: Callable) -> Self:",
+      "summary": "Called when user presses the return key."
+    },
+    "on_tap_gesture": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the on_tap_gesture schema signature; do not invent parameters."
+      ],
+      "signature": "def on_tap(self, action: Callable, count: int = 1) -> Self:",
+      "summary": "Called when the view is tapped."
+    },
+    "opacity": {
+      "events": {},
+      "hints": [
+        "Use the opacity schema signature; do not invent parameters."
+      ],
+      "signature": "def opacity(self, value: float) -> Self:",
+      "summary": "Set the view's opacity (0.0–1.0)."
+    },
+    "overlay": {
+      "events": {},
+      "hints": [
+        "Use the overlay schema signature; do not invent parameters."
+      ],
+      "signature": "def overlay(self, content: \"View\") -> Self:",
+      "summary": "Layer a view on top."
+    },
+    "padding": {
+      "events": {},
+      "hints": [
+        "Use the padding schema signature; do not invent parameters."
+      ],
+      "signature": "def padding(self, value: Optional[float] = None, edges: Optional[Union[str, Sequence[str]]] = None, *, horizontal: Optional[float] = None, vertical: Optional[float] = None, top: Optional[float] = None, bottom: Optional[float] = None, leading: Optional[float] = None, trailing: Optional[float] = None, **kwargs: Any) -> Self:",
+      "summary": "Add padding around the view."
+    },
+    "phase_animator": {
+      "events": {},
+      "hints": [
+        "Use the phase_animator schema signature; do not invent parameters."
+      ],
+      "signature": "def phase_animator(self, phases: Optional[Sequence[float]] = None, effect: str = 'scale_opacity', scale_range: float = 0.1, opacity_range: float = 0.2, duration: float = 0.6, animation: str = 'easeInOut') -> Self:",
+      "summary": "Looping phase animation (iOS 17+)."
+    },
+    "picker_style": {
+      "events": {},
+      "hints": [
+        "Use the picker_style schema signature; do not invent parameters."
+      ],
+      "signature": "def picker_style(self, style: str) -> Self:",
+      "summary": "Picker style: ``'automatic'``, ``'wheel'``, ``'segmented'``, ``'menu'``, ``'inline'``."
+    },
+    "popover": {
+      "events": {
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Callable content remains dormant while the popover is closed."
+      ],
+      "signature": "def popover(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None) -> Self:",
+      "summary": "Present generation-owned popover content, adapting natively on compact devices."
+    },
+    "position": {
+      "events": {},
+      "hints": [
+        "Use the position schema signature; do not invent parameters."
+      ],
+      "signature": "def position(self, x: float = 0, y: float = 0) -> Self:",
+      "summary": "Position the view's center at (x, y) within its parent."
+    },
+    "progress_view_style": {
+      "events": {},
+      "hints": [
+        "Use the progress_view_style schema signature; do not invent parameters."
+      ],
+      "signature": "def progress_view_style(self, style: str) -> Self:",
+      "summary": "ProgressView style: ``'automatic'``, ``'linear'``, ``'circular'``."
+    },
+    "refreshable": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the refreshable schema signature; do not invent parameters."
+      ],
+      "signature": "def refreshable(self, action: Optional[Callable] = None) -> Self:",
+      "summary": "Enable pull-to-refresh."
+    },
+    "resizable": {
+      "events": {},
+      "hints": [
+        "Use the resizable schema signature; do not invent parameters."
+      ],
+      "signature": "def resizable(self) -> Self:",
+      "summary": "Make the image resizable."
+    },
+    "rotation_3d_effect": {
+      "events": {},
+      "hints": [
+        "Use the rotation_3d_effect schema signature; do not invent parameters."
+      ],
+      "signature": "def rotation_3d_effect(self, degrees: float, x: float = 0, y: float = 0, z: float = 0) -> Self:",
+      "summary": "Rotate the view in 3D around the given axis."
+    },
+    "rotation_effect": {
+      "events": {},
+      "hints": [
+        "Use the rotation_effect schema signature; do not invent parameters."
+      ],
+      "signature": "def rotation_effect(self, degrees: float) -> Self:",
+      "summary": "Rotate the view in 2D."
+    },
+    "safe_area_bar": {
+      "events": {},
+      "hints": [
+        "Use the safe_area_bar schema signature; do not invent parameters."
+      ],
+      "signature": "def safe_area_bar(self, edge: str = 'bottom', content: Optional[\"View\"] = None, alignment: str = 'center', spacing: Optional[float] = None, safeAreaEdge: Optional[str] = None) -> Self:",
+      "summary": "Attach iOS 26 safe-area bar content to ``'top'``, ``'bottom'``, ``'leading'``, or ``'trailing'``."
+    },
+    "safe_area_inset": {
+      "events": {},
+      "hints": [
+        "Use the safe_area_inset schema signature; do not invent parameters."
+      ],
+      "signature": "def safe_area_inset(self, edge: str = 'bottom', content: Optional[\"View\"] = None, spacing: Optional[float] = None) -> Self:",
+      "summary": "Pin content to a safe-area edge."
+    },
+    "saturation": {
+      "events": {},
+      "hints": [
+        "Use the saturation schema signature; do not invent parameters."
+      ],
+      "signature": "def saturation(self, amount: float) -> Self:",
+      "summary": "Adjust saturation (0.0 = desaturated, 1.0 = original)."
+    },
+    "scale_effect": {
+      "events": {},
+      "hints": [
+        "Use the scale_effect schema signature; do not invent parameters."
+      ],
+      "signature": "def scale_effect(self, scale: float) -> Self:",
+      "summary": "Scale the view uniformly."
+    },
+    "scroll_clip_disabled": {
+      "events": {},
+      "hints": [
+        "Use the scroll_clip_disabled schema signature; do not invent parameters."
+      ],
+      "signature": "def scroll_clip_disabled(self, disabled: bool = True) -> Self:",
+      "summary": "Allow scroll content to extend beyond bounds (iOS 17+)."
+    },
+    "scroll_content_background": {
+      "events": {},
+      "hints": [
+        "Use the scroll_content_background schema signature; do not invent parameters."
+      ],
+      "signature": "def scroll_content_background(self, visibility: str = 'hidden') -> Self:",
+      "summary": "List/Form background: ``'visible'`` or ``'hidden'`` (iOS 16+)."
+    },
+    "scroll_edge_effect_hidden": {
+      "events": {},
+      "hints": [
+        "Use the scroll_edge_effect_hidden schema signature; do not invent parameters."
+      ],
+      "signature": "def scroll_edge_effect_hidden(self, hidden: bool = True, edges: Union[str, Sequence[str]] = 'all') -> Self:",
+      "summary": "Hide/show iOS 26 scroll edge effects for an edge set."
+    },
+    "scroll_edge_effect_style": {
+      "events": {},
+      "hints": [
+        "Use the scroll_edge_effect_style schema signature; do not invent parameters."
+      ],
+      "signature": "def scroll_edge_effect_style(self, style: str = 'automatic', edges: Union[str, Sequence[str]] = 'all') -> Self:",
+      "summary": "Set iOS 26 scroll edge effect style: ``'automatic'``, ``'hard'``, ``'soft'``, or ``'none'``."
+    },
+    "scroll_position": {
+      "events": {},
+      "hints": [],
+      "signature": "def scroll_position(self, id: Optional[Union[str, Binding]] = None, *, anchor: Optional[str] = None) -> Self:",
+      "summary": "Coordinate the visible scroll anchor with a Binding."
+    },
+    "scroll_target_behavior": {
+      "events": {},
+      "hints": [
+        "Use the scroll_target_behavior schema signature; do not invent parameters."
+      ],
+      "signature": "def scroll_target_behavior(self, mode: str = 'view_aligned') -> Self:",
+      "summary": "Scroll snap behavior: ``'view_aligned'`` or ``'paging'`` (iOS 17+)."
+    },
+    "scroll_target_layout": {
+      "events": {},
+      "hints": [
+        "Use the scroll_target_layout schema signature; do not invent parameters."
+      ],
+      "signature": "def scroll_target_layout(self, enabled: bool = True) -> Self:",
+      "summary": "Mark children as scroll-snap targets (iOS 17+)."
+    },
+    "scroll_transition": {
+      "events": {},
+      "hints": [
+        "Use the scroll_transition schema signature; do not invent parameters."
+      ],
+      "signature": "def scroll_transition(self, axis: str = 'vertical', transition: str = 'identity') -> Self:",
+      "summary": "Apply a visual transition as content scrolls in/out of view (iOS 17+)."
+    },
+    "search_toolbar_behavior": {
+      "events": {},
+      "hints": [
+        "Use the search_toolbar_behavior schema signature; do not invent parameters."
+      ],
+      "signature": "def search_toolbar_behavior(self, behavior: str = 'minimize') -> Self:",
+      "summary": "Configure iOS 26 search toolbar behavior: ``'automatic'`` or ``'minimize'``."
+    },
+    "searchable": {
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "str"
+        },
+        "on_submit": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "hints": [],
+      "signature": "def searchable(self, text: Union[str, Binding] = '', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, placement: str = 'automatic', prompt: Optional[str] = None, on_submit: Optional[Callable] = None, onSubmit: Optional[Callable] = None) -> Self:",
+      "summary": "Attach native search state and callbacks."
+    },
+    "sensory_feedback": {
+      "events": {},
+      "hints": [
+        "Use the sensory_feedback schema signature; do not invent parameters."
+      ],
+      "signature": "def sensory_feedback(self, style: str = 'impact', trigger: Optional[str] = None) -> Self:",
+      "summary": "Haptic feedback on trigger change."
+    },
+    "shadow": {
+      "events": {},
+      "hints": [
+        "Use the shadow schema signature; do not invent parameters."
+      ],
+      "signature": "def shadow(self, color: Optional[ColorLike] = None, radius: float = 5, x: float = 0, y: float = 2) -> Self:",
+      "summary": "Add a drop shadow."
+    },
+    "sheet": {
+      "events": {
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        },
+        "on_selected_detent_change": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "hints": [
+        "Callable content stays dormant while closed; its generation remains stable while open and its view may rebuild with current state.",
+        "Dismissal closes the generation before on_dismiss is delivered."
+      ],
+      "signature": "def sheet(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, detents: Optional[Union[ PresentationDetent, str, float, Mapping[str, float], Sequence[Union[ PresentationDetent, str, float, Mapping[str, float] ]], ]] = None, drag_indicator: Optional[str] = None, interactive_dismiss_disabled: bool = False, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None, dragIndicator: Optional[str] = None, interactiveDismissDisabled: Optional[bool] = None, *, selected_detent: Optional[Union[ PresentationDetent, str, Mapping[str, float], Binding ]] = None, on_selected_detent_change: Optional[Callable[[str], Any]] = None, corner_radius: Optional[float] = None, presentation_background: Optional[ColorLike] = None, background_interaction: str = 'automatic', background_interaction_up_through: Optional[Union[str, float, Mapping[str, float]]] = None, content_interaction: str = 'automatic', compact_adaptation: str = 'automatic', sizing: str = 'automatic') -> Self:",
+      "summary": "Present generation-owned modal content."
+    },
+    "simultaneous_gesture": {
+      "events": {
+        "callback": {
+          "delivery": "discrete",
+          "payload": "None"
+        },
+        "on_changed": {
+          "delivery": "coalescible",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the simultaneous_gesture schema signature; do not invent parameters."
+      ],
+      "signature": "def simultaneous_gesture(self, gesture: Union[str, Gesture] = 'tap', callback: Optional[Callable] = None, on_changed: Optional[Callable] = None, min_duration: float = 0.5, including: str = 'all') -> Self:",
+      "summary": "Attach a gesture alongside the view's own."
+    },
+    "strikethrough": {
+      "events": {},
+      "hints": [
+        "Use the strikethrough schema signature; do not invent parameters."
+      ],
+      "signature": "def strikethrough(self, active: bool = True, color: Optional[ColorLike] = None) -> Self:",
+      "summary": "Apply strikethrough."
+    },
+    "stroke": {
+      "events": {},
+      "hints": [
+        "Use the stroke schema signature; do not invent parameters."
+      ],
+      "signature": "def stroke(self, color: Union[ColorLike, ShapeStyle], line_width: float = 1, **kwargs: Any) -> Self:",
+      "summary": "Stroke the shape outline."
+    },
+    "submit_label": {
+      "events": {},
+      "hints": [
+        "Use the submit_label schema signature; do not invent parameters."
+      ],
+      "signature": "def submit_label(self, label: str) -> Self:",
+      "summary": "Return key label: ``'done'``, ``'go'``, ``'send'``, ``'search'``, ``'next'``, ``'continue'``, ``'return'``."
+    },
+    "swipe_actions": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [],
+      "signature": "def swipe_actions(self, edge: str = 'trailing', content: Optional[Sequence[Union[\"View\", Action]]] = None, actions: Optional[Sequence[Union[\"View\", Action]]] = None) -> Self:",
+      "summary": "Render complete swipe-action nodes with callbacks and modifiers intact."
+    },
+    "symbol_effect": {
+      "events": {},
+      "hints": [
+        "Use the symbol_effect schema signature; do not invent parameters."
+      ],
+      "signature": "def symbol_effect(self, effect: str = 'bounce', is_active: bool = True, value: Optional[Any] = None) -> Self:",
+      "summary": "Apply a symbol animation to SF Symbols (iOS 17+)."
+    },
+    "symbol_rendering_mode": {
+      "events": {},
+      "hints": [
+        "Use the symbol_rendering_mode schema signature; do not invent parameters."
+      ],
+      "signature": "def symbol_rendering_mode(self, mode: str) -> Self:",
+      "summary": "SF Symbol rendering: ``'hierarchical'``, ``'palette'``, ``'multicolor'``, ``'monochrome'``."
+    },
+    "tab_bar_minimize_behavior": {
+      "events": {},
+      "hints": [
+        "Use the tab_bar_minimize_behavior schema signature; do not invent parameters."
+      ],
+      "signature": "def tab_bar_minimize_behavior(self, behavior: str = 'automatic') -> Self:",
+      "summary": "Set iOS 26 tab bar minimize behavior: ``'automatic'``, ``'never'``, ``'on_scroll_down'``, ``'on_scroll_up'``."
+    },
+    "tab_view_bottom_accessory": {
+      "events": {},
+      "hints": [
+        "Use the tab_view_bottom_accessory schema signature; do not invent parameters."
+      ],
+      "signature": "def tab_view_bottom_accessory(self, content: Optional[\"View\"] = None, enabled: bool = True, is_enabled: Optional[bool] = None, isEnabled: Optional[bool] = None) -> Self:",
+      "summary": "Attach iOS 26 TabView bottom accessory content."
+    },
+    "tab_view_search_activation": {
+      "events": {},
+      "hints": [
+        "Use the tab_view_search_activation schema signature; do not invent parameters."
+      ],
+      "signature": "def tab_view_search_activation(self, activation: str = 'search_tab_selection') -> Self:",
+      "summary": "Configure iOS 26 search-tab activation: ``'automatic'`` or ``'search_tab_selection'``."
+    },
+    "tab_view_style": {
+      "events": {},
+      "hints": [
+        "Use the tab_view_style schema signature; do not invent parameters."
+      ],
+      "signature": "def tab_view_style(self, style: str) -> Self:",
+      "summary": "TabView style: ``'automatic'``, ``'page'``."
+    },
+    "task": {
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "hints": [
+        "Use the task schema signature; do not invent parameters."
+      ],
+      "signature": "def task(self, action: Callable) -> Self:",
+      "summary": "Run an async-like task when the view appears."
+    },
+    "text_field_style": {
+      "events": {},
+      "hints": [
+        "Use the text_field_style schema signature; do not invent parameters."
+      ],
+      "signature": "def text_field_style(self, style: str) -> Self:",
+      "summary": "TextField style: ``'automatic'``, ``'plain'``, ``'rounded_border'``."
+    },
+    "tint": {
+      "events": {},
+      "hints": [
+        "Use the tint schema signature; do not invent parameters."
+      ],
+      "signature": "def tint(self, color: ColorLike) -> Self:",
+      "summary": "Set the accent/tint color."
+    },
+    "toggle_style": {
+      "events": {},
+      "hints": [
+        "Use the toggle_style schema signature; do not invent parameters."
+      ],
+      "signature": "def toggle_style(self, style: str) -> Self:",
+      "summary": "Toggle style: ``'automatic'``, ``'switch'``, ``'button'``."
+    },
+    "toolbar": {
+      "events": {},
+      "hints": [
+        "Use the toolbar schema signature; do not invent parameters."
+      ],
+      "signature": "def toolbar(self, items: Any) -> Self:",
+      "summary": "Add toolbar items (list of ``ToolbarItem``)."
+    },
+    "toolbar_background": {
+      "events": {},
+      "hints": [
+        "Use the toolbar_background schema signature; do not invent parameters."
+      ],
+      "signature": "def toolbar_background(self, visibility: str = 'visible', bars: str = 'navigation_bar') -> Self:",
+      "summary": "Control toolbar background (iOS 16+)."
+    },
+    "toolbar_color_scheme": {
+      "events": {},
+      "hints": [
+        "Use the toolbar_color_scheme schema signature; do not invent parameters."
+      ],
+      "signature": "def toolbar_color_scheme(self, scheme: str = 'dark', bars: str = 'navigation_bar') -> Self:",
+      "summary": "Set toolbar color scheme (iOS 16+)."
+    },
+    "transition": {
+      "events": {},
+      "hints": [
+        "Use the transition schema signature; do not invent parameters."
+      ],
+      "signature": "def transition(self, type: Transition) -> Self:",
+      "summary": "Public AppUI transition contract."
+    },
+    "truncation_mode": {
+      "events": {},
+      "hints": [
+        "Use the truncation_mode schema signature; do not invent parameters."
+      ],
+      "signature": "def truncation_mode(self, mode: str) -> Self:",
+      "summary": "Truncation: ``'head'``, ``'middle'``, ``'tail'``."
+    },
+    "underline": {
+      "events": {},
+      "hints": [
+        "Use the underline schema signature; do not invent parameters."
+      ],
+      "signature": "def underline(self, active: bool = True, color: Optional[ColorLike] = None) -> Self:",
+      "summary": "Apply underline."
+    },
+    "z_index": {
+      "events": {},
+      "hints": [
+        "Use the z_index schema signature; do not invent parameters."
+      ],
+      "signature": "def z_index(self, value: float) -> Self:",
+      "summary": "Z-axis drawing order relative to siblings."
+    }
+  },
+  "rules": [
+    "Do not invent parameters; use the schema signature.",
+    "Preserve compatibility aliases but prefer their canonical names.",
+    "Declare capabilities and use authorized file/network sources.",
+    "Treat unspecified budgets and cache policies as unsupported guarantees."
+  ],
+  "schema": "pythonide.appui.agent-index.v1",
+  "source": "pyboot/appui_api_schema.json",
+  "version": 1,
+  "views": {
+    "Alert": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        },
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "example": "Alert('Info', is_presented=True, actions=[Action('OK')])",
+      "hints": [],
+      "signature": "Alert(title: str = '', message: Optional[str] = None, is_presented: Union[bool, Binding] = False, actions: Optional[Sequence[Union[View, Action]]] = None, isPresented: Optional[Union[bool, Binding]] = None, on_dismiss: Optional[Callable[[], Any]] = None, onDismiss: Optional[Callable[[], Any]] = None)",
+      "summary": "Render a standalone native alert with complete action nodes."
+    },
+    "AsyncImage": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_error_detail": {
+          "delivery": "terminal",
+          "payload": "AppUIError"
+        },
+        "on_failure": {
+          "delivery": "terminal",
+          "payload": "None"
+        },
+        "on_progress": {
+          "delivery": "coalescible",
+          "payload": "Mapping[str, object]"
+        },
+        "on_result": {
+          "delivery": "terminal",
+          "payload": "OperationResult"
+        },
+        "on_success": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "example": "AsyncImage(source=MediaSource.remote(\"https://example.com/image.png\"), cache_key=\"avatar\", cache_version=\"v2\")",
+      "hints": [
+        "Use MediaSource.file(FileResource(path)) for local files.",
+        "cache_key is stable business identity; cache_version replaces older content.",
+        "The default HTTP policy revalidates stale responses and can use bounded stale-if-error."
+      ],
+      "signature": "AsyncImage(url: str = '', placeholder: Optional[View] = None, error_view: Optional[View] = None, content_mode: str = 'fit', on_success: Optional[Callable] = None, on_failure: Optional[Callable] = None, *, source: Optional[MediaSource] = None, cache_key: Optional[str] = None, cache_version: Optional[str] = None, cache_policy: Optional[Union[CachePolicy, str, Mapping[str, Any]]] = None, reload_token: Optional[Any] = None, request_headers: Optional[Mapping[str, str]] = None, target_size: Optional[Tuple[float, float]] = None, on_progress: Optional[Callable[[Mapping[str, Any]], None]] = None, on_error_detail: Optional[Callable[[AppUIError], None]] = None, on_result: Optional[Callable[[OperationResult], None]] = None, budget: Optional[Union[ResourceBudget, Mapping[str, Any]]] = None)",
+      "summary": "Load an authorized image with HTTP-correct, owner-scoped caching."
+    },
+    "AttributedText": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "AttributedText([AttributedSpan('Hello', bold=True)])",
+      "hints": [
+        "Legacy span dictionaries remain accepted."
+      ],
+      "signature": "AttributedText(spans: Optional[Sequence[Union[AttributedSpan, Mapping[str, Any]]]] = None)",
+      "summary": "Render validated rich-text spans."
+    },
+    "Badge": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Badge(count: Optional[int] = None, text: Optional[str] = None)",
+      "hints": [
+        "Use the Badge schema signature; do not invent parameters."
+      ],
+      "signature": "Badge(count: Optional[int] = None, text: Optional[str] = None)",
+      "summary": "Numeric or text badge overlay."
+    },
+    "Button": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "example": "Button(title: Optional[Union[str, View]] = None, action: Optional[Callable] = None, role: Optional[str] = None, content: Optional[ViewChild] = None, system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "hints": [
+        "Use the Button schema signature; do not invent parameters."
+      ],
+      "signature": "Button(title: Optional[Union[str, View]] = None, action: Optional[Callable] = None, role: Optional[str] = None, content: Optional[ViewChild] = None, system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "summary": "A standard button."
+    },
+    "CameraPicker": {
+      "capabilities_all": [
+        "camera"
+      ],
+      "capabilities_any": [],
+      "events": {
+        "on_cancel": {
+          "delivery": "discrete",
+          "payload": "None"
+        },
+        "on_captured": {
+          "delivery": "terminal",
+          "payload": "str"
+        },
+        "on_error": {
+          "delivery": "discrete",
+          "payload": "Dict[str, Any]"
+        }
+      },
+      "example": "CameraPicker(on_captured=handle_capture)",
+      "hints": [],
+      "signature": "CameraPicker(source: str = 'camera', media_type: str = 'photo', on_captured: Optional[Callable] = None, label: Optional[View] = None, mediaType: Optional[str] = None, onCaptured: Optional[Callable] = None, *, on_cancel: Optional[Callable[[], Any]] = None, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, quality: float = 0.9, allows_editing: bool = False, video_quality: str = 'high', maximum_duration: Optional[float] = None, **kwargs: Any)",
+      "summary": "Capture media from an authorized camera source."
+    },
+    "Canvas": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Canvas(width=200, height=200, commands=[])",
+      "hints": [
+        "Non-finite geometry and unknown operations are rejected before transport."
+      ],
+      "signature": "Canvas(width: float = 300, height: float = 300, commands: Optional[Sequence[Dict[str, Any]]] = None, context: Optional[DrawingContext] = None)",
+      "summary": "Render bounded validated Canvas commands."
+    },
+    "Capsule": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Capsule()",
+      "hints": [
+        "Use the Capsule schema signature; do not invent parameters."
+      ],
+      "signature": "Capsule()",
+      "summary": "A capsule (stadium) shape."
+    },
+    "Chart": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_select": {
+          "delivery": "discrete",
+          "payload": "json_object"
+        },
+        "on_selection_change": {
+          "delivery": "coalescible",
+          "payload": "Any"
+        }
+      },
+      "example": "Chart(data=[], selection=State(selection=None).bind.selection)",
+      "hints": [],
+      "signature": "Chart(data: Optional[Sequence[Dict[str, Any]]] = None, x: str = 'x', y: str = 'y', type: str = 'bar', color: Optional[ColorLike] = None, series: Optional[str] = None, *, x_type: str = 'auto', interpolation: str = 'linear', stacking: str = 'standard', symbol: Optional[str] = None, symbol_size: Optional[float] = None, show_legend: bool = True, show_x_axis: bool = True, show_y_axis: bool = True, y_domain: Optional[Sequence[float]] = None, selection: Optional[Union[ChartCoordinate, Binding]] = None, on_selection_change: Optional[Callable[[Any], Any]] = None, on_select: Optional[Callable[[Optional[Dict[str, Any]]], Any]] = None, scrollable_axes: Optional[str] = None, visible_domain: Optional[float] = None, annotation_key: Optional[str] = None, area_opacity: float = 0.3, marks: Optional[Sequence[ChartMark]] = None, selection_x: Optional[str] = None)",
+      "summary": "Render a bounded typed chart model with optional native selection."
+    },
+    "Circle": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Circle()",
+      "hints": [
+        "Use the Circle schema signature; do not invent parameters."
+      ],
+      "signature": "Circle()",
+      "summary": "A circle shape."
+    },
+    "CloseButton": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "CloseButton(title: str = '', system_image: str = 'xmark', systemImage: Optional[str] = None)",
+      "hints": [
+        "Use the CloseButton schema signature; do not invent parameters."
+      ],
+      "signature": "CloseButton(title: str = '', system_image: str = 'xmark', systemImage: Optional[str] = None)",
+      "summary": "A semantic MiniApp close button."
+    },
+    "Color": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Color(value: Optional[ColorLike] = None, red: Optional[float] = None, green: Optional[float] = None, blue: Optional[float] = None, opacity: float = 1.0)",
+      "hints": [
+        "Use the Color schema signature; do not invent parameters."
+      ],
+      "signature": "Color(value: Optional[ColorLike] = None, red: Optional[float] = None, green: Optional[float] = None, blue: Optional[float] = None, opacity: float = 1.0)",
+      "summary": "A solid color view or color value."
+    },
+    "ColorPicker": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "example": "ColorPicker(selection=State(color='#FF0000').bind.color)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "ColorPicker(label: str = '', selection: Optional[Union[str, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Select a color string through a Binding or callback."
+    },
+    "ConfirmationDialog": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        },
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "example": "ConfirmationDialog('Choose', actions=[Action('Cancel', role='cancel')])",
+      "hints": [],
+      "signature": "ConfirmationDialog(title: str = '', message: Optional[str] = None, is_presented: Union[bool, Binding] = False, actions: Optional[Sequence[Union[View, Action]]] = None, isPresented: Optional[Union[bool, Binding]] = None, on_dismiss: Optional[Callable[[], Any]] = None, onDismiss: Optional[Callable[[], Any]] = None)",
+      "summary": "Render a standalone confirmation dialog with complete action nodes."
+    },
+    "ContentUnavailableView": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ContentUnavailableView(title: str = '', system_image: Optional[str] = None, description: Optional[str] = None, systemImage: Optional[str] = None)",
+      "hints": [
+        "Use the ContentUnavailableView schema signature; do not invent parameters."
+      ],
+      "signature": "ContentUnavailableView(title: str = '', system_image: Optional[str] = None, description: Optional[str] = None, systemImage: Optional[str] = None)",
+      "summary": "Empty state placeholder view."
+    },
+    "ControlGroup": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ControlGroup(label: str = '', content: Optional[Sequence[View]] = None, children: Optional[Sequence[View]] = None)",
+      "hints": [
+        "Use the ControlGroup schema signature; do not invent parameters."
+      ],
+      "signature": "ControlGroup(label: str = '', content: Optional[Sequence[View]] = None, children: Optional[Sequence[View]] = None)",
+      "summary": "Group related controls together."
+    },
+    "DatePicker": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "example": "DatePicker(selection=State(date='2026-08-04').bind.date)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "DatePicker(label: str = '', selection: Optional[Union[str, Binding]] = None, components: str = 'date', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Select an ISO-8601 date through a Binding or callback."
+    },
+    "DisclosureGroup": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "bool"
+        }
+      },
+      "example": "DisclosureGroup('Details', is_expanded=State(open=False).bind.open)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "DisclosureGroup(label: str = '', is_expanded: Optional[Union[bool, Binding]] = None, content: Optional[ViewChild] = None, isExpanded: Optional[Union[bool, Binding]] = None, children: Optional[ViewChild] = None, on_change: Optional[Callable[[bool], None]] = None, onChange: Optional[Callable[[bool], None]] = None)",
+      "summary": "Coordinate disclosure expansion with a Boolean Binding."
+    },
+    "Divider": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Divider()",
+      "hints": [
+        "Use the Divider schema signature; do not invent parameters."
+      ],
+      "signature": "Divider()",
+      "summary": "Thin horizontal line separator."
+    },
+    "EditButton": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "EditButton()",
+      "hints": [
+        "Use the EditButton schema signature; do not invent parameters."
+      ],
+      "signature": "EditButton()",
+      "summary": "System edit-mode toggle button."
+    },
+    "Ellipse": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Ellipse()",
+      "hints": [
+        "Use the Ellipse schema signature; do not invent parameters."
+      ],
+      "signature": "Ellipse()",
+      "summary": "An ellipse shape."
+    },
+    "EnvironmentReader": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "Dict[str, Any]"
+        }
+      },
+      "example": "EnvironmentReader(content: Optional[ViewChild] = None, values: Optional[Union[Binding, Mapping[str, Any]]] = None, on_change: Optional[Callable[[Dict[str, Any]], Any]] = None, keys: Optional[Union[str, Sequence[str]]] = None, onChange: Optional[Callable[[Dict[str, Any]], Any]] = None, children: Optional[ViewChild] = None)",
+      "hints": [
+        "Use the EnvironmentReader schema signature; do not invent parameters."
+      ],
+      "signature": "EnvironmentReader(content: Optional[ViewChild] = None, values: Optional[Union[Binding, Mapping[str, Any]]] = None, on_change: Optional[Callable[[Dict[str, Any]], Any]] = None, keys: Optional[Union[str, Sequence[str]]] = None, onChange: Optional[Callable[[Dict[str, Any]], Any]] = None, children: Optional[ViewChild] = None)",
+      "summary": "Transparent container that reports selected native environment values."
+    },
+    "FileImporter": {
+      "capabilities_all": [
+        "file_system"
+      ],
+      "capabilities_any": [],
+      "events": {
+        "on_error": {
+          "delivery": "discrete",
+          "payload": "Dict[str, Any]"
+        },
+        "on_picked": {
+          "delivery": "terminal",
+          "payload": "Sequence[str]"
+        }
+      },
+      "example": "FileImporter(on_picked=handle_files)",
+      "hints": [],
+      "signature": "FileImporter(allowed_types: Optional[Union[str, Sequence[str]]] = None, allows_multiple: bool = False, copy: bool = True, on_picked: Optional[Callable] = None, label: Optional[View] = None, allowedTypes: Optional[Union[str, Sequence[str]]] = None, allowsMultiple: Optional[bool] = None, onPicked: Optional[Callable] = None, *, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, **kwargs: Any)",
+      "summary": "Import user-selected files through the system picker."
+    },
+    "ForEach": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_delete": {
+          "delivery": "discrete",
+          "payload": "{indexes: list[int], keys: list[str]}"
+        },
+        "on_move": {
+          "delivery": "discrete",
+          "payload": "{from: list[int], to: int}"
+        }
+      },
+      "example": "ForEach(items, row_builder=row, key=lambda item: item['id'])",
+      "hints": [
+        "One-shot iterators are snapshotted once; key is strongly recommended for mutable collections.",
+        "on_delete receives both source indexes and the corresponding stable keys."
+      ],
+      "signature": "ForEach(data: Any, row_builder: Optional[Callable] = None, key: Optional[Union[str, Callable]] = None, rowBuilder: Optional[Callable] = None, content: Optional[Callable] = None, edit_actions: Optional[Union[str, Sequence[str]]] = None, on_move: Optional[Callable] = None, on_delete: Optional[Callable] = None, editActions: Optional[Union[str, Sequence[str]]] = None, onMove: Optional[Callable] = None, onDelete: Optional[Callable] = None)",
+      "summary": "Build bounded rows whose identity survives insertion, deletion, and movement."
+    },
+    "Form": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Form(content: Optional[Sequence[View]] = None)",
+      "hints": [
+        "Use the Form schema signature; do not invent parameters."
+      ],
+      "signature": "Form(content: Optional[Sequence[View]] = None)",
+      "summary": "Grouped settings form."
+    },
+    "Gauge": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Gauge(value: float = 0.0, min_value: float = 0.0, max_value: float = 1.0, label: str = '', minValue: Optional[float] = None, maxValue: Optional[float] = None)",
+      "hints": [
+        "Use the Gauge schema signature; do not invent parameters."
+      ],
+      "signature": "Gauge(value: float = 0.0, min_value: float = 0.0, max_value: float = 1.0, label: str = '', minValue: Optional[float] = None, maxValue: Optional[float] = None)",
+      "summary": "Value gauge indicator."
+    },
+    "GeometryReader": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "None"
+        },
+        "on_geometry": {
+          "delivery": "coalescible",
+          "payload": "None"
+        }
+      },
+      "example": "GeometryReader(content: Optional[ViewChild] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, children: Optional[ViewChild] = None, on_geometry: Optional[Callable] = None, onGeometry: Optional[Callable] = None)",
+      "hints": [
+        "Use the GeometryReader schema signature; do not invent parameters."
+      ],
+      "signature": "GeometryReader(content: Optional[ViewChild] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, children: Optional[ViewChild] = None, on_geometry: Optional[Callable] = None, onGeometry: Optional[Callable] = None)",
+      "summary": "Read the parent's size and position."
+    },
+    "Grid": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Grid(content: Optional[Sequence[View]] = None, alignment: str = 'center', horizontal_spacing: Optional[float] = None, vertical_spacing: Optional[float] = None, horizontalSpacing: Optional[float] = None, verticalSpacing: Optional[float] = None)",
+      "hints": [
+        "Use the Grid schema signature; do not invent parameters."
+      ],
+      "signature": "Grid(content: Optional[Sequence[View]] = None, alignment: str = 'center', horizontal_spacing: Optional[float] = None, vertical_spacing: Optional[float] = None, horizontalSpacing: Optional[float] = None, verticalSpacing: Optional[float] = None)",
+      "summary": "Precise grid layout (like HTML ``<table>``)."
+    },
+    "GridRow": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "GridRow(content: Optional[Sequence[View]] = None, alignment: Optional[str] = None)",
+      "hints": [
+        "Use the GridRow schema signature; do not invent parameters."
+      ],
+      "signature": "GridRow(content: Optional[Sequence[View]] = None, alignment: Optional[str] = None)",
+      "summary": "A single row inside a ``Grid``."
+    },
+    "Group": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Group(content: Optional[Sequence[View]] = None)",
+      "hints": [
+        "Use the Group schema signature; do not invent parameters."
+      ],
+      "signature": "Group(content: Optional[Sequence[View]] = None)",
+      "summary": "Logical grouping — does not add any visual element or layout."
+    },
+    "GroupBox": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "GroupBox(label: Optional[str] = None, content: Optional[ViewChild] = None, children: Optional[Sequence[View]] = None)",
+      "hints": [
+        "Use the GroupBox schema signature; do not invent parameters."
+      ],
+      "signature": "GroupBox(label: Optional[str] = None, content: Optional[ViewChild] = None, children: Optional[Sequence[View]] = None)",
+      "summary": "Titled content group box."
+    },
+    "HStack": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "HStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "hints": [
+        "Use the HStack schema signature; do not invent parameters."
+      ],
+      "signature": "HStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "summary": "Horizontal stack layout."
+    },
+    "Image": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Image(name: Optional[str] = None, system_name: Optional[str] = None, systemName: Optional[str] = None)",
+      "hints": [
+        "Use the Image schema signature; do not invent parameters."
+      ],
+      "signature": "Image(name: Optional[str] = None, system_name: Optional[str] = None, systemName: Optional[str] = None)",
+      "summary": "Display an SF Symbol or named image asset."
+    },
+    "InlinePickerStyle": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "json_value"
+        }
+      },
+      "example": "InlinePickerStyle(['A'], selection=State(choice='A').bind.choice)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "InlinePickerStyle(options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, selection: Optional[Union[Any, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Select one inline option through a Binding or callback."
+    },
+    "Label": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Label(title: str = '', system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "hints": [
+        "Use the Label schema signature; do not invent parameters."
+      ],
+      "signature": "Label(title: str = '', system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "summary": "Title + icon combination (SF Symbol or custom image)."
+    },
+    "LabeledContent": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "LabeledContent(label: str = '', value: Optional[str] = None, content: Optional[View] = None)",
+      "hints": [
+        "Use the LabeledContent schema signature; do not invent parameters."
+      ],
+      "signature": "LabeledContent(label: str = '', value: Optional[str] = None, content: Optional[View] = None)",
+      "summary": "Label-value pair for settings rows."
+    },
+    "LazyHGrid": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "LazyHGrid(rows=[GridItem.fixed(44)], content=items)",
+      "hints": [],
+      "signature": "LazyHGrid(rows: Optional[Sequence[Union[GridItem, Mapping[str, Any]]]] = None, content: Optional[ViewChild] = None, spacing: Optional[float] = None, children: Optional[ViewChild] = None)",
+      "summary": "Render a lazy horizontal grid from typed or legacy grid items."
+    },
+    "LazyHStack": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "LazyHStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "hints": [
+        "Use the LazyHStack schema signature; do not invent parameters."
+      ],
+      "signature": "LazyHStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "summary": "Lazy horizontal stack."
+    },
+    "LazyVGrid": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "LazyVGrid(columns=[GridItem.adaptive(120)], content=items)",
+      "hints": [
+        "Legacy grid_item(), flexible(), fixed(), and adaptive() dictionaries remain accepted."
+      ],
+      "signature": "LazyVGrid(columns: Optional[Sequence[Union[GridItem, Mapping[str, Any]]]] = None, content: Optional[ViewChild] = None, spacing: Optional[float] = None, children: Optional[ViewChild] = None)",
+      "summary": "Render a lazy vertical grid from typed or legacy grid items."
+    },
+    "LazyVStack": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "LazyVStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "hints": [
+        "Use the LazyVStack schema signature; do not invent parameters."
+      ],
+      "signature": "LazyVStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "summary": "Lazy vertical stack — renders children on demand."
+    },
+    "Link": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Link(title: str = '', url: str = '')",
+      "hints": [
+        "Use the Link schema signature; do not invent parameters."
+      ],
+      "signature": "Link(title: str = '', url: str = '')",
+      "summary": "Tappable hyperlink that opens a URL."
+    },
+    "List": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "str_or_sequence"
+        }
+      },
+      "example": "List([], selection=State(selected=[]).bind.selected, edit_mode='active')",
+      "hints": [
+        "ForEach rows provide their own delete and move operations."
+      ],
+      "signature": "List(content: Optional[Sequence[View]] = None, selection: Optional[Union[str, Sequence[str], Binding]] = None, on_change: Optional[Callable] = None, edit_mode: Optional[Union[str, bool]] = None, onChange: Optional[Callable] = None, editMode: Optional[Union[str, bool]] = None)",
+      "summary": "Coordinate native list selection and explicit edit mode."
+    },
+    "MapView": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_marker_tap": {
+          "delivery": "discrete",
+          "payload": "Dict[str, Any]"
+        },
+        "on_region_change": {
+          "delivery": "coalescible",
+          "payload": "map_region"
+        },
+        "on_selection_change": {
+          "delivery": "discrete",
+          "payload": "Optional[str]"
+        }
+      },
+      "example": "MapView(region=State(region={}).bind.region)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "MapView(latitude: float = 37.7749, longitude: float = -122.4194, span: float = 0.05, markers: Optional[Sequence[Dict[str, Any]]] = None, map_style: str = 'automatic', mapStyle: Optional[str] = None, *, region: Optional[Union[Mapping[str, Any], Binding]] = None, on_region_change: Optional[Callable[[Dict[str, float]], Any]] = None, selection: Optional[Union[str, Binding]] = None, on_selection_change: Optional[Callable[[Optional[str]], Any]] = None, on_marker_tap: Optional[Callable[[Dict[str, Any]], Any]] = None, overlays: Optional[Sequence[Dict[str, Any]]] = None, shows_user_location: bool = False, controls: Optional[Sequence[str]] = None, interaction_modes: Any = 'all', camera_frequency: str = 'on_end', shows_traffic: bool = False, elevation: str = 'automatic')",
+      "summary": "Coordinate map camera region and marker selection with bindings."
+    },
+    "Menu": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        },
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "example": "Menu('More', [Button('Rename', action=rename)])",
+      "hints": [],
+      "signature": "Menu(title: str = '', content: Optional[Sequence[Union[View, Action]]] = None, children: Optional[Sequence[Union[View, Action]]] = None, system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "summary": "Render complete action nodes without discarding their modifiers."
+    },
+    "MultiDatePicker": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "Sequence[str]"
+        }
+      },
+      "example": "MultiDatePicker(selection=State(dates=[]).bind.dates)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "MultiDatePicker(title: str = '', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, selection: Optional[Union[str, Sequence[str], Binding]] = None, value: Optional[Union[str, Sequence[str], Binding]] = None)",
+      "summary": "Select multiple ISO date strings through a Binding or callback."
+    },
+    "NavigationLink": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "NavigationLink(title: Optional[str] = None, destination: Optional[View] = None, label: Optional[View] = None)",
+      "hints": [
+        "Use the NavigationLink schema signature; do not invent parameters."
+      ],
+      "signature": "NavigationLink(title: Optional[str] = None, destination: Optional[View] = None, label: Optional[View] = None)",
+      "summary": "Push a destination view onto the navigation stack."
+    },
+    "NavigationSplitView": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "example": "NavigationSplitView(column_visibility=State(column='all').bind.column)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "NavigationSplitView(sidebar: Optional[View] = None, detail: Optional[View] = None, supplementary: Optional[View] = None, column_visibility: Union[str, Binding] = 'all', on_change: Optional[Callable[[str], Any]] = None, onChange: Optional[Callable[[str], Any]] = None)",
+      "summary": "Coordinate system-driven split-view visibility with a Binding."
+    },
+    "NavigationStack": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_pop": {
+          "delivery": "discrete",
+          "payload": "{count: int, remaining_route_ids: list[str], revision: int}"
+        }
+      },
+      "example": "NavigationStack(root=home, path=NavigationPath())",
+      "hints": [
+        "Interactive pops are accepted only against the route revision that initiated them.",
+        "Use NavigationPath.snapshot()/restore() for bounded JSON-safe restoration."
+      ],
+      "signature": "NavigationStack(content: Optional[View] = None, path: Optional[NavigationPath] = None, destinations: Optional[Dict[str, Callable]] = None)",
+      "summary": "Render a route-identity-based navigation stack with restorable paths."
+    },
+    "Overlay": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Overlay(content: Optional[View] = None, overlay: Optional[View] = None, alignment: str = 'center')",
+      "hints": [
+        "Use the Overlay schema signature; do not invent parameters."
+      ],
+      "signature": "Overlay(content: Optional[View] = None, overlay: Optional[View] = None, alignment: str = 'center')",
+      "summary": "Layer an overlay view on top of content."
+    },
+    "PasteButton": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_paste": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "example": "PasteButton(on_paste: Optional[Callable] = None, onPaste: Optional[Callable] = None)",
+      "hints": [
+        "Use the PasteButton schema signature; do not invent parameters."
+      ],
+      "signature": "PasteButton(on_paste: Optional[Callable] = None, onPaste: Optional[Callable] = None)",
+      "summary": "System paste button (iOS 16+)."
+    },
+    "Path": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Path(commands=[{'move': [0, 0]}, {'line': [10, 10]}])",
+      "hints": [],
+      "signature": "Path(commands: Optional[Sequence[Dict[str, Any]]] = None, fill: Optional[ColorLike] = None, stroke: Optional[ColorLike] = None, line_width: Optional[float] = None)",
+      "summary": "Render a bounded typed vector path while preserving legacy command arrays."
+    },
+    "PhotoPicker": {
+      "capabilities_all": [
+        "photos"
+      ],
+      "capabilities_any": [],
+      "events": {
+        "on_error": {
+          "delivery": "discrete",
+          "payload": "Dict[str, Any]"
+        },
+        "on_picked": {
+          "delivery": "terminal",
+          "payload": "Sequence[str]"
+        }
+      },
+      "example": "PhotoPicker(on_picked=handle_images)",
+      "hints": [],
+      "signature": "PhotoPicker(selection_limit: int = 1, filter: str = 'images', on_picked: Optional[Callable] = None, label: Optional[View] = None, selectionLimit: Optional[int] = None, onPicked: Optional[Callable] = None, *, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, onError: Optional[Callable[[Dict[str, Any]], Any]] = None, **kwargs: Any)",
+      "summary": "Present the system photo picker under Photos authority."
+    },
+    "Picker": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "json_value"
+        }
+      },
+      "example": "Picker('Color', selection=State(color='red').bind.color, options=[Option('red', 'red', 'Red')])",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported.",
+        "Option identity, callback value, and displayed label are independent."
+      ],
+      "signature": "Picker(label: str = '', selection: Optional[Union[Any, Binding]] = None, options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Select one option through a Binding or callback."
+    },
+    "Popover": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_dismiss": {
+          "delivery": "terminal",
+          "payload": "None"
+        }
+      },
+      "example": "Popover(is_presented=False, content=lambda: Text('Details'))",
+      "hints": [],
+      "signature": "Popover(is_presented: Union[bool, Binding] = False, content: Optional[Union[View, Sequence[View], Callable[[], View]]] = None, trigger: Optional[View] = None, isPresented: Optional[Union[bool, Binding]] = None, on_dismiss: Optional[Callable[[], Any]] = None, onDismiss: Optional[Callable[[], Any]] = None)",
+      "summary": "Render an adaptive standalone popover with generation-owned lazy content."
+    },
+    "ProgressView": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ProgressView(label: Optional[str] = None, value: Optional[float] = None, total: float = 1.0)",
+      "hints": [
+        "Use the ProgressView schema signature; do not invent parameters."
+      ],
+      "signature": "ProgressView(label: Optional[str] = None, value: Optional[float] = None, total: float = 1.0)",
+      "summary": "Determinate or indeterminate progress indicator."
+    },
+    "Rectangle": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Rectangle()",
+      "hints": [
+        "Use the Rectangle schema signature; do not invent parameters."
+      ],
+      "signature": "Rectangle()",
+      "summary": "A rectangle shape."
+    },
+    "Refreshable": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_refresh": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "example": "Refreshable(on_refresh: Optional[Callable] = None, onRefresh: Optional[Callable] = None, content: Optional[ViewChild] = None)",
+      "hints": [
+        "Use the Refreshable schema signature; do not invent parameters."
+      ],
+      "signature": "Refreshable(on_refresh: Optional[Callable] = None, onRefresh: Optional[Callable] = None, content: Optional[ViewChild] = None)",
+      "summary": "Pull-to-refresh container."
+    },
+    "RenameButton": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "example": "RenameButton(action: Optional[Callable] = None)",
+      "hints": [
+        "Use the RenameButton schema signature; do not invent parameters."
+      ],
+      "signature": "RenameButton(action: Optional[Callable] = None)",
+      "summary": "System rename button."
+    },
+    "RoundedRectangle": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "RoundedRectangle(corner_radius: float = 10, cornerRadius: Optional[float] = None)",
+      "hints": [
+        "Use the RoundedRectangle schema signature; do not invent parameters."
+      ],
+      "signature": "RoundedRectangle(corner_radius: float = 10, cornerRadius: Optional[float] = None)",
+      "summary": "A rounded rectangle shape."
+    },
+    "SafeAreaInset": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "SafeAreaInset(edge: str = 'bottom', content: Optional[View] = None)",
+      "hints": [
+        "Use the SafeAreaInset schema signature; do not invent parameters."
+      ],
+      "signature": "SafeAreaInset(edge: str = 'bottom', content: Optional[View] = None)",
+      "summary": "Pin content to a safe-area edge."
+    },
+    "ScrollView": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ScrollView(content=rows, axes='vertical')",
+      "hints": [
+        "Keyboard dismissal is opt-in through scroll_dismisses_keyboard()."
+      ],
+      "signature": "ScrollView(content: Optional[ViewChild] = None, axes: str = 'vertical', shows_indicators: bool = True, showsIndicators: Optional[bool] = None)",
+      "summary": "Render a scroll container with a validated axis set."
+    },
+    "ScrollViewReader": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ScrollViewReader(rows, scroll_to='row-42', anchor='center')",
+      "hints": [
+        "A declarative scroll_to value is consumed once per changed target."
+      ],
+      "signature": "ScrollViewReader(content: Optional[ViewChild] = None, axes: str = 'vertical', shows_indicators: bool = True, scroll_to: Optional[str] = None, anchor: str = 'top', showsIndicators: Optional[bool] = None, scrollTo: Optional[str] = None, children: Optional[ViewChild] = None)",
+      "summary": "Scroll to a stable child identity with a validated anchor."
+    },
+    "SearchField": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "str"
+        },
+        "on_submit": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "example": "SearchField(text=State(query='').bind.query)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "SearchField(text: Union[str, Binding] = '', placeholder: str = 'Search', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, on_submit: Optional[Callable] = None, onSubmit: Optional[Callable] = None)",
+      "summary": "Edit standalone search text through a Binding or callback."
+    },
+    "Section": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Section(content: Optional[ViewChild] = None, *, header: Optional[Union[str, View]] = None, footer: Optional[Union[str, View]] = None, children: Optional[ViewChild] = None, key: Optional[str] = None)",
+      "hints": [
+        "Use the Section schema signature; do not invent parameters."
+      ],
+      "signature": "Section(content: Optional[ViewChild] = None, *, header: Optional[Union[str, View]] = None, footer: Optional[Union[str, View]] = None, children: Optional[ViewChild] = None, key: Optional[str] = None)",
+      "summary": "Section inside a ``List`` or ``Form`` with optional header/footer."
+    },
+    "SecureField": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "str"
+        },
+        "on_submit": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "example": "SecureField('Password', text=State(password='').bind.password)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported.",
+        "IME marked text is never overwritten by an external rebuild."
+      ],
+      "signature": "SecureField(placeholder: str = '', text: Union[str, Binding] = '', on_change: Optional[Callable] = None, on_submit: Optional[Callable] = None, onChange: Optional[Callable] = None, onSubmit: Optional[Callable] = None)",
+      "summary": "Edit a protected single-line string through a Binding or callback."
+    },
+    "SegmentedControl": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "json_value"
+        }
+      },
+      "example": "SegmentedControl(['A', 'B'], selection=State(tab='A').bind.tab)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "SegmentedControl(options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, selection: Optional[Union[Any, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Select one segment through a Binding or callback."
+    },
+    "ShareLink": {
+      "capabilities_all": [
+        "external_navigation"
+      ],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ShareLink(items=[ShareItem.file(FileResource(path))])",
+      "hints": [
+        "Plain item strings keep their compatibility behavior."
+      ],
+      "signature": "ShareLink(item: str = '', subject: Optional[str] = None, message: Optional[str] = None, *, items: Optional[Sequence[ShareItem]] = None, label: Optional[View] = None)",
+      "summary": "Share typed text, URL, or session-authorized files."
+    },
+    "SignInWithAppleButton": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_complete": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "example": "SignInWithAppleButton(type: str = 'signIn', on_complete: Optional[Callable] = None, onComplete: Optional[Callable] = None)",
+      "hints": [
+        "Use the SignInWithAppleButton schema signature; do not invent parameters."
+      ],
+      "signature": "SignInWithAppleButton(type: str = 'signIn', on_complete: Optional[Callable] = None, onComplete: Optional[Callable] = None)",
+      "summary": "Apple Sign-In button."
+    },
+    "Slider": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "float"
+        }
+      },
+      "example": "Slider(value=0.5, minimum=0, maximum=1)",
+      "hints": [
+        "Use Binding for two-way state when available."
+      ],
+      "signature": "Slider(value: Union[float, Binding] = 0.0, minimum: float = 0.0, maximum: float = 1.0, step: Optional[float] = None, label: str = '', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, min_value: Optional[float] = None, max_value: Optional[float] = None, minValue: Optional[float] = None, maxValue: Optional[float] = None)",
+      "summary": "Bind or report a finite value inside an ordered range."
+    },
+    "Spacer": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Spacer(min_length: Optional[float] = None, minLength: Optional[float] = None)",
+      "hints": [
+        "Use the Spacer schema signature; do not invent parameters."
+      ],
+      "signature": "Spacer(min_length: Optional[float] = None, minLength: Optional[float] = None)",
+      "summary": "Flexible space that expands to fill available room."
+    },
+    "Stepper": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "int"
+        }
+      },
+      "example": "Stepper('Count', value=State(count=0).bind.count)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "Stepper(label: str = '', value: Union[int, Binding] = 0, minimum: int = 0, maximum: int = 100, step: int = 1, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Increment or decrement an integer Binding inside a bounded range."
+    },
+    "SwipeActions": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "action": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "example": "SwipeActions(content=row, trailing=[Action('Delete', remove)])",
+      "hints": [
+        "Compatibility mode renders a visible diagnostic placeholder when content is missing; strict mode rejects it."
+      ],
+      "signature": "SwipeActions(content: Optional[View] = None, leading: Optional[Sequence[Union[View, Action]]] = None, trailing: Optional[Sequence[Union[View, Action]]] = None)",
+      "summary": "Attach complete, modifier-preserving swipe action nodes to a row."
+    },
+    "Tab": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Tab('Inbox', system_image='tray', badge='New', tag=0)",
+      "hints": [],
+      "signature": "Tab(title: str = '', system_image: Optional[str] = None, image: Optional[str] = None, content: Optional[View] = None, badge: Optional[Union[int, str]] = None, tag: Optional[Union[int, str]] = None, systemImage: Optional[str] = None, role: Optional[str] = None, key: Optional[str] = None)",
+      "summary": "Declare a stable tab identity, native label, and integer or text badge."
+    },
+    "TabView": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "Union[int, str]"
+        }
+      },
+      "example": "TabView(tabs=[Tab('Home', tag=0)], selection=State(tab=0).bind.tab)",
+      "hints": [
+        "Tabs without an explicit tag receive a stable compatibility tag by position."
+      ],
+      "signature": "TabView(tabs: Optional[Sequence[\"Tab\"]] = None, selection: Optional[Union[int, str, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Coordinate native tab selection using stable, unique string or integer tags."
+    },
+    "Table": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_select": {
+          "delivery": "discrete",
+          "payload": "json_object"
+        }
+      },
+      "example": "Table(data=rows, columns=[TableColumn('name', 'Name')])",
+      "hints": [
+        "Legacy column dictionaries remain accepted."
+      ],
+      "signature": "Table(data: Optional[Sequence[Dict[str, Any]]] = None, columns: Optional[Sequence[Union[TableColumn, Mapping[str, Any]]]] = None, on_select: Optional[Callable] = None, onSelect: Optional[Callable] = None)",
+      "summary": "Render a table with stable column identity and scalar cell formatting."
+    },
+    "Text": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "Text(\"Hello\")",
+      "hints": [
+        "Prefer for short labels and status text."
+      ],
+      "signature": "Text(content: str = '')",
+      "summary": "Render text from a static or state-backed value."
+    },
+    "TextEditor": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "str"
+        },
+        "on_find_presented_change": {
+          "delivery": "discrete",
+          "payload": "bool"
+        },
+        "on_selection_change": {
+          "delivery": "coalescible",
+          "payload": "utf16_range"
+        }
+      },
+      "example": "TextEditor(State(text='').bind.text)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported.",
+        "Selection start/end values are UTF-16 offsets, matching NSRange."
+      ],
+      "signature": "TextEditor(text: Union[str, Binding] = '', on_change: Optional[Callable[[str], Any]] = None, onChange: Optional[Callable[[str], Any]] = None, *, selection: Optional[Union[Binding, TextSelection, Mapping[str, Union[int, str]], Tuple[int, int]]] = None, on_selection_change: Optional[Callable[[Dict[str, int]], Any]] = None, find_presented: Union[bool, Binding] = False, on_find_presented_change: Optional[Callable[[bool], Any]] = None, find_disabled: bool = False, replace_disabled: bool = False, writing_tools_behavior: str = 'automatic', keyboard_type: str = 'default', autocapitalization: str = 'sentences', autocorrection_disabled: bool = False, onSelectionChange: Optional[Callable[[Dict[str, int]], Any]] = None, findPresented: Optional[Union[bool, Binding]] = None, onFindPresentedChange: Optional[Callable[[bool], Any]] = None)",
+      "summary": "Edit text, selection, and find presentation with independent bindings."
+    },
+    "TextField": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "coalescible",
+          "payload": "str"
+        },
+        "on_submit": {
+          "delivery": "discrete",
+          "payload": "str"
+        }
+      },
+      "example": "TextField('Name', text=State(name='').bind.name)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported.",
+        "IME marked text is never overwritten by an external rebuild."
+      ],
+      "signature": "TextField(placeholder: str = '', text: Union[str, Binding] = '', on_change: Optional[Callable] = None, on_submit: Optional[Callable] = None, keyboard_type: Optional[str] = None, autocapitalization: Optional[str] = None, autocorrection_disabled: bool = False, submit_label: Optional[str] = None, onChange: Optional[Callable] = None, onSubmit: Optional[Callable] = None, keyboardType: Optional[str] = None, autoCapitalization: Optional[str] = None, autocorrectionDisabled: Optional[bool] = None, submitLabel: Optional[str] = None, value: Optional[Union[str, Binding]] = None, **kwargs: Any)",
+      "summary": "Edit a single-line string through a revisioned Binding or callback."
+    },
+    "TextFieldLink": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_submit": {
+          "delivery": "discrete",
+          "payload": "None"
+        }
+      },
+      "example": "TextFieldLink(title: str = '', prompt: str = '', on_submit: Optional[Callable] = None, onSubmit: Optional[Callable] = None)",
+      "hints": [
+        "Use the TextFieldLink schema signature; do not invent parameters."
+      ],
+      "signature": "TextFieldLink(title: str = '', prompt: str = '', on_submit: Optional[Callable] = None, onSubmit: Optional[Callable] = None)",
+      "summary": "Text field that triggers a submission action."
+    },
+    "TimelineView": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "TimelineView(interval: float = 1.0, content: Optional[View] = None)",
+      "hints": [
+        "Use the TimelineView schema signature; do not invent parameters."
+      ],
+      "signature": "TimelineView(interval: float = 1.0, content: Optional[View] = None)",
+      "summary": "Periodically updating view (e.g., clocks)."
+    },
+    "Toggle": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "bool"
+        }
+      },
+      "example": "Toggle('Enabled', is_on=State(enabled=False).bind.enabled)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "Toggle(label: str = '', is_on: Union[bool, Binding] = False, on_change: Optional[Callable] = None, isOn: Optional[Union[bool, Binding]] = None, onChange: Optional[Callable] = None, value: Optional[Union[bool, Binding]] = None)",
+      "summary": "Edit a Boolean value through a revisioned Binding or callback."
+    },
+    "ToolbarItem": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ToolbarItem(placement: str = 'automatic', content: Optional[View] = None, role: Optional[str] = None)",
+      "hints": [
+        "Use the ToolbarItem schema signature; do not invent parameters."
+      ],
+      "signature": "ToolbarItem(placement: str = 'automatic', content: Optional[View] = None, role: Optional[str] = None)",
+      "summary": "An item placed in a toolbar."
+    },
+    "ToolbarSpacer": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ToolbarSpacer(sizing: str = 'fixed', placement: str = 'automatic')",
+      "hints": [
+        "Use the ToolbarSpacer schema signature; do not invent parameters."
+      ],
+      "signature": "ToolbarSpacer(sizing: str = 'fixed', placement: str = 'automatic')",
+      "summary": "An iOS 26 SwiftUI ``ToolbarSpacer`` item for separating toolbar groups."
+    },
+    "VStack": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "VStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "hints": [
+        "Use the VStack schema signature; do not invent parameters."
+      ],
+      "signature": "VStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "summary": "Vertical stack layout."
+    },
+    "VideoPlayer": {
+      "capabilities_all": [
+        "media"
+      ],
+      "capabilities_any": [],
+      "events": {},
+      "example": "VideoPlayer(source=MediaSource.remote(\"https://example.com/video.mp4\"))",
+      "hints": [],
+      "signature": "VideoPlayer(url: str = '', autoplay: bool = False, loop: bool = False, show_controls: bool = True, presentation: str = 'inline', allows_fullscreen: bool = True, allows_pip: bool = True, allows_airplay: bool = True, video_gravity: str = 'resizeAspect', enters_fullscreen_when_playback_begins: bool = False, exits_fullscreen_when_playback_ends: bool = True, showControls: Optional[bool] = None, allowsFullscreen: Optional[bool] = None, allowsPiP: Optional[bool] = None, allowsPictureInPicture: Optional[bool] = None, allowsAirPlay: Optional[bool] = None, videoGravity: Optional[str] = None, entersFullscreenWhenPlaybackBegins: Optional[bool] = None, exitsFullscreenWhenPlaybackEnds: Optional[bool] = None, allows_picture_in_picture: Optional[bool] = None, player: Optional[PlayerController] = None, player_id: Optional[str] = None, pause_on_disappear: Optional[bool] = None, *, source: Optional[MediaSource] = None)",
+      "summary": "Play an owner-scoped typed or legacy media source."
+    },
+    "ViewThatFits": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ViewThatFits(content: Optional[Sequence[View]] = None)",
+      "hints": [
+        "Use the ViewThatFits schema signature; do not invent parameters."
+      ],
+      "signature": "ViewThatFits(content: Optional[Sequence[View]] = None)",
+      "summary": "Picks the first child that fits the available space."
+    },
+    "WebView": {
+      "capabilities_all": [
+        "network"
+      ],
+      "capabilities_any": [],
+      "events": {
+        "on_command_result": {
+          "delivery": "discrete",
+          "payload": "json_object"
+        },
+        "on_download": {
+          "delivery": "terminal",
+          "payload": "str"
+        },
+        "on_download_error": {
+          "delivery": "terminal",
+          "payload": "AppUIError"
+        },
+        "on_error": {
+          "delivery": "discrete",
+          "payload": "AppUIError"
+        },
+        "on_message": {
+          "delivery": "discrete",
+          "payload": "json_object"
+        },
+        "on_navigation_change": {
+          "delivery": "coalescible",
+          "payload": "Mapping[str, object]"
+        }
+      },
+      "example": "WebView(url=\"https://example.com\", budget=ResourceBudget(max_bytes=8_000_000))",
+      "hints": [
+        "Download operations are cancelled with the view/run lease and never escape the declared host policy."
+      ],
+      "signature": "WebView(url: Optional[str] = None, html: Optional[str] = None, *, base_url: Optional[str] = None, allows_javascript: bool = True, allows_navigation_gestures: bool = True, allows_link_preview: bool = True, custom_user_agent: Optional[str] = None, allowed_hosts: Optional[Sequence[str]] = None, data_store: str = 'default', navigation_state: Optional[Union[Mapping[str, Any], Binding]] = None, on_navigation_change: Optional[Callable[[Dict[str, Any]], Any]] = None, on_message: Optional[Callable[[Dict[str, Any]], Any]] = None, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, command: Any = None, on_command_result: Optional[Callable[[Dict[str, Any]], Any]] = None, allows_downloads: bool = False, on_download: Optional[Callable[[str], Any]] = None, on_download_error: Optional[Callable[[Dict[str, Any]], Any]] = None, progress_minimum_interval: float = 0.1, budget: Optional[Union[ResourceBudget, Mapping[str, Any]]] = None)",
+      "summary": "Render authorized web or local HTML with policy, JS messages, and bounded downloads."
+    },
+    "WheelPicker": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {
+        "on_change": {
+          "delivery": "discrete",
+          "payload": "json_value"
+        }
+      },
+      "example": "WheelPicker(['A'], selection=State(choice='A').bind.choice)",
+      "hints": [
+        "Binding proposals are revision checked and return a canonical receipt.",
+        "The legacy scalar plus on_change form remains supported."
+      ],
+      "signature": "WheelPicker(options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, selection: Optional[Union[Any, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "summary": "Select one wheel option through a Binding or callback."
+    },
+    "ZStack": {
+      "capabilities_all": [],
+      "capabilities_any": [],
+      "events": {},
+      "example": "ZStack(content: Optional[Sequence[View]] = None, alignment: str = 'center')",
+      "hints": [
+        "Use the ZStack schema signature; do not invent parameters."
+      ],
+      "signature": "ZStack(content: Optional[Sequence[View]] = None, alignment: str = 'center')",
+      "summary": "Overlay stack — children layered on top of each other."
+    }
+  }
+}

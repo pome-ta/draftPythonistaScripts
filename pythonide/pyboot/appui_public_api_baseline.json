@@ -1,0 +1,7093 @@
+{
+  "attributes": {
+    "ColorLike": {
+      "annotation": null,
+      "value": "Union[str, Tuple[float, ...], int, float]"
+    },
+    "NavigationView": {
+      "annotation": null,
+      "value": "NavigationStack"
+    },
+    "ViewChild": {
+      "annotation": null,
+      "value": "Union['View', Sequence['View']]"
+    },
+    "infinity": {
+      "annotation": "float",
+      "value": null
+    }
+  },
+  "classes": {
+    "Alert": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "AsyncImage": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "AttributedText": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Badge": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Button": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "CameraPicker": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Canvas": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_commands": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Sequence[Dict[str, Any]]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "commands"
+              },
+              {
+                "annotation": "Optional[DrawingContext]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "context"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "Capsule": {
+      "attributes": {},
+      "bases": [
+        "_Shape"
+      ],
+      "methods": {}
+    },
+    "Chart": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_data": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Sequence[Dict[str, Any]]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "data"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "Circle": {
+      "attributes": {},
+      "bases": [
+        "_Shape"
+      ],
+      "methods": {}
+    },
+    "CloseButton": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Color": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ColorPicker": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ConfirmationDialog": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ContentUnavailableView": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ControlGroup": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "DatePicker": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "DisclosureGroup": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Divider": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "DrawingContext": {
+      "attributes": {
+        "commands": {
+          "annotation": "Sequence[Dict[str, Any]]",
+          "value": null
+        }
+      },
+      "bases": [],
+      "methods": {
+        "arc": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "cx"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "cy"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "radius"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "start_angle"
+              },
+              {
+                "annotation": "float",
+                "default": "360",
+                "kind": "positional_or_keyword",
+                "name": "end_angle"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "line_width"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "fill"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "fill_circle": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "cx"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "cy"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "radius"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "fill_ellipse": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "width"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "height"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "fill_path": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Sequence[Tuple[float, float]]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "points"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "close"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "fill_rect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "width"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "height"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "fill_text": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "text"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "16",
+                "kind": "positional_or_keyword",
+                "name": "font_size"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "gradient_rect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "width"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "height"
+              },
+              {
+                "annotation": "Optional[Sequence[ColorLike]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "colors"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "vertical"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "line": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x1"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y1"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x2"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y2"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "line_width"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "rounded_rect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "width"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "height"
+              },
+              {
+                "annotation": "float",
+                "default": "8",
+                "kind": "positional_or_keyword",
+                "name": "corner_radius"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "line_width"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "fill"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "stroke_circle": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "cx"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "cy"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "radius"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "line_width"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "stroke_ellipse": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "width"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "height"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "line_width"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "stroke_path": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Sequence[Tuple[float, float]]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "points"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "line_width"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "close"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "stroke_rect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "width"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "height"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": "'black'",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "line_width"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ]
+      }
+    },
+    "EditButton": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Ellipse": {
+      "attributes": {},
+      "bases": [
+        "_Shape"
+      ],
+      "methods": {}
+    },
+    "FileImporter": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ForEach": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Form": {
+      "attributes": {},
+      "bases": [
+        "_ContainerView"
+      ],
+      "methods": {}
+    },
+    "Gauge": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "GeometryReader": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Grid": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "GridRow": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Group": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "GroupBox": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "HStack": {
+      "attributes": {},
+      "bases": [
+        "_ContainerView"
+      ],
+      "methods": {}
+    },
+    "Image": {
+      "attributes": {
+        "aspectRatio": {
+          "annotation": null,
+          "value": "aspect_ratio"
+        },
+        "imageScale": {
+          "annotation": null,
+          "value": "image_scale"
+        },
+        "symbolRenderingMode": {
+          "annotation": null,
+          "value": "symbol_rendering_mode"
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aspect_ratio": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "ratio"
+              },
+              {
+                "annotation": "str",
+                "default": "'fit'",
+                "kind": "positional_or_keyword",
+                "name": "content_mode"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "aurora_set_system_name": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "system_name"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "image_scale": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scale"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "resizable": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "symbol_rendering_mode": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "mode"
+              }
+            ],
+            "returns": "Self"
+          }
+        ]
+      }
+    },
+    "InlinePickerStyle": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Label": {
+      "attributes": {
+        "title": {
+          "annotation": "str",
+          "value": null
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_title": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "title"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "LabeledContent": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "LazyHGrid": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "LazyHStack": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "LazyVGrid": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "LazyVStack": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Link": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "List": {
+      "attributes": {},
+      "bases": [
+        "_ContainerView"
+      ],
+      "methods": {}
+    },
+    "MapView": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_center": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "latitude"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "longitude"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "aurora_set_span": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "span"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "Menu": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "MultiDatePicker": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "NavigationLink": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "NavigationPath": {
+      "attributes": {},
+      "bases": [],
+      "methods": {
+        "append": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Union['View', str, int, Dict[str, Any]]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "view_or_value"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "count": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "int"
+          }
+        ],
+        "is_empty": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "bool"
+          }
+        ],
+        "pop": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "int",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "count"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "pop_to_root": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "replace": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Sequence[Any]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "items"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "NavigationSplitView": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "NavigationStack": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ObservableDict": {
+      "attributes": {},
+      "bases": [
+        "dict"
+      ],
+      "methods": {
+        "clear": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "copy": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Dict[Any, Any]"
+          }
+        ],
+        "items": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Sequence[Tuple[Any, Any]]"
+          }
+        ],
+        "keys": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Sequence[Any]"
+          }
+        ],
+        "pop": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "key"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_positional",
+                "name": "args"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "setdefault": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "key"
+              },
+              {
+                "annotation": "Any",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "default"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "update": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_positional",
+                "name": "args"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "values": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Sequence[Any]"
+          }
+        ]
+      }
+    },
+    "ObservableList": {
+      "attributes": {},
+      "bases": [
+        "list"
+      ],
+      "methods": {
+        "append": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "v"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "clear": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "extend": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Iterable[Any]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "iterable"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "insert": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "int",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "i"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "v"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "pop": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "int",
+                "default": "-1",
+                "kind": "positional_or_keyword",
+                "name": "i"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "remove": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "v"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "reverse": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "sort": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "Overlay": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "PasteButton": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Path": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_commands": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Sequence[Dict[str, Any]]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "commands"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "PersistentState": {
+      "attributes": {},
+      "bases": [
+        "State"
+      ],
+      "methods": {}
+    },
+    "PhotoPicker": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Picker": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "PlayerController": {
+      "attributes": {
+        "allows_airplay": {
+          "annotation": "bool",
+          "value": null
+        },
+        "allows_pip": {
+          "annotation": "bool",
+          "value": null
+        },
+        "autoplay": {
+          "annotation": "bool",
+          "value": null
+        },
+        "current_time": {
+          "annotation": "float",
+          "value": null
+        },
+        "duration": {
+          "annotation": "float",
+          "value": null
+        },
+        "id": {
+          "annotation": "str",
+          "value": null
+        },
+        "is_playing": {
+          "annotation": "bool",
+          "value": null
+        },
+        "loop": {
+          "annotation": "bool",
+          "value": null
+        },
+        "pause_on_disappear": {
+          "annotation": "bool",
+          "value": null
+        },
+        "rate": {
+          "annotation": "float",
+          "value": null
+        },
+        "url": {
+          "annotation": "str",
+          "value": null
+        },
+        "video_gravity": {
+          "annotation": "str",
+          "value": null
+        },
+        "volume": {
+          "annotation": "float",
+          "value": null
+        }
+      },
+      "bases": [],
+      "methods": {
+        "cleanup": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "load": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "url"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "autoplay"
+              }
+            ],
+            "returns": "bool"
+          }
+        ],
+        "on_error": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable[[str], Any]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "on_finished": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable[[], Any]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "on_pip_change": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable[[bool], Any]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "on_progress": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable[[float], Any]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "action"
+              },
+              {
+                "annotation": "float",
+                "default": "1.0",
+                "kind": "positional_or_keyword",
+                "name": "interval"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "on_status_change": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable[[str], Any]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "pause": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "'PlayerController'"
+          }
+        ],
+        "play": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "rate"
+              }
+            ],
+            "returns": "'PlayerController'"
+          }
+        ],
+        "seek": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "seconds"
+              }
+            ],
+            "returns": "'PlayerController'"
+          }
+        ],
+        "set_rate": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "rate"
+              }
+            ],
+            "returns": "'PlayerController'"
+          }
+        ],
+        "set_volume": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "volume"
+              }
+            ],
+            "returns": "'PlayerController'"
+          }
+        ],
+        "stop": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "'PlayerController'"
+          }
+        ]
+      }
+    },
+    "Popover": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ProgressView": {
+      "attributes": {
+        "value": {
+          "annotation": "Optional[float]",
+          "value": null
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_value": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "Prop": {
+      "attributes": {
+        "default": {
+          "annotation": "Any",
+          "value": null
+        },
+        "prop_id": {
+          "annotation": "int",
+          "value": null
+        },
+        "val_type": {
+          "annotation": "str",
+          "value": null
+        }
+      },
+      "bases": [],
+      "methods": {}
+    },
+    "ReactiveState": {
+      "attributes": {},
+      "bases": [],
+      "methods": {
+        "batch_update": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "bind": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "field_name"
+              },
+              {
+                "annotation": "Optional[Callable[[Any], Any]]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "parse"
+              },
+              {
+                "annotation": "Optional[Callable[[Any], Any]]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "format"
+              },
+              {
+                "annotation": "Optional[Callable[[Any], bool]]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "validate"
+              }
+            ],
+            "returns": "Dict[str, Any]"
+          }
+        ],
+        "bind_handles": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "int",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "bindings"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "get": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "key"
+              },
+              {
+                "annotation": "Any",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "default"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "to_dict": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Dict[str, Any]"
+          }
+        ]
+      }
+    },
+    "Rectangle": {
+      "attributes": {},
+      "bases": [
+        "_Shape"
+      ],
+      "methods": {}
+    },
+    "Ref": {
+      "attributes": {
+        "current": {
+          "annotation": "Any",
+          "value": null
+        }
+      },
+      "bases": [],
+      "methods": {}
+    },
+    "Refreshable": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "RenameButton": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "RoundedRectangle": {
+      "attributes": {},
+      "bases": [
+        "_Shape"
+      ],
+      "methods": {}
+    },
+    "SafeAreaInset": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ScrollView": {
+      "attributes": {},
+      "bases": [
+        "_ContainerView"
+      ],
+      "methods": {}
+    },
+    "ScrollViewReader": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "SearchField": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Section": {
+      "attributes": {},
+      "bases": [
+        "_ContainerView"
+      ],
+      "methods": {}
+    },
+    "SecureField": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "SegmentedControl": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ShareLink": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "SignInWithAppleButton": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Slider": {
+      "attributes": {
+        "value": {
+          "annotation": "float",
+          "value": null
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_value": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "Spacer": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "State": {
+      "attributes": {},
+      "bases": [],
+      "methods": {
+        "batch_update": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "clear_persisted": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "bool"
+          }
+        ],
+        "flush_persisted": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "bool"
+          }
+        ],
+        "get": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "key"
+              },
+              {
+                "annotation": "Any",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "default"
+              }
+            ],
+            "returns": "Any"
+          }
+        ],
+        "to_dict": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Dict[str, Any]"
+          }
+        ]
+      }
+    },
+    "Stepper": {
+      "attributes": {
+        "value": {
+          "annotation": "int",
+          "value": null
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_value": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "int",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "SwipeActions": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Tab": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "badge": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "count"
+              }
+            ],
+            "returns": "Self"
+          }
+        ]
+      }
+    },
+    "TabView": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Table": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Text": {
+      "attributes": {
+        "content": {
+          "annotation": "str",
+          "value": null
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_content": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "content"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "TextEditor": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "TextField": {
+      "attributes": {
+        "text": {
+          "annotation": "str",
+          "value": null
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_text": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "text"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "TextFieldLink": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "TimelineView": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "Timer": {
+      "attributes": {},
+      "bases": [],
+      "methods": {
+        "is_running": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "bool"
+          }
+        ],
+        "start": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "None"
+          }
+        ],
+        "stop": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "Toggle": {
+      "attributes": {
+        "is_on": {
+          "annotation": "bool",
+          "value": null
+        }
+      },
+      "bases": [
+        "View"
+      ],
+      "methods": {
+        "aurora_set_is_on": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "None"
+          }
+        ]
+      }
+    },
+    "ToolbarItem": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ToolbarSpacer": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "VStack": {
+      "attributes": {},
+      "bases": [
+        "_ContainerView"
+      ],
+      "methods": {}
+    },
+    "VideoPlayer": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "View": {
+      "attributes": {
+        "accessibilityHidden": {
+          "annotation": null,
+          "value": "accessibility_hidden"
+        },
+        "accessibilityLabel": {
+          "annotation": null,
+          "value": "accessibility_label"
+        },
+        "backgroundColor": {
+          "annotation": null,
+          "value": "background"
+        },
+        "backgroundExtensionEffect": {
+          "annotation": null,
+          "value": "background_extension_effect"
+        },
+        "buttonStyle": {
+          "annotation": null,
+          "value": "button_style"
+        },
+        "clipShape": {
+          "annotation": null,
+          "value": "clip_shape"
+        },
+        "confirmationDialog": {
+          "annotation": null,
+          "value": "confirmation_dialog"
+        },
+        "containerRelativeFrame": {
+          "annotation": null,
+          "value": "container_relative_frame"
+        },
+        "contentMargins": {
+          "annotation": null,
+          "value": "content_margins"
+        },
+        "contentShape": {
+          "annotation": null,
+          "value": "content_shape"
+        },
+        "contentTransition": {
+          "annotation": null,
+          "value": "content_transition"
+        },
+        "contextMenu": {
+          "annotation": null,
+          "value": "context_menu"
+        },
+        "cornerRadius": {
+          "annotation": null,
+          "value": "corner_radius"
+        },
+        "datePickerStyle": {
+          "annotation": null,
+          "value": "date_picker_style"
+        },
+        "defaultScrollAnchor": {
+          "annotation": null,
+          "value": "default_scroll_anchor"
+        },
+        "drawingGroup": {
+          "annotation": null,
+          "value": "drawing_group"
+        },
+        "environmentValue": {
+          "annotation": null,
+          "value": "environment_value"
+        },
+        "fixedSize": {
+          "annotation": null,
+          "value": "fixed_size"
+        },
+        "foregroundColor": {
+          "annotation": null,
+          "value": "foreground_color"
+        },
+        "foregroundStyle": {
+          "annotation": null,
+          "value": "foreground_style"
+        },
+        "fullScreenCover": {
+          "annotation": null,
+          "value": "full_screen_cover"
+        },
+        "gaugeStyle": {
+          "annotation": null,
+          "value": "gauge_style"
+        },
+        "glassEffect": {
+          "annotation": null,
+          "value": "glass_effect"
+        },
+        "glassEffectID": {
+          "annotation": null,
+          "value": "glass_effect_id"
+        },
+        "glassEffectTransition": {
+          "annotation": null,
+          "value": "glass_effect_transition"
+        },
+        "glassEffectUnion": {
+          "annotation": null,
+          "value": "glass_effect_union"
+        },
+        "highPriorityGesture": {
+          "annotation": null,
+          "value": "high_priority_gesture"
+        },
+        "ignoreSafeArea": {
+          "annotation": null,
+          "value": "ignore_safe_area"
+        },
+        "keyboardDismiss": {
+          "annotation": null,
+          "value": "keyboard_dismiss"
+        },
+        "layoutPriority": {
+          "annotation": null,
+          "value": "layout_priority"
+        },
+        "lineLimit": {
+          "annotation": null,
+          "value": "line_limit"
+        },
+        "listRowBackground": {
+          "annotation": null,
+          "value": "list_row_background"
+        },
+        "listRowInsets": {
+          "annotation": null,
+          "value": "list_row_insets"
+        },
+        "listRowSeparator": {
+          "annotation": null,
+          "value": "list_row_separator"
+        },
+        "listStyle": {
+          "annotation": null,
+          "value": "list_style"
+        },
+        "matchedGeometryEffect": {
+          "annotation": null,
+          "value": "matched_geometry_effect"
+        },
+        "minimumScaleFactor": {
+          "annotation": null,
+          "value": "minimum_scale_factor"
+        },
+        "multilineTextAlignment": {
+          "annotation": null,
+          "value": "multiline_text_alignment"
+        },
+        "navigationBarBackButtonHidden": {
+          "annotation": null,
+          "value": "navigation_bar_back_button_hidden"
+        },
+        "navigationBarTitleDisplayMode": {
+          "annotation": null,
+          "value": "navigation_bar_title_display_mode"
+        },
+        "navigationDestination": {
+          "annotation": null,
+          "value": "navigation_destination"
+        },
+        "navigationTitle": {
+          "annotation": null,
+          "value": "navigation_title"
+        },
+        "onAppear": {
+          "annotation": null,
+          "value": "on_appear"
+        },
+        "onDisappear": {
+          "annotation": null,
+          "value": "on_disappear"
+        },
+        "onDrag": {
+          "annotation": null,
+          "value": "on_drag"
+        },
+        "onDrop": {
+          "annotation": null,
+          "value": "on_drop"
+        },
+        "onGeometry": {
+          "annotation": null,
+          "value": "on_geometry"
+        },
+        "onLongPress": {
+          "annotation": null,
+          "value": "on_long_press"
+        },
+        "onMagnification": {
+          "annotation": null,
+          "value": "on_magnification"
+        },
+        "onRotation": {
+          "annotation": null,
+          "value": "on_rotation"
+        },
+        "onSubmit": {
+          "annotation": null,
+          "value": "on_submit"
+        },
+        "onTap": {
+          "annotation": null,
+          "value": "on_tap"
+        },
+        "phaseAnimator": {
+          "annotation": null,
+          "value": "phase_animator"
+        },
+        "pickerStyle": {
+          "annotation": null,
+          "value": "picker_style"
+        },
+        "preferredColorScheme": {
+          "annotation": null,
+          "value": "preferred_color_scheme"
+        },
+        "progressViewStyle": {
+          "annotation": null,
+          "value": "progress_view_style"
+        },
+        "rotation3dEffect": {
+          "annotation": null,
+          "value": "rotation_3d_effect"
+        },
+        "rotationEffect": {
+          "annotation": null,
+          "value": "rotation_effect"
+        },
+        "safeAreaBar": {
+          "annotation": null,
+          "value": "safe_area_bar"
+        },
+        "safeAreaInset": {
+          "annotation": null,
+          "value": "safe_area_inset"
+        },
+        "scaleEffect": {
+          "annotation": null,
+          "value": "scale_effect"
+        },
+        "scrollClipDisabled": {
+          "annotation": null,
+          "value": "scroll_clip_disabled"
+        },
+        "scrollContentBackground": {
+          "annotation": null,
+          "value": "scroll_content_background"
+        },
+        "scrollEdgeEffectHidden": {
+          "annotation": null,
+          "value": "scroll_edge_effect_hidden"
+        },
+        "scrollEdgeEffectStyle": {
+          "annotation": null,
+          "value": "scroll_edge_effect_style"
+        },
+        "scrollPosition": {
+          "annotation": null,
+          "value": "scroll_position"
+        },
+        "scrollTargetBehavior": {
+          "annotation": null,
+          "value": "scroll_target_behavior"
+        },
+        "scrollTargetLayout": {
+          "annotation": null,
+          "value": "scroll_target_layout"
+        },
+        "scrollTransition": {
+          "annotation": null,
+          "value": "scroll_transition"
+        },
+        "searchToolbarBehavior": {
+          "annotation": null,
+          "value": "search_toolbar_behavior"
+        },
+        "sensoryFeedback": {
+          "annotation": null,
+          "value": "sensory_feedback"
+        },
+        "simultaneousGesture": {
+          "annotation": null,
+          "value": "simultaneous_gesture"
+        },
+        "submitLabel": {
+          "annotation": null,
+          "value": "submit_label"
+        },
+        "swipeActions": {
+          "annotation": null,
+          "value": "swipe_actions"
+        },
+        "symbolEffect": {
+          "annotation": null,
+          "value": "symbol_effect"
+        },
+        "tabBarMinimizeBehavior": {
+          "annotation": null,
+          "value": "tab_bar_minimize_behavior"
+        },
+        "tabViewBottomAccessory": {
+          "annotation": null,
+          "value": "tab_view_bottom_accessory"
+        },
+        "tabViewSearchActivation": {
+          "annotation": null,
+          "value": "tab_view_search_activation"
+        },
+        "tabViewStyle": {
+          "annotation": null,
+          "value": "tab_view_style"
+        },
+        "textFieldStyle": {
+          "annotation": null,
+          "value": "text_field_style"
+        },
+        "toggleStyle": {
+          "annotation": null,
+          "value": "toggle_style"
+        },
+        "toolbarBackground": {
+          "annotation": null,
+          "value": "toolbar_background"
+        },
+        "toolbarColorScheme": {
+          "annotation": null,
+          "value": "toolbar_color_scheme"
+        },
+        "truncationMode": {
+          "annotation": null,
+          "value": "truncation_mode"
+        },
+        "zIndex": {
+          "annotation": null,
+          "value": "z_index"
+        }
+      },
+      "bases": [],
+      "methods": {
+        "accessibility_hidden": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "accessibility_label": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "label"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "alert": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "title"
+              },
+              {
+                "annotation": "str",
+                "default": "''",
+                "kind": "positional_or_keyword",
+                "name": "message"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "is_presented"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_dismiss"
+              },
+              {
+                "annotation": "Optional[Sequence['View']]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "actions"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isPresented"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onDismiss"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "alignment_guide": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'center'",
+                "kind": "positional_or_keyword",
+                "name": "alignment"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "compute_value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "animation": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'default'",
+                "kind": "positional_or_keyword",
+                "name": "type"
+              },
+              {
+                "annotation": "Optional[Any]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "aspect_ratio": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "ratio"
+              },
+              {
+                "annotation": "str",
+                "default": "'fit'",
+                "kind": "positional_or_keyword",
+                "name": "content_mode"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "background": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[ColorLike]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "corner_radius"
+              },
+              {
+                "annotation": "Optional[Sequence[ColorLike]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "gradient"
+              },
+              {
+                "annotation": "str",
+                "default": "'linear'",
+                "kind": "positional_or_keyword",
+                "name": "gradient_type"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "material"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "cornerRadius"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "gradientType"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "opacity"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "background_extension_effect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "enabled"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "is_enabled"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isEnabled"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "badge": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "count"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "blur": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "radius"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "bold": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "border": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "width"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "brightness": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "amount"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "button_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "clip_shape": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "shape"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "clipped": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "confirmation_dialog": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "title"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "is_presented"
+              },
+              {
+                "annotation": "Optional[Sequence['View']]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "actions"
+              },
+              {
+                "annotation": "str",
+                "default": "''",
+                "kind": "positional_or_keyword",
+                "name": "message"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_dismiss"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isPresented"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onDismiss"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "container_relative_frame": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'vertical'",
+                "kind": "positional_or_keyword",
+                "name": "axis"
+              },
+              {
+                "annotation": "int",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "count"
+              },
+              {
+                "annotation": "int",
+                "default": "1",
+                "kind": "positional_or_keyword",
+                "name": "span"
+              },
+              {
+                "annotation": "float",
+                "default": "8",
+                "kind": "positional_or_keyword",
+                "name": "spacing"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "content_margins": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'all'",
+                "kind": "positional_or_keyword",
+                "name": "edges"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "length"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "content_shape": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'rect'",
+                "kind": "positional_or_keyword",
+                "name": "shape"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "content_transition": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'opacity'",
+                "kind": "positional_or_keyword",
+                "name": "type"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "context_menu": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Sequence['View']]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "contrast": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "amount"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "corner_radius": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "date_picker_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "default_scroll_anchor": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'top'",
+                "kind": "positional_or_keyword",
+                "name": "anchor"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "disabled": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "drawing_group": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "environment_value": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "key"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "fixed_size": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "horizontal"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "vertical"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "focused": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Union[bool, str, None]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "field_id"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "equals"
+              },
+              {
+                "annotation": "Union[bool, str, None]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "fieldId"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "key"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "font": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "name"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "size"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "weight"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "design"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "foreground_color": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "foreground_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "frame": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "width"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "height"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "min_width"
+              },
+              {
+                "annotation": "Optional[Union[float, str]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "max_width"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "min_height"
+              },
+              {
+                "annotation": "Optional[Union[float, str]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "max_height"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "alignment"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "full_screen_cover": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "is_presented"
+              },
+              {
+                "annotation": "Optional[Union['View', Callable[[], 'View']]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_dismiss"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isPresented"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onDismiss"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "gauge_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "glass_effect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[ColorLike]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "tint"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "interactive"
+              },
+              {
+                "annotation": "str",
+                "default": "'capsule'",
+                "kind": "positional_or_keyword",
+                "name": "shape"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "corner_radius"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "cornerRadius"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "glass_effect_id": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "id"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "glass_effect_transition": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'matched_geometry'",
+                "kind": "positional_or_keyword",
+                "name": "transition"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "glass_effect_union": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "id"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "grayscale": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "amount"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "hidden": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "high_priority_gesture": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'tap'",
+                "kind": "positional_or_keyword",
+                "name": "gesture"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "callback"
+              },
+              {
+                "annotation": "float",
+                "default": "0.5",
+                "kind": "positional_or_keyword",
+                "name": "min_duration"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "id": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "key"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "ignore_safe_area": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'all'",
+                "kind": "positional_or_keyword",
+                "name": "edges"
+              },
+              {
+                "annotation": "str",
+                "default": "'all'",
+                "kind": "positional_or_keyword",
+                "name": "regions"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "inspector": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "is_presented"
+              },
+              {
+                "annotation": "Optional[Union['View', Callable[[], 'View']]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_dismiss"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "italic": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "keyboard_dismiss": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'interactive'",
+                "kind": "positional_or_keyword",
+                "name": "mode"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "layout_priority": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "line_limit": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[int]",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "limit"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "list_row_background": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "list_row_insets": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "top"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "leading"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "bottom"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "trailing"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "list_row_separator": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'hidden'",
+                "kind": "positional_or_keyword",
+                "name": "visibility"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "list_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "mask": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "'View'",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "content"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "matched_geometry_effect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "ns_id"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "namespace"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "is_source"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "nsId"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isSource"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "minimum_scale_factor": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "factor"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "multiline_text_alignment": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "alignment"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "navigation_bar_back_button_hidden": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "navigation_bar_title_display_mode": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "mode"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "navigation_destination": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "is_presented"
+              },
+              {
+                "annotation": "Optional['View']",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_dismiss"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isPresented"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onDismiss"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "navigation_title": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Union[str, 'View']",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "title"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "offset": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "y"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_appear": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Callable",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_disappear": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Callable",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_drag": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_changed"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_ended"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onChanged"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onEnded"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_drop": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Callable",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_geometry": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Callable",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_long_press": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "action"
+              },
+              {
+                "annotation": "float",
+                "default": "0.5",
+                "kind": "positional_or_keyword",
+                "name": "min_duration"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "minDuration"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_pressing"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onPressing"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_magnification": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_changed"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_ended"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onChanged"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onEnded"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_rotation": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_changed"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_ended"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onChanged"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onEnded"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_submit": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Callable",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "on_tap": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Callable",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "opacity": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "overlay": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "'View'",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "content"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "padding": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "value"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "edges"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "horizontal"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "vertical"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "top"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "bottom"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "leading"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "keyword_only",
+                "name": "trailing"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "var_keyword",
+                "name": "kwargs"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "phase_animator": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Sequence[float]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "phases"
+              },
+              {
+                "annotation": "str",
+                "default": "'scale_opacity'",
+                "kind": "positional_or_keyword",
+                "name": "effect"
+              },
+              {
+                "annotation": "float",
+                "default": "0.1",
+                "kind": "positional_or_keyword",
+                "name": "scale_range"
+              },
+              {
+                "annotation": "float",
+                "default": "0.2",
+                "kind": "positional_or_keyword",
+                "name": "opacity_range"
+              },
+              {
+                "annotation": "float",
+                "default": "0.6",
+                "kind": "positional_or_keyword",
+                "name": "duration"
+              },
+              {
+                "annotation": "str",
+                "default": "'easeInOut'",
+                "kind": "positional_or_keyword",
+                "name": "animation"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "picker_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "popover": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "is_presented"
+              },
+              {
+                "annotation": "Optional[Union['View', Callable[[], 'View']]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_dismiss"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isPresented"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onDismiss"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "position": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "y"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "preferred_color_scheme": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scheme"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "progress_view_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "refreshable": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "rotation_3d_effect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "degrees"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "y"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "z"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "rotation_effect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "degrees"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "safe_area_bar": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'bottom'",
+                "kind": "positional_or_keyword",
+                "name": "edge"
+              },
+              {
+                "annotation": "Optional['View']",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "str",
+                "default": "'center'",
+                "kind": "positional_or_keyword",
+                "name": "alignment"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "spacing"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "safeAreaEdge"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "safe_area_inset": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'bottom'",
+                "kind": "positional_or_keyword",
+                "name": "edge"
+              },
+              {
+                "annotation": "Optional['View']",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "Optional[float]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "spacing"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "saturation": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "amount"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scale_effect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "scale"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_clip_disabled": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "disabled"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_content_background": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'hidden'",
+                "kind": "positional_or_keyword",
+                "name": "visibility"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_edge_effect_hidden": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "hidden"
+              },
+              {
+                "annotation": "str",
+                "default": "'all'",
+                "kind": "positional_or_keyword",
+                "name": "edges"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_edge_effect_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'automatic'",
+                "kind": "positional_or_keyword",
+                "name": "style"
+              },
+              {
+                "annotation": "str",
+                "default": "'all'",
+                "kind": "positional_or_keyword",
+                "name": "edges"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_position": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "id"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_target_behavior": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'view_aligned'",
+                "kind": "positional_or_keyword",
+                "name": "mode"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_target_layout": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "enabled"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "scroll_transition": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'vertical'",
+                "kind": "positional_or_keyword",
+                "name": "axis"
+              },
+              {
+                "annotation": "str",
+                "default": "'identity'",
+                "kind": "positional_or_keyword",
+                "name": "transition"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "search_toolbar_behavior": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'minimize'",
+                "kind": "positional_or_keyword",
+                "name": "behavior"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "searchable": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "''",
+                "kind": "positional_or_keyword",
+                "name": "text"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_change"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onChange"
+              },
+              {
+                "annotation": "str",
+                "default": "'automatic'",
+                "kind": "positional_or_keyword",
+                "name": "placement"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "prompt"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_submit"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onSubmit"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "sensory_feedback": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'impact'",
+                "kind": "positional_or_keyword",
+                "name": "style"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "trigger"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "shadow": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional[ColorLike]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              },
+              {
+                "annotation": "float",
+                "default": "5",
+                "kind": "positional_or_keyword",
+                "name": "radius"
+              },
+              {
+                "annotation": "float",
+                "default": "0",
+                "kind": "positional_or_keyword",
+                "name": "x"
+              },
+              {
+                "annotation": "float",
+                "default": "2",
+                "kind": "positional_or_keyword",
+                "name": "y"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "sheet": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "is_presented"
+              },
+              {
+                "annotation": "Optional[Union['View', Callable[[], 'View']]]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_dismiss"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "detents"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "drag_indicator"
+              },
+              {
+                "annotation": "bool",
+                "default": "False",
+                "kind": "positional_or_keyword",
+                "name": "interactive_dismiss_disabled"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isPresented"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "onDismiss"
+              },
+              {
+                "annotation": "Optional[str]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "dragIndicator"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "interactiveDismissDisabled"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "simultaneous_gesture": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'tap'",
+                "kind": "positional_or_keyword",
+                "name": "gesture"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "callback"
+              },
+              {
+                "annotation": "Optional[Callable]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "on_changed"
+              },
+              {
+                "annotation": "float",
+                "default": "0.5",
+                "kind": "positional_or_keyword",
+                "name": "min_duration"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "strikethrough": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "active"
+              },
+              {
+                "annotation": "Optional[ColorLike]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "submit_label": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "label"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "swipe_actions": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'trailing'",
+                "kind": "positional_or_keyword",
+                "name": "edge"
+              },
+              {
+                "annotation": "Optional[Sequence['View']]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "Optional[Sequence['View']]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "actions"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "symbol_effect": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'bounce'",
+                "kind": "positional_or_keyword",
+                "name": "effect"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "is_active"
+              },
+              {
+                "annotation": "Optional[Any]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "tab_bar_minimize_behavior": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'automatic'",
+                "kind": "positional_or_keyword",
+                "name": "behavior"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "tab_view_bottom_accessory": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Optional['View']",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "content"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "enabled"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "is_enabled"
+              },
+              {
+                "annotation": "Optional[bool]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "isEnabled"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "tab_view_search_activation": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'search_tab_selection'",
+                "kind": "positional_or_keyword",
+                "name": "activation"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "tab_view_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "task": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Callable",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "action"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "text_field_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "tint": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "ColorLike",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "toggle_style": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "style"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "toolbar": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "Any",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "items"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "toolbar_background": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'visible'",
+                "kind": "positional_or_keyword",
+                "name": "visibility"
+              },
+              {
+                "annotation": "str",
+                "default": "'navigation_bar'",
+                "kind": "positional_or_keyword",
+                "name": "bars"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "toolbar_color_scheme": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'dark'",
+                "kind": "positional_or_keyword",
+                "name": "scheme"
+              },
+              {
+                "annotation": "str",
+                "default": "'navigation_bar'",
+                "kind": "positional_or_keyword",
+                "name": "bars"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "transition": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": "'opacity'",
+                "kind": "positional_or_keyword",
+                "name": "type"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "truncation_mode": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "str",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "mode"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "underline": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "bool",
+                "default": "True",
+                "kind": "positional_or_keyword",
+                "name": "active"
+              },
+              {
+                "annotation": "Optional[ColorLike]",
+                "default": "None",
+                "kind": "positional_or_keyword",
+                "name": "color"
+              }
+            ],
+            "returns": "Self"
+          }
+        ],
+        "z_index": [
+          {
+            "async": false,
+            "overload": false,
+            "parameters": [
+              {
+                "annotation": null,
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "self"
+              },
+              {
+                "annotation": "float",
+                "default": null,
+                "kind": "positional_or_keyword",
+                "name": "value"
+              }
+            ],
+            "returns": "Self"
+          }
+        ]
+      }
+    },
+    "ViewThatFits": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "WebView": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "WheelPicker": {
+      "attributes": {},
+      "bases": [
+        "View"
+      ],
+      "methods": {}
+    },
+    "ZStack": {
+      "attributes": {},
+      "bases": [
+        "_ContainerView"
+      ],
+      "methods": {}
+    }
+  },
+  "functions": {
+    "adaptive": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "float",
+            "default": "50",
+            "kind": "positional_or_keyword",
+            "name": "minimum"
+          },
+          {
+            "annotation": "Optional[float]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "maximum"
+          }
+        ],
+        "returns": "Dict[str, Any]"
+      }
+    ],
+    "animate": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Callable[[], None]",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "action"
+          },
+          {
+            "annotation": "str",
+            "default": "'default'",
+            "kind": "positional_or_keyword",
+            "name": "type"
+          }
+        ],
+        "returns": "None"
+      }
+    ],
+    "auto_refresh": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "float",
+            "default": "1.0",
+            "kind": "positional_or_keyword",
+            "name": "interval"
+          }
+        ],
+        "returns": "None"
+      }
+    ],
+    "bind": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Union[State, ReactiveState]",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "state"
+          },
+          {
+            "annotation": "str",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "field_name"
+          },
+          {
+            "annotation": "Optional[Callable[[Any], Any]]",
+            "default": "None",
+            "kind": "keyword_only",
+            "name": "parse"
+          },
+          {
+            "annotation": "Optional[Callable[[Any], Any]]",
+            "default": "None",
+            "kind": "keyword_only",
+            "name": "format"
+          },
+          {
+            "annotation": "Optional[Callable[[Any], bool]]",
+            "default": "None",
+            "kind": "keyword_only",
+            "name": "validate"
+          }
+        ],
+        "returns": "Dict[str, Any]"
+      }
+    ],
+    "call_native": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "str",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "function_name"
+          },
+          {
+            "annotation": "Any",
+            "default": null,
+            "kind": "var_keyword",
+            "name": "kwargs"
+          }
+        ],
+        "returns": "None"
+      }
+    ],
+    "computed": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Union[State, ReactiveState]",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "state"
+          },
+          {
+            "annotation": "Sequence[str]",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "depends_on"
+          }
+        ],
+        "returns": "Callable"
+      }
+    ],
+    "custom_font": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "str",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "name"
+          },
+          {
+            "annotation": "float",
+            "default": "17",
+            "kind": "positional_or_keyword",
+            "name": "size"
+          }
+        ],
+        "returns": "str"
+      }
+    ],
+    "dismiss": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [],
+        "returns": "None"
+      }
+    ],
+    "dismiss_all": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Optional[Union[State, ReactiveState]]",
+            "default": "None",
+            "kind": "keyword_only",
+            "name": "state"
+          }
+        ],
+        "returns": "bool"
+      }
+    ],
+    "dynamic": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Callable[[], Any]",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "func"
+          },
+          {
+            "annotation": "str",
+            "default": "'auto'",
+            "kind": "positional_or_keyword",
+            "name": "value_type"
+          }
+        ],
+        "returns": "Any"
+      }
+    ],
+    "effect": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Union[State, ReactiveState]",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "state"
+          },
+          {
+            "annotation": "Sequence[str]",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "depends_on"
+          }
+        ],
+        "returns": "Callable"
+      }
+    ],
+    "fixed": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "float",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "size"
+          }
+        ],
+        "returns": "Dict[str, Any]"
+      }
+    ],
+    "flexible": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "float",
+            "default": "10",
+            "kind": "positional_or_keyword",
+            "name": "minimum"
+          },
+          {
+            "annotation": "Optional[float]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "maximum"
+          }
+        ],
+        "returns": "Dict[str, Any]"
+      }
+    ],
+    "get_native_lib": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [],
+        "returns": "Optional[ctypes.CDLL]"
+      }
+    ],
+    "grid_item": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "str",
+            "default": "'flexible'",
+            "kind": "positional_or_keyword",
+            "name": "type"
+          },
+          {
+            "annotation": "Optional[float]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "minimum"
+          },
+          {
+            "annotation": "Optional[float]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "maximum"
+          },
+          {
+            "annotation": "Optional[int]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "count"
+          }
+        ],
+        "returns": "Dict[str, Any]"
+      }
+    ],
+    "preload": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [],
+        "returns": "None"
+      }
+    ],
+    "presentation_dismiss": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "str",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "field_name"
+          },
+          {
+            "annotation": "Optional[Union[State, ReactiveState]]",
+            "default": "None",
+            "kind": "keyword_only",
+            "name": "state"
+          }
+        ],
+        "returns": "bool"
+      }
+    ],
+    "presentation_dismiss_all": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Optional[Union[State, ReactiveState]]",
+            "default": "None",
+            "kind": "keyword_only",
+            "name": "state"
+          }
+        ],
+        "returns": "bool"
+      }
+    ],
+    "presentation_present": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "str",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "field_name"
+          },
+          {
+            "annotation": "Optional[Union[State, ReactiveState]]",
+            "default": "None",
+            "kind": "keyword_only",
+            "name": "state"
+          },
+          {
+            "annotation": "bool",
+            "default": "True",
+            "kind": "keyword_only",
+            "name": "value"
+          }
+        ],
+        "returns": "bool"
+      }
+    ],
+    "run": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Optional[Union[Callable[[], View], Callable[[Union[State, ReactiveState, None]], View]]]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "body_func"
+          },
+          {
+            "annotation": "Optional[Union[State, ReactiveState]]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "state"
+          },
+          {
+            "annotation": "bool",
+            "default": "False",
+            "kind": "positional_or_keyword",
+            "name": "hot_reload"
+          },
+          {
+            "annotation": "str",
+            "default": "'sheet'",
+            "kind": "positional_or_keyword",
+            "name": "presentation"
+          },
+          {
+            "annotation": "Optional[Union[Callable[[], View], Callable[[Union[State, ReactiveState, None]], View]]]",
+            "default": "None",
+            "kind": "positional_or_keyword",
+            "name": "body"
+          }
+        ],
+        "returns": "None"
+      }
+    ],
+    "set_custom_prop": [
+      {
+        "async": false,
+        "overload": false,
+        "parameters": [
+          {
+            "annotation": "Any",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "view_or_handle"
+          },
+          {
+            "annotation": "str",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "prop_name"
+          },
+          {
+            "annotation": "Any",
+            "default": null,
+            "kind": "positional_or_keyword",
+            "name": "value"
+          }
+        ],
+        "returns": "None"
+      }
+    ]
+  },
+  "schema": "pythonide.appui.public_api.v1",
+  "source": "HEAD:pyboot/appui.pyi"
+}

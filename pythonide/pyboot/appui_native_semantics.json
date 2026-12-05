@@ -1,0 +1,287 @@
+{
+  "schema": "pythonide.appui.native-semantics.v1",
+  "version": 1,
+  "minimum_ios": "16.2",
+  "catalog": "pyboot/swiftui_sdk_catalog.json",
+  "diagnostics": {
+    "unknown_api": "error",
+    "unsupported_availability": "error",
+    "unsupported_value_debug": "error",
+    "unsupported_value_release": "compatibility_fallback_with_diagnostic",
+    "silent_fallback": "forbidden"
+  },
+  "defaults": {
+    "view": {
+      "symbol_kind": "type",
+      "implementation": "native_view",
+      "update_strategy": "structural_diff"
+    },
+    "modifier": {
+      "symbol_kind": "function",
+      "implementation": "native_modifier",
+      "update_strategy": "static_value"
+    }
+  },
+  "view_overrides": {
+    "AttributedText": {
+      "native_symbol": "Text",
+      "implementation": "native_adapter",
+      "adapter": "Text.init(AttributedString)"
+    },
+    "CloseButton": {
+      "native_symbol": "Button",
+      "implementation": "native_adapter",
+      "adapter": "Button plus MiniApp dismiss action"
+    },
+    "SearchField": {
+      "native_symbol": "TextField",
+      "implementation": "native_adapter",
+      "adapter": "TextField with search semantics"
+    },
+    "SegmentedControl": {
+      "native_symbol": "Picker",
+      "implementation": "native_adapter",
+      "adapter": "Picker with segmented style"
+    },
+    "Tab": {
+      "native_symbol": "TabView",
+      "introduced_ios": "13.0",
+      "implementation": "native_adapter",
+      "adapter": "Legacy tabItem/tag/badge content inside AppUI BindableTabView"
+    },
+    "InlinePickerStyle": {
+      "native_symbol": "Picker",
+      "implementation": "native_adapter",
+      "adapter": "Picker with inline style"
+    },
+    "WheelPicker": {
+      "native_symbol": "Picker",
+      "implementation": "native_adapter",
+      "adapter": "Picker with wheel style"
+    },
+    "SignInWithAppleButton": {
+      "native_symbol": "ASAuthorizationAppleIDButton",
+      "native_module": "AuthenticationServices",
+      "catalog_validation": false,
+      "implementation": "platform_adapter",
+      "adapter": "AuthenticationServices authorization controller"
+    },
+    "PhotoPicker": {
+      "native_symbol": "PhotosPicker",
+      "implementation": "native_adapter"
+    },
+    "CameraPicker": {
+      "native_symbol": "UIImagePickerController",
+      "native_module": "UIKit",
+      "catalog_validation": false,
+      "implementation": "platform_adapter",
+      "adapter": "UIViewControllerRepresentable camera picker"
+    },
+    "FileImporter": {
+      "native_symbol": "fileImporter",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "Overlay": {
+      "native_symbol": "overlay",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "SafeAreaInset": {
+      "native_symbol": "safeAreaInset",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "EnvironmentReader": {
+      "native_symbol": "EnvironmentValues",
+      "catalog_validation": false,
+      "implementation": "native_adapter",
+      "adapter": "SwiftUI @Environment snapshot with change callback"
+    },
+    "Badge": {
+      "native_symbol": "badge",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "Alert": {
+      "native_symbol": "alert",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "ConfirmationDialog": {
+      "native_symbol": "confirmationDialog",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "Popover": {
+      "native_symbol": "popover",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "Refreshable": {
+      "native_symbol": "refreshable",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "SwipeActions": {
+      "native_symbol": "swipeActions",
+      "symbol_kind": "function",
+      "implementation": "semantic_operation"
+    },
+    "MapView": {
+      "native_symbol": "Map",
+      "implementation": "native_adapter",
+      "adapter": "SwiftUI Map on iOS 17+ and MKMapView on iOS 16 with equivalent camera, selection, marker, and overlay semantics"
+    },
+    "WebView": {
+      "native_symbol": "WKWebView",
+      "native_module": "WebKit",
+      "catalog_validation": false,
+      "implementation": "platform_adapter",
+      "adapter": "Lifecycle-owned WKWebView with navigation policy, script messages, native dialogs, callbacks, and idempotent commands"
+    },
+    "Chart": {
+      "native_symbol": "Chart",
+      "native_module": "Charts",
+      "implementation": "native_adapter",
+      "adapter": "Swift Charts with typed categorical/numeric/date axes, selection, scrolling, interpolation, stacking, legends, and annotations"
+    },
+    "Path": {
+      "native_symbol": "Path",
+      "implementation": "native_adapter",
+      "adapter": "Path command decoder"
+    }
+  },
+  "modifier_overrides": {
+    "ignores_safe_area": {
+      "native_symbol": "ignoresSafeArea",
+      "python_method": "ignore_safe_area"
+    },
+    "on_tap_gesture": {
+      "native_symbol": "onTapGesture",
+      "python_method": "on_tap"
+    },
+    "on_long_press_gesture": {
+      "native_symbol": "onLongPressGesture",
+      "python_method": "on_long_press"
+    },
+    "on_drag_gesture": {
+      "native_symbol": "gesture",
+      "python_method": "on_drag",
+      "implementation": "native_adapter",
+      "adapter": "DragGesture"
+    },
+    "on_magnification_gesture": {
+      "native_symbol": "gesture",
+      "python_method": "on_magnification",
+      "implementation": "native_adapter",
+      "adapter": "MagnifyGesture/MagnificationGesture"
+    },
+    "on_rotation_gesture": {
+      "native_symbol": "gesture",
+      "python_method": "on_rotation",
+      "implementation": "native_adapter",
+      "adapter": "RotateGesture/RotationGesture"
+    },
+    "gesture_tree": {
+      "native_symbol": "gesture",
+      "python_method": "gesture",
+      "implementation": "native_adapter",
+      "adapter": "Recursive AnyGesture graph preserving simultaneous, sequence, exclusive, priority, mask, and callback semantics"
+    },
+    "on_geometry": {
+      "native_symbol": "onGeometryChange",
+      "implementation": "native_adapter"
+    },
+    "keyboard_dismiss": {
+      "native_symbol": "scrollDismissesKeyboard",
+      "implementation": "native_adapter"
+    },
+    "glass_effect_id": {
+      "native_symbol": "glassEffectID"
+    },
+    "rotation_3d_effect": {
+      "native_symbol": "rotation3DEffect"
+    },
+    "matched_transition_source": {
+      "native_symbol": "matchedTransitionSource",
+      "implementation": "native_adapter",
+      "adapter": "iOS 18 shared native namespace source"
+    },
+    "navigation_transition": {
+      "native_symbol": "navigationTransition",
+      "implementation": "native_adapter",
+      "adapter": "iOS 18 interruptible zoom navigation transition"
+    },
+    "environment": {
+      "native_symbol": "environment",
+      "python_method": "environment_value"
+    },
+    "accessibility_value": {
+      "native_symbol": "accessibilityValue"
+    },
+    "accessibility_hint": {
+      "native_symbol": "accessibilityHint"
+    },
+    "accessibility_identifier": {
+      "native_symbol": "accessibilityIdentifier"
+    },
+    "accessibility_sort_priority": {
+      "native_symbol": "accessibilitySortPriority"
+    },
+    "accessibility_heading": {
+      "native_symbol": "accessibilityHeading"
+    },
+    "accessibility_add_traits": {
+      "native_symbol": "accessibilityAddTraits"
+    },
+    "accessibility_remove_traits": {
+      "native_symbol": "accessibilityRemoveTraits"
+    },
+    "accessibility_input_labels": {
+      "native_symbol": "accessibilityInputLabels"
+    },
+    "accessibility_responds_to_user_interaction": {
+      "native_symbol": "accessibilityRespondsToUserInteraction"
+    },
+    "accessibility_element": {
+      "native_symbol": "accessibilityElement"
+    },
+    "accessibility_action": {
+      "native_symbol": "accessibilityAction"
+    },
+    "accessibility_adjustable_action": {
+      "native_symbol": "accessibilityAdjustableAction"
+    },
+    "on_scroll_geometry_change": {
+      "native_symbol": "onScrollGeometryChange"
+    },
+    "on_scroll_phase_change": {
+      "native_symbol": "onScrollPhaseChange"
+    },
+    "on_scroll_visibility_change": {
+      "native_symbol": "onScrollVisibilityChange"
+    }
+  },
+  "structural_modifiers": [
+    "id",
+    "background",
+    "overlay",
+    "mask",
+    "toolbar",
+    "navigation_destination",
+    "safe_area_inset",
+    "safe_area_bar",
+    "tab_view_bottom_accessory",
+    "context_menu",
+    "list_row_background",
+    "swipe_actions"
+  ],
+  "semantic_operation_domains": [
+    "navigation",
+    "interaction",
+    "presentation",
+    "list_and_scroll",
+    "animation"
+  ]
+}

@@ -1,0 +1,3516 @@
+{
+  "schema": "pythonide.native_capabilities.v2",
+  "version": 2,
+  "status": "executable_contract",
+  "description": "Executable canonical contract for PythonIDE native iOS capabilities (v2). Single source of truth for Python modules, AppUI bridges, topic pages, navigation, runtimes, docs, Agent routing, scopes, risk, and user-action presentation.",
+  "topLevelDocs": {
+    "user": [
+      "ios-native",
+      "miniapp-native-capabilities"
+    ],
+    "agent": [
+      "ios-native-agent",
+      "miniapp-native-capabilities-agent"
+    ]
+  },
+  "permissionKeys": ["alarms", "biometric", "bluetooth", "calendar", "camera", "contacts", "live_activity", "location", "microphone", "motion", "nfc", "notifications", "photos", "reminders", "speech"],
+  "rules": {
+    "sideEffectsRequireUserAction": true,
+    "nativeCallsStayOutOfAppUIBody": true,
+    "secretsUseKeychain": true,
+    "permissionKeyForNotifications": "notifications"
+  },
+  "nativeOperationContract": {
+    "version": 1,
+    "compatibility": "Existing synchronous APIs remain source-compatible; OperationHandle APIs are additive.",
+    "handleType": "appui_operations.OperationHandle",
+    "errorType": "appui_operations.AppUIError",
+    "budgetType": "appui_operations.ResourceBudget",
+    "operationIdentity": "Opaque owner-scoped operation_id; never a capability token.",
+    "leaseRule": "Capture a MiniApp lease before work and revalidate it before every external side effect or file commit.",
+    "profiles": {
+      "bounded_operation": {
+        "ownerScoped": true,
+        "cancellation": "cooperative",
+        "timeout": "bounded",
+        "partialResults": false
+      },
+      "paged_asset_mutation": {
+        "ownerScoped": true,
+        "cancellation": "cooperative",
+        "timeout": "bounded",
+        "partialResults": true,
+        "stableCursor": true
+      },
+      "hardware_controller": {
+        "ownerScoped": true,
+        "singleActiveController": true,
+        "cancellation": "native",
+        "timeout": "bounded",
+        "partialResults": true
+      },
+      "file_transform": {
+        "ownerScoped": true,
+        "fileLease": true,
+        "atomicOutput": true,
+        "cancellation": "cooperative",
+        "timeout": "bounded",
+        "byteBudget": true
+      },
+      "network_file_operation": {
+        "ownerScoped": true,
+        "fileLease": true,
+        "atomicOutput": true,
+        "cancellation": "native",
+        "timeout": "bounded",
+        "byteBudget": true
+      },
+      "truthful_limited": {
+        "ownerScoped": true,
+        "unsupportedOperationsFailExplicitly": true,
+        "fakeSuccessForbidden": true
+      }
+    }
+  },
+  "agentToolSurfaces": {
+    "device": {
+      "toolId": "device",
+      "actions": [
+        "status"
+      ],
+      "modules": [
+        "device"
+      ],
+      "scopeIds": [
+        "device.status"
+      ],
+      "description": "Direct read-only device status facts exposed by the iOS runtime.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["status"],
+            "description": "Required device action."
+          }
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "status": {
+          "modules": [
+            "device"
+          ],
+          "scopeIds": [
+            "device.status"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": false,
+          "summary": "Read battery, charging state, device model, and system version from the native runtime."
+        }
+      }
+    },
+    "native_query": {
+      "toolId": "native_query",
+      "actions": [
+        "photos_count",
+        "photos_summary",
+        "contacts_count",
+        "contacts_summary",
+        "calendar_events",
+        "reminders",
+        "location",
+        "device_status",
+        "app_info",
+        "clipboard_text",
+        "notification_settings"
+      ],
+      "modules": [
+        "photos",
+        "contacts",
+        "calendar_events",
+        "location",
+        "device",
+        "clipboard",
+        "notification"
+      ],
+      "excludedCapabilities": ["badges"],
+      "scopeIds": [
+        "native.query"
+      ],
+      "description": "Read-only query bridge for current app/device/user-authorized local data.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["photos_count", "photos_summary", "contacts_count", "contacts_summary", "calendar_events", "reminders", "location", "device_status", "app_info", "clipboard_text", "notification_settings"],
+            "description": "Required read-only native query."
+          },
+          "start": {"type": "string", "description": "Optional ISO-8601 or Unix start time."},
+          "end": {"type": "string", "description": "Optional ISO-8601 or Unix end time."},
+          "calendar_id": {"type": "string", "description": "Optional Calendar identifier."},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 200, "description": "Maximum returned records."},
+          "max_text_chars": {"type": "integer", "minimum": 0, "maximum": 20000, "description": "Maximum clipboard characters."},
+          "include_samples": {"type": "boolean", "description": "Include bounded sample records only when needed."},
+          "request_permission": {"type": "boolean", "description": "Ask iOS for an undetermined permission and await the result. Defaults to true."}
+        },
+        "required": ["action"]
+      },
+      "actionAliases": {
+        "current_location": "location"
+      },
+      "actionDetails": {
+        "photos_count": {
+          "modules": [
+            "photos"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "photos"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Count Photos library assets after Photos authorization is available."
+        },
+        "photos_summary": {
+          "modules": [
+            "photos"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "photos"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Summarize Photos library assets after Photos authorization is available."
+        },
+        "contacts_count": {
+          "modules": [
+            "contacts"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "contacts"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Count Contacts entries after Contacts authorization is available."
+        },
+        "contacts_summary": {
+          "modules": [
+            "contacts"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "contacts"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Return bounded Contacts samples after Contacts authorization is available."
+        },
+        "calendar_events": {
+          "modules": [
+            "calendar_events"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "calendar"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Read calendar events in a bounded date window after Calendar authorization is available."
+        },
+        "reminders": {
+          "modules": [
+            "calendar_events"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "reminders"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Read reminders after Reminders authorization is available."
+        },
+        "location": {
+          "modules": [
+            "location"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "location"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Read the current location after Location authorization is available."
+        },
+        "device_status": {
+          "modules": [
+            "device"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": false,
+          "summary": "Read local battery and device status facts."
+        },
+        "app_info": {
+          "modules": [
+            "device"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": false,
+          "summary": "Read local app bundle, locale, timezone, and device facts."
+        },
+        "clipboard_text": {
+          "modules": [
+            "clipboard"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Read bounded text from the general pasteboard."
+        },
+        "notification_settings": {
+          "modules": [
+            "notification"
+          ],
+          "scopeIds": [
+            "native.query"
+          ],
+          "permissionKeys": [
+            "notifications"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": false,
+          "summary": "Read current local notification authorization and delivery settings."
+        }
+      },
+      "actionParameterNames": {
+        "photos_count": [
+          "request_permission"
+        ],
+        "photos_summary": [
+          "request_permission",
+          "include_samples",
+          "limit"
+        ],
+        "contacts_count": [
+          "request_permission"
+        ],
+        "contacts_summary": [
+          "request_permission",
+          "include_samples",
+          "limit"
+        ],
+        "calendar_events": [
+          "start",
+          "end",
+          "calendar_id",
+          "limit",
+          "request_permission"
+        ],
+        "reminders": [
+          "limit",
+          "request_permission"
+        ],
+        "location": [
+          "request_permission"
+        ],
+        "device_status": [],
+        "app_info": [],
+        "clipboard_text": [
+          "max_text_chars"
+        ],
+        "notification_settings": []
+      }
+    },
+    "native": {
+      "toolId": "native",
+      "actions": [
+        "photo_save",
+        "calendar_create",
+        "file_export",
+        "open_url",
+        "open_settings",
+        "clipboard_write",
+        "notification_schedule"
+      ],
+      "modules": [
+        "photos",
+        "calendar_events",
+        "dialogs",
+        "shortcuts",
+        "clipboard",
+        "notification"
+      ],
+      "excludedCapabilities": ["badges"],
+      "scopeIds": [
+        "native.photos",
+        "native.calendar",
+        "native.export",
+        "native.open",
+        "native.clipboard",
+        "native.notifications"
+      ],
+      "description": "User-visible native mutation/export bridge for Photos, Calendar, and share sheet actions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["photo_save", "calendar_create", "file_export", "open_url", "open_settings", "clipboard_write", "notification_schedule"],
+            "description": "Required common native action."
+          },
+          "path": {"type": "string", "description": "Workspace-relative input path."},
+          "media_type": {"type": "string", "enum": ["photo", "video"], "description": "Optional media type."},
+          "url": {"type": "string", "description": "URL or installed-app deep link."},
+          "text": {"type": "string", "description": "Text to write to the clipboard."},
+          "identifier": {"type": "string", "description": "Stable notification identifier. Reusing it updates the same notification."},
+          "idempotency_key": {"type": "string", "description": "Stable caller key that prevents duplicate notification creation."},
+          "title": {"type": "string", "description": "Calendar event or notification title."},
+          "body": {"type": "string", "description": "Notification body."},
+          "delay_seconds": {"type": "number", "minimum": 0.1, "maximum": 31536000, "description": "Delay before notification delivery."},
+          "fire_at": {"type": "string", "description": "Optional ISO-8601 absolute notification time."},
+          "repeat": {"type": "string", "enum": ["none", "hourly", "daily", "weekly", "monthly", "yearly"], "description": "Notification recurrence."},
+          "weekdays": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 7}, "description": "Calendar weekdays 1=Sunday through 7=Saturday."},
+          "time_zone": {"type": "string", "description": "IANA time-zone identifier."},
+          "sound": {"type": "boolean", "description": "Play the default notification sound."},
+          "request_permission": {"type": "boolean", "description": "Ask iOS for an undetermined permission and await the result. Defaults to true."},
+          "start": {"type": "string", "description": "Calendar start as ISO-8601 or Unix seconds."},
+          "end": {"type": "string", "description": "Calendar end as ISO-8601 or Unix seconds."},
+          "notes": {"type": "string", "description": "Optional calendar notes."},
+          "location": {"type": "string", "description": "Optional calendar location."},
+          "calendar_id": {"type": "string", "description": "Optional writable Calendar identifier."},
+          "all_day": {"type": "boolean", "description": "Whether the event is all day."},
+          "present_share_sheet": {"type": "boolean", "description": "Present the system share sheet for file_export."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "photo_save": {
+          "modules": [
+            "photos"
+          ],
+          "scopeIds": [
+            "native.photos"
+          ],
+          "permissionKeys": [
+            "photos"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Save a workspace image or video file into the user's Photos library."
+        },
+        "calendar_create": {
+          "modules": [
+            "calendar_events"
+          ],
+          "scopeIds": [
+            "native.calendar"
+          ],
+          "permissionKeys": [
+            "calendar"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Create a Calendar event through EventKit after Calendar authorization is available."
+        },
+        "file_export": {
+          "modules": [
+            "dialogs"
+          ],
+          "scopeIds": [
+            "native.export"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Present the iOS share/export sheet for a workspace file."
+        },
+        "open_url": {
+          "modules": [
+            "shortcuts"
+          ],
+          "scopeIds": [
+            "native.open"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "externalMutation",
+          "requiresConfirmation": false,
+          "requiresUserAction": false,
+          "summary": "Open an http(s) URL, universal link, or installed-app deep link and treat the UIApplication.open completion value as the terminal handoff receipt.",
+          "searchTerms": [
+            "打开",
+            "跳转",
+            "应用",
+            "微信",
+            "链接",
+            "deep link",
+            "open app"
+          ]
+        },
+        "open_settings": {
+          "modules": [
+            "shortcuts"
+          ],
+          "scopeIds": [
+            "native.open"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": false,
+          "summary": "Open PythonIDE's page in the iOS Settings app and treat the UIApplication.open completion value as the terminal handoff receipt.",
+          "searchTerms": [
+            "打开设置",
+            "系统设置",
+            "设置权限"
+          ]
+        },
+        "clipboard_write": {
+          "modules": [
+            "clipboard"
+          ],
+          "scopeIds": [
+            "native.clipboard"
+          ],
+          "permissionKeys": [],
+          "agentRisk": "externalMutation",
+          "requiresConfirmation": false,
+          "requiresUserAction": false,
+          "summary": "Write user-requested text to the general pasteboard through the same native bridge used by the Python clipboard module.",
+          "searchTerms": [
+            "复制",
+            "剪贴板",
+            "粘贴板"
+          ]
+        },
+        "notification_schedule": {
+          "modules": [
+            "notification"
+          ],
+          "scopeIds": [
+            "native.notifications"
+          ],
+          "permissionKeys": [
+            "notifications"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Request notification authorization when needed and schedule a local notification without changing the app icon badge.",
+          "effectKind": "local_notification",
+          "searchTerms": [
+            "通知",
+            "提醒",
+            "通知我",
+            "提醒我",
+            "稍后提醒",
+            "定时提醒",
+            "本地通知",
+            "完成后通知",
+            "notify me",
+            "remind me",
+            "local notification"
+          ]
+        }
+      },
+      "actionParameterNames": {
+        "photo_save": [
+          "path",
+          "media_type",
+          "request_permission"
+        ],
+        "calendar_create": [
+          "title",
+          "start",
+          "end",
+          "notes",
+          "location",
+          "calendar_id",
+          "all_day",
+          "request_permission"
+        ],
+        "file_export": [
+          "path",
+          "present_share_sheet"
+        ],
+        "open_url": [
+          "url"
+        ],
+        "open_settings": [],
+        "clipboard_write": [
+          "text"
+        ],
+        "notification_schedule": [
+          "identifier",
+          "idempotency_key",
+          "title",
+          "body",
+          "delay_seconds",
+          "fire_at",
+          "repeat",
+          "weekdays",
+          "time_zone",
+          "sound",
+          "request_permission"
+        ]
+      }
+    },
+    "native_notifications": {
+      "toolId": "native_notifications",
+      "actions": [
+        "notification_list",
+        "notification_get",
+        "notification_update",
+        "notification_cancel",
+        "notification_cancel_all",
+        "notification_verify"
+      ],
+      "modules": ["notification"],
+      "excludedCapabilities": ["badges"],
+      "scopeIds": ["native.notifications"],
+      "description": "Complete local-notification lifecycle with stable identifiers, recurrence, Agent deep links, and read-back verification, without app icon badges.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["notification_list", "notification_get", "notification_update", "notification_cancel", "notification_cancel_all", "notification_verify"], "description": "Required notification lifecycle action."},
+          "identifier": {"type": "string", "description": "Stable local notification identifier."},
+          "title": {"type": "string", "description": "Updated notification title."},
+          "body": {"type": "string", "description": "Updated notification body."},
+          "delay_seconds": {"type": "number", "minimum": 0.1, "maximum": 31536000, "description": "Delay before delivery."},
+          "fire_at": {"type": "string", "description": "ISO-8601 absolute delivery time."},
+          "repeat": {"type": "string", "enum": ["none", "hourly", "daily", "weekly", "monthly", "yearly"], "description": "Recurrence rule."},
+          "weekdays": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 7}, "description": "Calendar weekdays 1=Sunday through 7=Saturday."},
+          "time_zone": {"type": "string", "description": "IANA time-zone identifier."},
+          "sound": {"type": "boolean", "description": "Play the default sound."},
+          "include_delivered": {"type": "boolean", "description": "Include already delivered notifications."},
+          "request_permission": {"type": "boolean", "description": "Ask iOS for undetermined permission and await the result."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "notification_list": {"modules": ["notification"], "scopeIds": ["native.notifications"], "permissionKeys": ["notifications"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "List pending local notifications with their next trigger times and recurrence.", "effectKind": "local_notification", "searchTerms": ["查看通知", "通知列表", "有哪些通知", "list notifications"]},
+        "notification_get": {"modules": ["notification"], "scopeIds": ["native.notifications"], "permissionKeys": ["notifications"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read one pending or delivered local notification by stable identifier.", "effectKind": "local_notification", "searchTerms": ["通知详情", "查看通知详情", "notification details"]},
+        "notification_update": {"modules": ["notification"], "scopeIds": ["native.notifications"], "permissionKeys": ["notifications"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Replace one notification in place while preserving its stable identifier and Agent deep link.", "effectKind": "local_notification", "searchTerms": ["修改通知", "更新通知", "修改提醒时间", "update notification"]},
+        "notification_cancel": {"modules": ["notification"], "scopeIds": ["native.notifications"], "permissionKeys": ["notifications"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": false, "summary": "Cancel one pending notification and remove its delivered copy.", "effectKind": "local_notification", "searchTerms": ["取消通知", "删除通知", "取消定时提醒", "cancel notification"]},
+        "notification_cancel_all": {"modules": ["notification"], "scopeIds": ["native.notifications"], "permissionKeys": ["notifications"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": false, "summary": "Cancel only Agent-created notifications, leaving unrelated app notifications intact.", "effectKind": "local_notification", "searchTerms": ["取消所有通知", "清空通知", "删除所有提醒", "cancel all notifications"]},
+        "notification_verify": {"modules": ["notification"], "scopeIds": ["native.notifications"], "permissionKeys": ["notifications"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read back a scheduled notification and verify its identifier and next trigger.", "effectKind": "local_notification", "searchTerms": ["验证通知", "确认通知时间", "下次通知时间", "verify notification"]}
+      }
+    },
+    "native_events": {
+      "toolId": "native_events",
+      "actions": [
+        "calendar_list",
+        "calendar_event_get",
+        "calendar_event_update",
+        "calendar_event_delete",
+        "calendar_conflicts",
+        "reminder_get",
+        "reminder_create",
+        "reminder_update",
+        "reminder_complete",
+        "reminder_delete",
+        "alarm_list",
+        "alarm_schedule",
+        "alarm_cancel"
+      ],
+      "modules": ["calendar_events", "alarm"],
+      "scopeIds": ["native.calendar", "native.reminders", "native.alarms"],
+      "description": "Calendar, Reminders, and system Alarm lifecycle backed by EventKit and AlarmKit.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["calendar_list", "calendar_event_get", "calendar_event_update", "calendar_event_delete", "calendar_conflicts", "reminder_get", "reminder_create", "reminder_update", "reminder_complete", "reminder_delete", "alarm_list", "alarm_schedule", "alarm_cancel"], "description": "Required event/reminder/alarm action."},
+          "event_id": {"type": "string", "description": "Calendar event identifier."},
+          "reminder_id": {"type": "string", "description": "Reminder identifier."},
+          "alarm_id": {"type": "string", "description": "Alarm UUID."},
+          "idempotency_key": {"type": "string", "description": "Stable caller key that makes retries return the same verified Agent-owned alarm. Reusing the key with different alarm details fails instead of creating a duplicate."},
+          "title": {"type": "string", "description": "Event, reminder, or alarm title."},
+          "notes": {"type": "string", "description": "Optional notes."},
+          "location": {"type": "string", "description": "Optional event location."},
+          "start": {"type": "string", "description": "ISO-8601 or Unix event start."},
+          "end": {"type": "string", "description": "ISO-8601 or Unix event end."},
+          "due": {"type": "string", "description": "ISO-8601 or Unix reminder due date."},
+          "calendar_id": {"type": "string", "description": "Target Calendar or Reminders list identifier."},
+          "all_day": {"type": "boolean", "description": "All-day event flag."},
+          "completed": {"type": "boolean", "description": "Reminder completion state."},
+          "time_zone": {"type": "string", "description": "IANA time-zone identifier."},
+          "span": {"type": "string", "enum": ["this", "future"], "description": "Recurring-event mutation span."},
+          "recurrence_frequency": {"type": "string", "enum": ["none", "daily", "weekly", "monthly", "yearly"], "description": "Optional recurrence frequency."},
+          "recurrence_interval": {"type": "integer", "minimum": 1, "maximum": 999, "description": "Recurrence interval."},
+          "recurrence_end": {"type": "string", "description": "Optional ISO-8601 recurrence end date."},
+          "recurrence_count": {"type": "integer", "minimum": 1, "maximum": 999, "description": "Optional maximum recurrence count."},
+          "weekdays": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 7}, "description": "Weekdays for weekly recurrence."},
+          "hour": {"type": "integer", "minimum": 0, "maximum": 23, "description": "Alarm hour."},
+          "minute": {"type": "integer", "minimum": 0, "maximum": 59, "description": "Alarm minute."},
+          "fire_at": {"type": "string", "description": "Optional fixed AlarmKit fire date."},
+          "repeat": {"type": "string", "enum": ["none", "daily", "weekdays", "weekends", "weekly"], "description": "Alarm recurrence."},
+          "request_permission": {"type": "boolean", "description": "Ask iOS for undetermined permission and await the result."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "calendar_list": {"modules": ["calendar_events"], "scopeIds": ["native.calendar"], "permissionKeys": ["calendar"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": true, "summary": "List calendars and whether each one can be modified.", "effectKind": "calendar_event", "searchTerms": ["日历列表", "有哪些日历", "查看日历", "list calendars"]},
+        "calendar_event_get": {"modules": ["calendar_events"], "scopeIds": ["native.calendar"], "permissionKeys": ["calendar"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Read one Calendar event, recurrence, attendees, time zone, and writable state.", "effectKind": "calendar_event", "searchTerms": ["查看日程", "日程详情", "查看日历事件", "calendar event details"]},
+        "calendar_event_update": {"modules": ["calendar_events"], "scopeIds": ["native.calendar"], "permissionKeys": ["calendar"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Modify one Calendar event and verify the saved values by reading it back.", "effectKind": "calendar_event", "searchTerms": ["修改日程", "更新日程", "修改日历事件", "update calendar event"]},
+        "calendar_event_delete": {"modules": ["calendar_events"], "scopeIds": ["native.calendar"], "permissionKeys": ["calendar"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Delete one Calendar event using the requested recurrence span and verify absence.", "effectKind": "calendar_event", "searchTerms": ["删除日程", "取消日程", "删除日历事件", "delete calendar event"]},
+        "calendar_conflicts": {"modules": ["calendar_events"], "scopeIds": ["native.calendar"], "permissionKeys": ["calendar"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Find events that overlap a proposed time range.", "effectKind": "calendar_event", "searchTerms": ["日程冲突", "时间冲突", "检查日程冲突", "calendar conflicts"]},
+        "reminder_get": {"modules": ["calendar_events"], "scopeIds": ["native.reminders"], "permissionKeys": ["reminders"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Read one EventKit reminder and its list, due date, priority, and completion state.", "effectKind": "system_reminder", "searchTerms": ["查看提醒事项", "提醒事项详情", "reminder details"]},
+        "reminder_create": {"modules": ["calendar_events"], "scopeIds": ["native.reminders"], "permissionKeys": ["reminders"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Create a system Reminders item and verify it by identifier.", "effectKind": "system_reminder", "searchTerms": ["添加提醒事项", "创建提醒事项", "加入提醒事项", "待办事项", "add reminder", "create reminder"]},
+        "reminder_update": {"modules": ["calendar_events"], "scopeIds": ["native.reminders"], "permissionKeys": ["reminders"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Modify a system Reminders item and verify the saved values.", "effectKind": "system_reminder", "searchTerms": ["修改提醒事项", "更新提醒事项", "update reminder"]},
+        "reminder_complete": {"modules": ["calendar_events"], "scopeIds": ["native.reminders"], "permissionKeys": ["reminders"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Mark one system reminder complete or incomplete and verify its state.", "effectKind": "system_reminder", "searchTerms": ["完成提醒事项", "标记提醒完成", "complete reminder"]},
+        "reminder_delete": {"modules": ["calendar_events"], "scopeIds": ["native.reminders"], "permissionKeys": ["reminders"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Delete one system reminder and verify absence.", "effectKind": "system_reminder", "searchTerms": ["删除提醒事项", "取消提醒事项", "delete reminder"]},
+        "alarm_list": {"modules": ["alarm"], "scopeIds": ["native.alarms"], "permissionKeys": ["alarms"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "List only alarms created through the Agent-owned AlarmKit ledger.", "effectKind": "system_alarm", "searchTerms": ["查看闹钟", "闹钟列表", "有哪些闹钟", "list alarms", "show alarms"]},
+        "alarm_schedule": {"modules": ["alarm"], "scopeIds": ["native.alarms"], "permissionKeys": ["alarms"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Request AlarmKit authorization when needed, idempotently schedule an Agent-owned system alarm, persist ownership, and verify its exact schedule in AlarmManager.", "effectKind": "system_alarm", "searchTerms": ["创建闹钟", "设置闹钟", "定闹钟", "叫我起床", "叫醒我", "起床闹钟", "set alarm", "create alarm", "wake me", "wake up alarm"]},
+        "alarm_cancel": {"modules": ["alarm"], "scopeIds": ["native.alarms"], "permissionKeys": ["alarms"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": false, "summary": "Stop an active Agent-owned AlarmKit alarm when needed, cancel its remaining schedule, and verify complete removal.", "effectKind": "system_alarm", "searchTerms": ["取消闹钟", "删除闹钟", "关闭闹钟", "cancel alarm", "delete alarm"]}
+      }
+    },
+    "native_files": {
+      "toolId": "native_files",
+      "actions": ["file_pick", "folder_pick", "file_import", "file_save", "share_items", "document_scan"],
+      "modules": ["dialogs", "storage", "pdf"],
+      "scopeIds": ["native.files", "native.export"],
+      "description": "System Files pickers, security-scoped imports/exports, multi-item sharing, and document scanning.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["file_pick", "folder_pick", "file_import", "file_save", "share_items", "document_scan"], "description": "Required file interaction action."},
+          "path": {"type": "string", "description": "Workspace-relative source path or destination path."},
+          "paths": {"type": "array", "items": {"type": "string"}, "maxItems": 20, "description": "Workspace-relative files to share."},
+          "destination_path": {"type": "string", "description": "Workspace-relative import destination."},
+          "allowed_types": {"type": "array", "items": {"type": "string"}, "description": "UTType identifiers or filename extensions accepted by a picker."},
+          "allows_multiple": {"type": "boolean", "description": "Allow selecting multiple files."},
+          "text": {"type": "string", "description": "Optional text to share."},
+          "url": {"type": "string", "description": "Optional URL to share."},
+          "filename": {"type": "string", "description": "Suggested output or scanned PDF filename."},
+          "as_pdf": {"type": "boolean", "description": "Combine scanned pages into a PDF."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "file_pick": {"modules": ["dialogs"], "scopeIds": ["native.files"], "permissionKeys": [], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Present the system Files picker, await the user's selection, and return security-scoped file metadata."},
+        "folder_pick": {"modules": ["dialogs"], "scopeIds": ["native.files"], "permissionKeys": [], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Present the system folder picker, await selection, and persist a security-scoped bookmark."},
+        "file_import": {"modules": ["storage"], "scopeIds": ["native.files"], "permissionKeys": [], "agentRisk": "workspaceWrite", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Pick an external file and copy it into the active workspace with collision-safe naming and verification."},
+        "file_save": {"modules": ["dialogs"], "scopeIds": ["native.export"], "permissionKeys": [], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Export a workspace file to a user-selected Files location and await completion."},
+        "share_items": {"modules": ["dialogs"], "scopeIds": ["native.export"], "permissionKeys": [], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Present one system share sheet for text, URL, image, or multiple workspace files."},
+        "document_scan": {"modules": ["pdf"], "scopeIds": ["native.files"], "permissionKeys": ["camera"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Present the VisionKit document scanner, await completion, and save verified images or a PDF under a collision-safe workspace filename."}
+      }
+    },
+    "native_media": {
+      "toolId": "native_media",
+      "actions": ["photo_pick", "photo_capture", "photo_metadata", "vision_ocr", "vision_barcodes", "vision_classify", "vision_rectangles", "qr_generate"],
+      "modules": ["photos", "vision", "qrcode"],
+      "scopeIds": ["native.photos", "native.camera", "native.vision"],
+      "description": "User-selected photos and camera capture plus deterministic on-device Vision analysis.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["photo_pick", "photo_capture", "photo_metadata", "vision_ocr", "vision_barcodes", "vision_classify", "vision_rectangles", "qr_generate"], "description": "Required media or Vision action."},
+          "path": {"type": "string", "description": "Workspace-relative image input or output path."},
+          "filename": {"type": "string", "description": "Suggested workspace filename for selected or captured media."},
+          "media_type": {"type": "string", "enum": ["photo", "video", "any"], "description": "Picker media filter."},
+          "allows_multiple": {"type": "boolean", "description": "Allow multiple photo-library selections."},
+          "language_codes": {"type": "array", "items": {"type": "string"}, "description": "Preferred OCR languages."},
+          "recognition_level": {"type": "string", "enum": ["fast", "accurate"], "description": "Vision text recognition level."},
+          "max_results": {"type": "integer", "minimum": 1, "maximum": 100, "description": "Maximum returned classifications."},
+          "text": {"type": "string", "description": "Text or URL to encode as QR."},
+          "size": {"type": "integer", "minimum": 64, "maximum": 4096, "description": "Generated QR image size."},
+          "request_permission": {"type": "boolean", "description": "Ask iOS for undetermined permission and await the result."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "photo_pick": {"modules": ["photos"], "scopeIds": ["native.photos"], "permissionKeys": ["photos"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Present the privacy-preserving Photos picker, await selection, and copy chosen media into the workspace."},
+        "photo_capture": {"modules": ["photos"], "scopeIds": ["native.camera"], "permissionKeys": ["camera"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Request camera access when needed, present capture UI, and save the captured image into the workspace."},
+        "photo_metadata": {"modules": ["photos"], "scopeIds": ["native.vision"], "permissionKeys": [], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read dimensions, orientation, color model, file size, and image metadata from a workspace image."},
+        "vision_ocr": {"modules": ["vision"], "scopeIds": ["native.vision"], "permissionKeys": [], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Run Apple Vision text recognition on a workspace image and return text with confidence and bounding boxes."},
+        "vision_barcodes": {"modules": ["vision"], "scopeIds": ["native.vision"], "permissionKeys": [], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Detect QR codes and supported barcodes in a workspace image using Apple Vision."},
+        "vision_classify": {"modules": ["vision"], "scopeIds": ["native.vision"], "permissionKeys": [], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Classify a workspace image on device using Apple Vision."},
+        "vision_rectangles": {"modules": ["vision"], "scopeIds": ["native.vision"], "permissionKeys": [], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Detect document-like rectangles in a workspace image."},
+        "qr_generate": {"modules": ["qrcode"], "scopeIds": ["native.vision"], "permissionKeys": [], "agentRisk": "workspaceWrite", "requiresConfirmation": true, "requiresUserAction": false, "summary": "Generate a QR image from model-provided content and save it into the workspace."}
+      }
+    },
+    "native_audio": {
+      "toolId": "native_audio",
+      "actions": ["speech_speak", "speech_stop", "speech_recognition_start", "speech_recognition_status", "speech_recognition_stop", "audio_transcribe", "audio_record_start", "audio_record_pause", "audio_record_resume", "audio_record_stop", "audio_record_cancel", "audio_record_status"],
+      "modules": ["speech", "speech_recognition", "audio_recorder"],
+      "scopeIds": ["native.speech", "native.microphone", "native.audio"],
+      "description": "Text-to-speech, live/file speech recognition, and lifecycle-safe microphone recording.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["speech_speak", "speech_stop", "speech_recognition_start", "speech_recognition_status", "speech_recognition_stop", "audio_transcribe", "audio_record_start", "audio_record_pause", "audio_record_resume", "audio_record_stop", "audio_record_cancel", "audio_record_status"], "description": "Required speech or audio action."},
+          "text": {"type": "string", "description": "Text to speak."},
+          "path": {"type": "string", "description": "Workspace-relative audio input or recording output path."},
+          "language": {"type": "string", "description": "BCP-47 speech language or locale."},
+          "locale": {"type": "string", "description": "Speech-recognition locale."},
+          "rate": {"type": "number", "minimum": 0.1, "maximum": 1.0, "description": "Speech rate."},
+          "pitch": {"type": "number", "minimum": 0.5, "maximum": 2.0, "description": "Speech pitch multiplier."},
+          "volume": {"type": "number", "minimum": 0.0, "maximum": 1.0, "description": "Speech volume."},
+          "wait": {"type": "boolean", "description": "Wait until speaking finishes."},
+          "on_device": {"type": "boolean", "description": "Require on-device recognition when available."},
+          "partial": {"type": "boolean", "description": "Return partial live recognition results."},
+          "format": {"type": "string", "enum": ["m4a", "wav", "caf"], "description": "Recording format."},
+          "quality": {"type": "string", "enum": ["low", "medium", "high", "max"], "description": "Recording quality."},
+          "sample_rate": {"type": "number", "minimum": 8000, "maximum": 192000, "description": "Recording sample rate."},
+          "channels": {"type": "integer", "minimum": 1, "maximum": 2, "description": "Recording channel count."},
+          "request_permission": {"type": "boolean", "description": "Ask iOS for undetermined speech/microphone permission and await the result."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "speech_speak": {"modules": ["speech"], "scopeIds": ["native.speech"], "permissionKeys": [], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Speak model-provided text with the system synthesizer and optionally await completion."},
+        "speech_stop": {"modules": ["speech"], "scopeIds": ["native.speech"], "permissionKeys": [], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Stop current text-to-speech playback."},
+        "speech_recognition_start": {"modules": ["speech_recognition"], "scopeIds": ["native.microphone"], "permissionKeys": ["speech", "microphone"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Request speech and microphone permissions, then start live transcription."},
+        "speech_recognition_status": {"modules": ["speech_recognition"], "scopeIds": ["native.microphone"], "permissionKeys": ["speech", "microphone"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read the current live-transcription snapshot."},
+        "speech_recognition_stop": {"modules": ["speech_recognition"], "scopeIds": ["native.microphone"], "permissionKeys": ["speech", "microphone"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Stop live transcription and return the final captured text."},
+        "audio_transcribe": {"modules": ["speech_recognition"], "scopeIds": ["native.audio"], "permissionKeys": ["speech"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Transcribe a workspace audio file and return the verified final transcript."},
+        "audio_record_start": {"modules": ["audio_recorder"], "scopeIds": ["native.microphone"], "permissionKeys": ["microphone"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Request microphone permission and start recording to a workspace file."},
+        "audio_record_pause": {"modules": ["audio_recorder"], "scopeIds": ["native.microphone"], "permissionKeys": ["microphone"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Pause the active recording."},
+        "audio_record_resume": {"modules": ["audio_recorder"], "scopeIds": ["native.microphone"], "permissionKeys": ["microphone"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Resume the paused recording."},
+        "audio_record_stop": {"modules": ["audio_recorder"], "scopeIds": ["native.microphone"], "permissionKeys": ["microphone"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Stop recording and verify the resulting workspace audio file."},
+        "audio_record_cancel": {"modules": ["audio_recorder"], "scopeIds": ["native.microphone"], "permissionKeys": ["microphone"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": false, "summary": "Cancel the active recording and remove its partial file."},
+        "audio_record_status": {"modules": ["audio_recorder"], "scopeIds": ["native.microphone"], "permissionKeys": ["microphone"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read recording state, duration, level, and output path."}
+      }
+    },
+    "native_people_location": {
+      "toolId": "native_people_location",
+      "actions": ["location_geocode", "location_reverse_geocode", "location_heading", "geofence_list", "geofence_create", "geofence_delete", "contact_search", "contact_get", "contact_create", "contact_update", "contact_delete", "contact_pick", "vcard_export", "vcard_import"],
+      "modules": ["location", "notification", "contacts"],
+      "excludedCapabilities": ["badges"],
+      "scopeIds": ["native.location", "native.notifications", "native.contacts"],
+      "description": "Precise, minimally scoped Location and Contacts actions; contact pickers never disclose the whole address book.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["location_geocode", "location_reverse_geocode", "location_heading", "geofence_list", "geofence_create", "geofence_delete", "contact_search", "contact_get", "contact_create", "contact_update", "contact_delete", "contact_pick", "vcard_export", "vcard_import"], "description": "Required Location or Contacts action."},
+          "address": {"type": "string", "description": "Address to geocode."},
+          "latitude": {"type": "number", "minimum": -90, "maximum": 90, "description": "Latitude."},
+          "longitude": {"type": "number", "minimum": -180, "maximum": 180, "description": "Longitude."},
+          "radius_meters": {"type": "number", "minimum": 50, "maximum": 100000, "description": "Circular geofence radius in meters."},
+          "geofence_id": {"type": "string", "description": "Stable geofence identifier for get/update/delete semantics."},
+          "idempotency_key": {"type": "string", "description": "Stable key which makes repeated geofence creation update the same system region."},
+          "notify_on_entry": {"type": "boolean", "description": "Notify when entering the region."},
+          "notify_on_exit": {"type": "boolean", "description": "Notify when leaving the region."},
+          "title": {"type": "string", "description": "Local notification title for a region event."},
+          "body": {"type": "string", "description": "Local notification body for a region event."},
+          "query": {"type": "string", "description": "Contact name, email, or phone query."},
+          "contact_id": {"type": "string", "description": "Stable Contacts identifier."},
+          "given_name": {"type": "string", "description": "Given name."},
+          "family_name": {"type": "string", "description": "Family name."},
+          "organization": {"type": "string", "description": "Organization name."},
+          "phone_numbers": {"type": "array", "items": {"type": "string"}, "description": "Phone numbers."},
+          "email_addresses": {"type": "array", "items": {"type": "string"}, "description": "Email addresses."},
+          "note": {"type": "string", "description": "Contact note."},
+          "path": {"type": "string", "description": "Workspace-relative vCard path."},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 100, "description": "Maximum search results."},
+          "request_permission": {"type": "boolean", "description": "Ask iOS for undetermined permission and await the result."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "location_geocode": {"modules": ["location"], "scopeIds": ["native.location"], "permissionKeys": [], "agentRisk": "externalNetwork", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Resolve an address into coordinates with the system geocoder."},
+        "location_reverse_geocode": {"modules": ["location"], "scopeIds": ["native.location"], "permissionKeys": [], "agentRisk": "externalNetwork", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Resolve coordinates into a postal address with the system geocoder."},
+        "location_heading": {"modules": ["location"], "scopeIds": ["native.location"], "permissionKeys": ["location"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Request Location permission when needed and read one bounded compass-heading sample."},
+        "geofence_list": {"modules": ["location", "notification"], "scopeIds": ["native.location", "native.notifications"], "permissionKeys": ["location", "notifications"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "List persistent Agent geofences and their actual Core Location monitoring state."},
+        "geofence_create": {"modules": ["location", "notification"], "scopeIds": ["native.location", "native.notifications"], "permissionKeys": ["location", "notifications"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Request Always Location and notification permission, monitor one circular region, persist it idempotently, and verify registration."},
+        "geofence_delete": {"modules": ["location", "notification"], "scopeIds": ["native.location", "native.notifications"], "permissionKeys": ["location", "notifications"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": false, "summary": "Stop and delete one persistent geofence, then verify it is absent."},
+        "contact_search": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": ["contacts"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Search Contacts by an explicit query and return only bounded matching fields."},
+        "contact_get": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": ["contacts"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Read one explicitly identified contact."},
+        "contact_create": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": ["contacts"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Create one contact and verify the returned identifier."},
+        "contact_update": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": ["contacts"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Update one contact and verify the saved values."},
+        "contact_delete": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": ["contacts"], "agentRisk": "destructive", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Delete one contact and verify absence."},
+        "contact_pick": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": [], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Present the system contact picker and return only the contact selected by the user."},
+        "vcard_export": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": ["contacts"], "agentRisk": "workspaceWrite", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Export explicitly identified contacts as a workspace vCard."},
+        "vcard_import": {"modules": ["contacts"], "scopeIds": ["native.contacts"], "permissionKeys": ["contacts"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Import contacts from a workspace vCard and return created identifiers."}
+      }
+    },
+    "native_health_motion": {
+      "toolId": "native_health_motion",
+      "actions": [
+        "motion_snapshot"
+      ],
+      "modules": [
+        "motion"
+      ],
+      "scopeIds": [
+        "native.motion"
+      ],
+      "description": "Collect a bounded Core Motion snapshot. The published tool identifier is retained for existing conversations.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "motion_snapshot"
+            ],
+            "description": "Required Core Motion action."
+          },
+          "sensor": {
+            "type": "string",
+            "enum": [
+              "acceleration",
+              "gravity",
+              "rotation_rate",
+              "magnetic_field",
+              "attitude",
+              "altitude"
+            ],
+            "description": "Motion sample type."
+          },
+          "sample_seconds": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 30,
+            "description": "Bounded sampling duration."
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "actionDetails": {
+        "motion_snapshot": {
+          "modules": [
+            "motion"
+          ],
+          "scopeIds": [
+            "native.motion"
+          ],
+          "permissionKeys": [
+            "motion"
+          ],
+          "agentRisk": "nativePermission",
+          "requiresConfirmation": false,
+          "requiresUserAction": true,
+          "summary": "Collect one short, bounded Core Motion snapshot and stop the sensor immediately."
+        }
+      }
+    },
+    "native_hardware": {
+      "toolId": "native_hardware",
+      "actions": ["bluetooth_state", "bluetooth_scan", "bluetooth_connect", "bluetooth_disconnect", "bluetooth_services", "bluetooth_read", "bluetooth_write", "nfc_scan", "nfc_write"],
+      "modules": ["bluetooth", "nfc"],
+      "scopeIds": ["native.bluetooth", "native.nfc"],
+      "description": "Explicit, bounded Bluetooth LE and NFC operations for user-created hardware Skills.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["bluetooth_state", "bluetooth_scan", "bluetooth_connect", "bluetooth_disconnect", "bluetooth_services", "bluetooth_read", "bluetooth_write", "nfc_scan", "nfc_write"], "description": "Required hardware action."},
+          "duration_seconds": {"type": "number", "minimum": 0.5, "maximum": 30, "description": "Bounded Bluetooth scan duration."},
+          "peripheral_uuid": {"type": "string", "description": "Bluetooth peripheral UUID returned by a scan."},
+          "service_uuid": {"type": "string", "description": "Bluetooth service UUID."},
+          "characteristic_uuid": {"type": "string", "description": "Bluetooth characteristic UUID."},
+          "data_base64": {"type": "string", "description": "Base64 bytes for a characteristic write."},
+          "with_response": {"type": "boolean", "description": "Explicitly select acknowledged (true) or unacknowledged (false) writing. Omitted prefers acknowledged writing when supported. Unacknowledged completion only proves submission to CoreBluetooth, never device acknowledgement."},
+          "message": {"type": "string", "description": "System NFC scan/write prompt."},
+          "records": {"type": "array", "items": {"type": "object", "additionalProperties": {"type": "string"}}, "description": "NDEF records to write."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "bluetooth_state": {"modules": ["bluetooth"], "scopeIds": ["native.bluetooth"], "permissionKeys": ["bluetooth"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read the current Core Bluetooth manager state."},
+        "bluetooth_scan": {"modules": ["bluetooth"], "scopeIds": ["native.bluetooth"], "permissionKeys": ["bluetooth"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Run a bounded Bluetooth LE scan and return discovered peripheral identifiers."},
+        "bluetooth_connect": {"modules": ["bluetooth"], "scopeIds": ["native.bluetooth"], "permissionKeys": ["bluetooth"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Connect to one explicitly identified Bluetooth peripheral."},
+        "bluetooth_disconnect": {"modules": ["bluetooth"], "scopeIds": ["native.bluetooth"], "permissionKeys": ["bluetooth"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Disconnect one Bluetooth peripheral."},
+        "bluetooth_services": {"modules": ["bluetooth"], "scopeIds": ["native.bluetooth"], "permissionKeys": ["bluetooth"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Discover services and characteristics on a connected peripheral."},
+        "bluetooth_read": {"modules": ["bluetooth"], "scopeIds": ["native.bluetooth"], "permissionKeys": ["bluetooth"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read one explicitly identified Bluetooth characteristic."},
+        "bluetooth_write": {"modules": ["bluetooth"], "scopeIds": ["native.bluetooth"], "permissionKeys": ["bluetooth"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": false, "summary": "Write bytes to one explicitly identified Bluetooth characteristic."},
+        "nfc_scan": {"modules": ["nfc"], "scopeIds": ["native.nfc"], "permissionKeys": ["nfc"], "agentRisk": "nativePermission", "requiresConfirmation": false, "requiresUserAction": true, "summary": "Present the system NFC scan sheet and await an NDEF result."},
+        "nfc_write": {"modules": ["nfc"], "scopeIds": ["native.nfc"], "permissionKeys": ["nfc"], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Present the system NFC writer and write explicit NDEF records."}
+      }
+    },
+    "native_automation": {
+      "toolId": "native_automation",
+      "actions": ["live_activity_status", "live_activity_start", "live_activity_update", "live_activity_end", "mail_compose", "message_compose"],
+      "modules": ["live_activity", "mail", "message", "shortcuts"],
+      "scopeIds": ["native.live_activity", "native.compose"],
+      "description": "Agent Live Activity lifecycle and system-reviewed Mail/SMS compose flows.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {"type": "string", "enum": ["live_activity_status", "live_activity_start", "live_activity_update", "live_activity_end", "mail_compose", "message_compose"], "description": "Required automation action."},
+          "activity_id": {"type": "string", "description": "Agent run or Live Activity identifier."},
+          "title": {"type": "string", "description": "Live Activity title."},
+          "message": {"type": "string", "description": "Live Activity detail text."},
+          "progress": {"type": "number", "minimum": 0, "maximum": 1, "description": "Optional progress fraction."},
+          "status": {"type": "string", "description": "Live Activity status label."},
+          "to": {"type": "array", "items": {"type": "string"}, "description": "Mail recipients."},
+          "cc": {"type": "array", "items": {"type": "string"}, "description": "Mail CC recipients."},
+          "bcc": {"type": "array", "items": {"type": "string"}, "description": "Mail BCC recipients."},
+          "recipients": {"type": "array", "items": {"type": "string"}, "description": "Message recipients."},
+          "subject": {"type": "string", "description": "Mail subject."},
+          "body": {"type": "string", "description": "Mail or message body."},
+          "paths": {"type": "array", "items": {"type": "string"}, "description": "Workspace-relative attachments."}
+        },
+        "required": ["action"]
+      },
+      "actionDetails": {
+        "live_activity_status": {"modules": ["live_activity"], "scopeIds": ["native.live_activity"], "permissionKeys": ["live_activity"], "agentRisk": "readOnly", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Read Live Activity support, authorization, and active Agent activity state."},
+        "live_activity_start": {"modules": ["live_activity"], "scopeIds": ["native.live_activity"], "permissionKeys": ["live_activity"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Start an Agent-linked Live Activity for a long-running task."},
+        "live_activity_update": {"modules": ["live_activity"], "scopeIds": ["native.live_activity"], "permissionKeys": ["live_activity"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "Update the current Agent-linked Live Activity."},
+        "live_activity_end": {"modules": ["live_activity"], "scopeIds": ["native.live_activity"], "permissionKeys": ["live_activity"], "agentRisk": "externalMutation", "requiresConfirmation": false, "requiresUserAction": false, "summary": "End the current Agent-linked Live Activity."},
+        "mail_compose": {"modules": ["mail"], "scopeIds": ["native.compose"], "permissionKeys": [], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Present Apple's Mail composer with recipients, content, and workspace attachments; iOS requires the user to review and send."},
+        "message_compose": {"modules": ["message"], "scopeIds": ["native.compose"], "permissionKeys": [], "agentRisk": "externalMutation", "requiresConfirmation": true, "requiresUserAction": true, "summary": "Present Apple's Messages composer with recipients, content, and attachments; iOS requires the user to review and send."}
+      }
+    }
+  },
+  "aliases": {
+    "calendar-events": "calendar_events",
+    "calendar events": "calendar_events",
+    "live-activity": "live_activity",
+    "live activity": "live_activity",
+    "objc-util": "objc_util",
+    "objc util": "objc_util",
+    "vision-helper": "vision_helper",
+    "vision helper": "vision_helper",
+    "core-ml": "coreml",
+    "core ml": "coreml"
+  },
+  "categories": {
+    "deviceSensors": "Device state, sensors, location, feedback, and biometrics.",
+    "systemServices": "Permissions, persistence, secrets, dialogs, notifications, contacts, calendar, live activities, and NFC.",
+    "mediaVision": "Photos, audio, speech, video, Vision, and Core ML.",
+    "networkData": "Network, WebSocket, Bluetooth, background tasks, and C extension availability.",
+    "automationExtensions": "Shortcuts, Objective-C Runtime access, system framework access, and keyboard toolbar integration."
+  },
+  "modules": {
+    "device": {
+      "importName": "device",
+      "category": "deviceSensors",
+      "docId": "device-module",
+      "docFile": "device-module.md",
+      "agentDocId": "device-module-agent",
+      "agentDocFile": "device-module-agent.md",
+      "capabilities": [
+        "device_state",
+        "screen",
+        "battery",
+        "thermal_state"
+      ],
+      "permissions": [],
+      "risk": "read_only",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unavailable"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "location": {
+      "importName": "location",
+      "category": "deviceSensors",
+      "docId": "location-module",
+      "docFile": "location-module.md",
+      "agentDocId": "location-module-agent",
+      "agentDocFile": "location-module-agent.md",
+      "capabilities": [
+        "gps",
+        "heading",
+        "geocoding"
+      ],
+      "permissions": [
+        "location"
+      ],
+      "risk": "permissioned_read",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "restricted",
+        "unavailable",
+        "timeout"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "motion": {
+      "importName": "motion",
+      "category": "deviceSensors",
+      "docId": "motion-module",
+      "docFile": "motion-module.md",
+      "agentDocId": "motion-module-agent",
+      "agentDocFile": "motion-module-agent.md",
+      "capabilities": [
+        "accelerometer",
+        "gyroscope",
+        "attitude",
+        "barometer"
+      ],
+      "permissions": [
+        "motion"
+      ],
+      "risk": "sensor_stream",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unavailable",
+        "not_started"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "haptics": {
+      "importName": "haptics",
+      "category": "deviceSensors",
+      "docId": "haptics-module",
+      "docFile": "haptics-module.md",
+      "agentDocId": "haptics-module-agent",
+      "agentDocFile": "haptics-module-agent.md",
+      "capabilities": [
+        "impact_feedback",
+        "notification_feedback",
+        "core_haptics"
+      ],
+      "permissions": [],
+      "risk": "system_feedback",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unsupported"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "biometric": {
+      "importName": "biometric",
+      "category": "deviceSensors",
+      "docId": "biometric-module",
+      "docFile": "biometric-module.md",
+      "agentDocId": "biometric-module-agent",
+      "agentDocFile": "biometric-module-agent.md",
+      "capabilities": [
+        "face_id",
+        "touch_id",
+        "passcode_fallback"
+      ],
+      "permissions": [
+        "biometric"
+      ],
+      "risk": "sensitive_gate",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "cancelled",
+        "unavailable",
+        "failed"
+      ],
+      "kind": "module",
+      "presentation": "blocking_sheet"
+    },
+    "health": {
+      "importName": "health",
+      "operationProfile": "truthful_limited",
+      "category": "deviceSensors",
+      "docId": "health-module",
+      "docFile": "health-module.md",
+      "agentDocId": "health-module-agent",
+      "agentDocFile": "health-module-agent.md",
+      "capabilities": [],
+      "permissions": [],
+      "risk": "read_only",
+      "requiresUserAction": false,
+      "failureStates": ["feature_removed", "unavailable"],
+      "kind": "module",
+      "presentation": "reference"
+    },
+    "permission": {
+      "importName": "permission",
+      "category": "systemServices",
+      "docId": "permission-module",
+      "docFile": "permission-module.md",
+      "agentDocId": "permission-module-agent",
+      "agentDocFile": "permission-module-agent.md",
+      "capabilities": [
+        "permission_status",
+        "permission_request"
+      ],
+      "permissions": [],
+      "queryablePermissionKeys": [
+        "camera",
+        "microphone",
+        "photos",
+        "location",
+        "location_always",
+        "contacts",
+        "calendar",
+        "reminders",
+        "notifications",
+        "speech",
+        "motion",
+        "bluetooth",
+        "health"
+      ],
+      "risk": "permission_prompt",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "restricted",
+        "unknown_key"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "storage": {
+      "importName": "storage",
+      "category": "systemServices",
+      "docId": "storage-module",
+      "docFile": "storage-module.md",
+      "agentDocId": "storage-module-agent",
+      "agentDocFile": "storage-module-agent.md",
+      "capabilities": [
+        "user_defaults",
+        "json_values"
+      ],
+      "permissions": [],
+      "risk": "local_persistence",
+      "requiresUserAction": false,
+      "failureStates": [
+        "missing_key",
+        "decode_error"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "database": {
+      "importName": "database",
+      "category": "systemServices",
+      "docId": "database-module",
+      "docFile": "database-module.md",
+      "agentDocId": "database-module-agent",
+      "agentDocFile": "database-module-agent.md",
+      "capabilities": [
+        "sqlite",
+        "native_sqlite_bridge",
+        "collections",
+        "transactions",
+        "blob_parameters",
+        "blob_results"
+      ],
+      "permissions": [],
+      "risk": "local_persistence",
+      "requiresUserAction": false,
+      "failureStates": [
+        "missing_record",
+        "query_error",
+        "blob_too_large",
+        "decode_error"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "archive": {
+      "importName": "archive",
+      "category": "systemServices",
+      "docId": "archive-module",
+      "docFile": "archive-module.md",
+      "agentDocId": "archive-module-agent",
+      "agentDocFile": "archive-module-agent.md",
+      "capabilities": [
+        "zip_inspection",
+        "zip_extraction",
+        "zip_creation",
+        "native_archive_bridge",
+        "zip64",
+        "archive_entry_read",
+        "archive_entry_extract",
+        "archive_atomic_update",
+        "archive_progress",
+        "archive_cancellation",
+        "archive_metadata"
+      ],
+      "permissions": [],
+      "risk": "local_file_write",
+      "requiresUserAction": false,
+      "failureStates": [
+        "invalid_input",
+        "source_not_found",
+        "destination_exists",
+        "invalid_archive",
+        "unsupported_container",
+        "multi_disk_unsupported",
+        "encrypted_entry",
+        "unsafe_path",
+        "unsupported_compression",
+        "unsupported_entry_type",
+        "symlink_entry",
+        "duplicate_entry",
+        "path_conflict",
+        "too_many_entries",
+        "too_many_operations",
+        "resource_limit",
+        "entry_too_large",
+        "archive_too_large",
+        "archive_conflict",
+        "metadata_too_large",
+        "result_too_large",
+        "compression_ratio_exceeded",
+        "checksum_mismatch",
+        "file_denied",
+        "miniapp_session_expired",
+        "cancelled",
+        "io_error"
+      ],
+      "bridgeContract": {
+        "version": 3,
+        "transport": "json_c_abi",
+        "responseEnvelope": {
+          "success": ["ok", "result"],
+          "failure": ["ok", "error", "code"]
+        },
+        "commands": {
+          "inspect": {
+            "request": {
+              "required": {"path": {"type": "path"}},
+              "optional": {
+                "operation_id": {"type": "operation_id"},
+                "max_entries": {"type": "integer", "default": 100000},
+                "max_entry_size": {"type": "integer", "default": 8589934592},
+                "max_total_size": {"type": "integer", "default": 17179869184},
+                "max_archive_size": {"type": "integer", "default": 8589934592},
+                "max_compression_ratio": {"type": "number", "default": 200}
+              }
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "format": {"type": "string"},
+                "path": {"type": "path"},
+                "archive_size": {"type": "integer"},
+                "entry_count": {"type": "integer"},
+                "file_count": {"type": "integer"},
+                "directory_count": {"type": "integer"},
+                "compressed_size": {"type": "integer"},
+                "uncompressed_size": {"type": "integer"}
+              },
+              "optional": {}
+            }
+          },
+          "list": {
+            "request": {
+              "required": {"path": {"type": "path"}},
+              "optional": {
+                "include_directories": {"type": "boolean", "default": true},
+                "operation_id": {"type": "operation_id"},
+                "max_entries": {"type": "integer", "default": 100000},
+                "max_entry_size": {"type": "integer", "default": 8589934592},
+                "max_total_size": {"type": "integer", "default": 17179869184},
+                "max_archive_size": {"type": "integer", "default": 8589934592},
+                "max_compression_ratio": {"type": "number", "default": 200}
+              }
+            },
+            "result": {
+              "shape": "array",
+              "required": {
+                "path": {"type": "string"},
+                "type": {"type": "string"},
+                "is_directory": {"type": "boolean"},
+                "compression": {"type": "string"},
+                "compressed_size": {"type": "integer"},
+                "uncompressed_size": {"type": "integer"},
+                "crc32": {"type": "string"}
+              },
+              "optional": {
+                "mode": {"type": "integer"},
+                "modified_at": {"type": "number"}
+              }
+            }
+          },
+          "extract": {
+            "request": {
+              "required": {
+                "path": {"type": "path"},
+                "destination_path": {"type": "path"}
+              },
+              "optional": {
+                "overwrite": {"type": "boolean", "default": false},
+                "operation_id": {"type": "operation_id"},
+                "max_entries": {"type": "integer", "default": 100000},
+                "max_entry_size": {"type": "integer", "default": 8589934592},
+                "max_total_size": {"type": "integer", "default": 17179869184},
+                "max_archive_size": {"type": "integer", "default": 8589934592},
+                "max_compression_ratio": {"type": "number", "default": 200}
+              }
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "path": {"type": "path"},
+                "operation_id": {"type": "operation_id"},
+                "format": {"type": "string"},
+                "archive_size": {"type": "integer"},
+                "entry_count": {"type": "integer"},
+                "file_count": {"type": "integer"},
+                "directory_count": {"type": "integer"},
+                "compressed_size": {"type": "integer"},
+                "uncompressed_size": {"type": "integer"}
+              },
+              "optional": {}
+            }
+          },
+          "create": {
+            "request": {
+              "required": {
+                "source_path": {"type": "path"},
+                "destination_path": {"type": "path"}
+              },
+              "optional": {
+                "compression": {"type": "string", "default": "deflate"},
+                "include_root": {"type": "boolean", "default": false},
+                "overwrite": {"type": "boolean", "default": false},
+                "operation_id": {"type": "operation_id"},
+                "max_entries": {"type": "integer", "default": 100000},
+                "max_entry_size": {"type": "integer", "default": 8589934592},
+                "max_total_size": {"type": "integer", "default": 17179869184},
+                "max_archive_size": {"type": "integer", "default": 8589934592},
+                "max_compression_ratio": {"type": "number", "default": 200}
+              }
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "path": {"type": "path"},
+                "operation_id": {"type": "operation_id"},
+                "format": {"type": "string"},
+                "archive_size": {"type": "integer"},
+                "entry_count": {"type": "integer"},
+                "file_count": {"type": "integer"},
+                "directory_count": {"type": "integer"},
+                "compressed_size": {"type": "integer"},
+                "uncompressed_size": {"type": "integer"}
+              },
+              "optional": {}
+            }
+          },
+          "read_entry": {
+            "request": {
+              "required": {
+                "path": {"type": "path"},
+                "entry_path": {"type": "archive_path"}
+              },
+              "optional": {
+                "max_bytes": {"type": "integer", "default": 8388608},
+                "operation_id": {"type": "operation_id"},
+                "max_entries": {"type": "integer", "default": 100000},
+                "max_entry_size": {"type": "integer", "default": 8589934592},
+                "max_total_size": {"type": "integer", "default": 17179869184},
+                "max_archive_size": {"type": "integer", "default": 8589934592},
+                "max_compression_ratio": {"type": "number", "default": 200}
+              }
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "data_base64": {"type": "string"},
+                "entry": {"type": "object"}
+              },
+              "optional": {}
+            }
+          },
+          "extract_entry": {
+            "request": {
+              "required": {
+                "path": {"type": "path"},
+                "entry_path": {"type": "archive_path"},
+                "destination_path": {"type": "path"}
+              },
+              "optional": {
+                "overwrite": {"type": "boolean", "default": false},
+                "preserve_metadata": {"type": "boolean", "default": true},
+                "operation_id": {"type": "operation_id"},
+                "max_entries": {"type": "integer", "default": 100000},
+                "max_entry_size": {"type": "integer", "default": 8589934592},
+                "max_total_size": {"type": "integer", "default": 17179869184},
+                "max_archive_size": {"type": "integer", "default": 8589934592},
+                "max_compression_ratio": {"type": "number", "default": 200}
+              }
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "path": {"type": "path"},
+                "operation_id": {"type": "operation_id"},
+                "entry": {"type": "object"}
+              },
+              "optional": {}
+            }
+          },
+          "update": {
+            "request": {
+              "required": {
+                "path": {"type": "path"},
+                "destination_path": {"type": "path"},
+                "operations": {"type": "array"}
+              },
+              "optional": {
+                "overwrite": {"type": "boolean", "default": false},
+                "operation_id": {"type": "operation_id"},
+                "max_entries": {"type": "integer", "default": 100000},
+                "max_entry_size": {"type": "integer", "default": 8589934592},
+                "max_total_size": {"type": "integer", "default": 17179869184},
+                "max_archive_size": {"type": "integer", "default": 8589934592},
+                "max_compression_ratio": {"type": "number", "default": 200}
+              }
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "path": {"type": "path"},
+                "operation_id": {"type": "operation_id"},
+                "format": {"type": "string"},
+                "archive_size": {"type": "integer"},
+                "entry_count": {"type": "integer"},
+                "file_count": {"type": "integer"},
+                "directory_count": {"type": "integer"},
+                "compressed_size": {"type": "integer"},
+                "uncompressed_size": {"type": "integer"},
+                "changed": {"type": "integer"},
+                "added": {"type": "integer"},
+                "replaced": {"type": "integer"},
+                "removed": {"type": "integer"}
+              },
+              "optional": {}
+            }
+          },
+          "cancel": {
+            "request": {
+              "required": {"operation_id": {"type": "operation_id"}},
+              "optional": {}
+            },
+            "result": {
+              "shape": "object",
+              "required": {"cancelled": {"type": "boolean"}},
+              "optional": {}
+            }
+          },
+          "progress": {
+            "request": {
+              "required": {"operation_id": {"type": "operation_id"}},
+              "optional": {}
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "found": {"type": "boolean"}
+              },
+              "optional": {
+                "operation_id": {"type": "operation_id"},
+                "phase": {"type": "string"},
+                "entries_completed": {"type": "integer"},
+                "entries_total": {"type": "integer"},
+                "bytes_completed": {"type": "integer"},
+                "bytes_total": {"type": "integer"},
+                "fraction": {"type": "number"},
+                "cancel_requested": {"type": "boolean"},
+                "finished": {"type": "boolean"},
+                "error_code": {"type": "string"}
+              }
+            }
+          }
+        },
+        "errorCodes": [
+          "invalid_input",
+          "source_not_found",
+          "destination_exists",
+          "invalid_archive",
+          "unsupported_container",
+          "multi_disk_unsupported",
+          "encrypted_entry",
+          "unsupported_compression",
+          "unsupported_entry_type",
+          "unsafe_path",
+          "symlink_entry",
+          "duplicate_entry",
+          "path_conflict",
+          "too_many_entries",
+          "too_many_operations",
+          "resource_limit",
+          "entry_too_large",
+          "archive_too_large",
+          "archive_conflict",
+          "metadata_too_large",
+          "result_too_large",
+          "compression_ratio_exceeded",
+          "checksum_mismatch",
+          "file_denied",
+          "miniapp_session_expired",
+          "cancelled",
+          "io_error"
+        ],
+        "transportErrorCodes": [
+          "bridge_unavailable",
+          "empty_response",
+          "decode_error",
+          "invalid_input"
+        ],
+        "limits": {
+          "maximumEntryCount": 100000,
+          "maximumEntryBytes": 8589934592,
+          "maximumExpandedBytes": 17179869184,
+          "maximumContainerBytes": 8589934592,
+          "maximumCompressionRatio": 200.0,
+          "maximumInlineBytes": 8388608,
+          "maximumOperationIDBytes": 128,
+          "maximumEntryPathBytes": 1024,
+          "maximumPathComponents": 128,
+          "maximumComponentBytes": 255,
+          "maximumMetadataBytes": 33554432,
+          "maximumBridgeResponseBytes": 16777216,
+          "maximumBridgePayloadBytes": 16777216,
+          "maximumCommandBytes": 64,
+          "minimumAvailableCapacityReserveBytes": 268435456,
+          "maximumStagingCleanupEntries": 128,
+          "maximumStagingJournalRecords": 1024,
+          "maximumConcurrentOperationsPerOwner": 4,
+          "maximumConcurrentOperationsGlobal": 16,
+          "staleStagingAgeSeconds": 86400
+        },
+        "policies": {
+          "formats": ["zip", "zip64"],
+          "compressionMethods": ["stored", "deflate"],
+          "updateOperationDiscriminator": "action",
+          "updateOperationActions": ["add", "replace", "remove"],
+          "updateWriteOperationActions": ["add", "replace"],
+          "updateOperationCoreFields": ["action", "entry_path"],
+          "updateWireContentSourceFields": ["source_path", "data_base64", "is_directory"],
+          "updateFacadeContentSourceFields": ["source_path", "data", "data_base64", "is_directory"],
+          "updateMetadataFields": ["compression", "mode", "modified_at"],
+          "updateContentSourceCardinality": "exactly_one",
+          "updateDirectoryContentRequiresTrue": true,
+          "updateCompressionPolicies": ["preserve", "stored", "deflate"],
+          "atomicWrites": true,
+          "writeDurability": "atomic_visibility",
+          "preservesUnchangedEntryBytes": true,
+          "rejectsEncryptedEntries": true,
+          "rejectsSymbolicLinks": true,
+          "rejectsMultiDiskArchives": true
+        }
+      },
+      "kind": "module",
+      "presentation": "api"
+    },
+    "keychain": {
+      "importName": "keychain",
+      "operationProfile": "bounded_operation",
+      "category": "systemServices",
+      "docId": "keychain-module",
+      "docFile": "keychain-module.md",
+      "agentDocId": "keychain-module-agent",
+      "agentDocFile": "keychain-module-agent.md",
+      "capabilities": [
+        "secure_password_storage",
+        "service_listing"
+      ],
+      "permissions": [],
+      "risk": "secret_storage",
+      "requiresUserAction": false,
+      "failureStates": [
+        "missing_secret",
+        "os_error"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "clipboard": {
+      "importName": "clipboard",
+      "category": "systemServices",
+      "docId": "clipboard-module",
+      "docFile": "clipboard-module.md",
+      "agentDocId": "clipboard-module-agent",
+      "agentDocFile": "clipboard-module-agent.md",
+      "capabilities": [
+        "read_clipboard",
+        "write_clipboard",
+        "clear_clipboard"
+      ],
+      "permissions": [],
+      "risk": "user_content",
+      "requiresUserAction": true,
+      "failureStates": [
+        "empty"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "console": {
+      "importName": "console",
+      "category": "systemServices",
+      "docId": "console-module",
+      "docFile": "console-module.md",
+      "agentDocId": "console-module-agent",
+      "agentDocFile": "console-module-agent.md",
+      "capabilities": [
+        "hud",
+        "alerts",
+        "input_dialogs"
+      ],
+      "permissions": [],
+      "risk": "ui_prompt",
+      "requiresUserAction": true,
+      "failureStates": [
+        "cancelled"
+      ],
+      "kind": "module",
+      "presentation": "blocking_sheet"
+    },
+    "dialogs": {
+      "importName": "dialogs",
+      "category": "systemServices",
+      "docId": "dialogs-module",
+      "docFile": "dialogs-module.md",
+      "agentDocId": "dialogs-module-agent",
+      "agentDocFile": "dialogs-module-agent.md",
+      "capabilities": [
+        "native_dialogs",
+        "forms",
+        "pickers"
+      ],
+      "permissions": [],
+      "risk": "ui_prompt",
+      "requiresUserAction": true,
+      "failureStates": [
+        "cancelled"
+      ],
+      "kind": "module",
+      "presentation": "blocking_sheet"
+    },
+    "notification": {
+      "importName": "notification",
+      "category": "systemServices",
+      "docId": "notification-module",
+      "docFile": "notification-module.md",
+      "agentDocId": "notification-module-agent",
+      "agentDocFile": "notification-module-agent.md",
+      "capabilities": [
+        "local_notifications",
+        "badges",
+        "scheduled_alerts"
+      ],
+      "permissions": [
+        "notifications"
+      ],
+      "risk": "system_write",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "scheduled_conflict"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "calendar_events": {
+      "importName": "calendar_events",
+      "operationProfile": "bounded_operation",
+      "category": "systemServices",
+      "docId": "calendar-events-module",
+      "docFile": "calendar-events-module.md",
+      "agentDocId": "calendar-events-module-agent",
+      "agentDocFile": "calendar-events-module-agent.md",
+      "capabilities": [
+        "calendar_read",
+        "calendar_write",
+        "reminders"
+      ],
+      "permissions": [
+        "calendar",
+        "reminders"
+      ],
+      "risk": "permissioned_write",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "cancelled",
+        "not_found"
+      ],
+      "kind": "module",
+      "presentation": "system_picker"
+    },
+    "contacts": {
+      "importName": "contacts",
+      "category": "systemServices",
+      "docId": "contacts-module",
+      "docFile": "contacts-module.md",
+      "agentDocId": "contacts-module-agent",
+      "agentDocFile": "contacts-module-agent.md",
+      "capabilities": [
+        "contacts_read",
+        "contacts_picker",
+        "contacts_edit"
+      ],
+      "permissions": [
+        "contacts"
+      ],
+      "risk": "sensitive_read_write",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "cancelled",
+        "not_found"
+      ],
+      "kind": "module",
+      "presentation": "system_picker"
+    },
+    "live_activity": {
+      "importName": "live_activity",
+      "category": "systemServices",
+      "docId": "live-activity-module",
+      "docFile": "live-activity-module.md",
+      "agentDocId": "live-activity-module-agent",
+      "agentDocFile": "live-activity-module-agent.md",
+      "capabilities": [
+        "dynamic_island",
+        "lock_screen_activity"
+      ],
+      "permissions": ["live_activity"],
+      "risk": "system_write",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unsupported",
+        "activity_not_found"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "nfc": {
+      "importName": "nfc",
+      "operationProfile": "hardware_controller",
+      "category": "systemServices",
+      "docId": "nfc-module",
+      "docFile": "nfc-module.md",
+      "agentDocId": "nfc-module-agent",
+      "agentDocFile": "nfc-module-agent.md",
+      "capabilities": [
+        "ndef_scan",
+        "ndef_write"
+      ],
+      "permissions": [
+        "nfc"
+      ],
+      "risk": "hardware_session",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unsupported",
+        "cancelled",
+        "scan_failed",
+        "bridge_unavailable",
+        "controller_busy",
+        "timed_out",
+        "session_invalidated",
+        "tag_not_writable",
+        "write_failed"
+      ],
+      "kind": "module",
+      "presentation": "system_picker"
+    },
+    "photos": {
+      "importName": "photos",
+      "operationProfile": "paged_asset_mutation",
+      "category": "mediaVision",
+      "docId": "photos-module",
+      "docFile": "photos-module.md",
+      "agentDocId": "photos-module-agent",
+      "agentDocFile": "photos-module-agent.md",
+      "capabilities": [
+        "photo_picker",
+        "camera_capture",
+        "photo_save",
+        "video_save",
+        "asset_read",
+        "asset_paging",
+        "asset_image",
+        "asset_delete",
+        "asset_favorite",
+        "asset_hidden",
+        "album_membership",
+        "library_change_observation"
+      ],
+      "permissions": [
+        "photos",
+        "camera"
+      ],
+      "risk": "user_content",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "cancelled",
+        "empty",
+        "unavailable",
+        "bridge_unavailable",
+        "stale_cursor",
+        "not_found",
+        "timed_out",
+        "busy",
+        "response_too_large"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "avplayer": {
+      "importName": "avplayer",
+      "category": "mediaVision",
+      "docId": "avplayer-module",
+      "docFile": "avplayer-module.md",
+      "agentDocId": "avplayer-module-agent",
+      "agentDocFile": "avplayer-module-agent.md",
+      "capabilities": [
+        "audio_video_load",
+        "playback_control",
+        "native_player"
+      ],
+      "permissions": [],
+      "risk": "media_playback",
+      "requiresUserAction": true,
+      "failureStates": [
+        "load_failed",
+        "unsupported_url"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "music_player": {
+      "importName": "music_player",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "music-player-module",
+      "docFile": "music-player-module.md",
+      "agentDocId": "music-player-module-agent",
+      "agentDocFile": "music-player-module-agent.md",
+      "capabilities": [
+        "music_queue",
+        "playback_control",
+        "play_mode",
+        "now_playing_metadata",
+        "remote_commands",
+        "playback_restore",
+        "progress_events",
+        "queue_preload",
+        "preload_events"
+      ],
+      "permissions": [],
+      "risk": "media_playback",
+      "requiresUserAction": true,
+      "failureStates": [
+        "invalid_song",
+        "unsupported_url",
+        "load_failed",
+        "playback_failed",
+        "unavailable"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "sound": {
+      "importName": "sound",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "sound-module",
+      "docFile": "sound-module.md",
+      "agentDocId": "sound-module-agent",
+      "agentDocFile": "sound-module-agent.md",
+      "capabilities": [
+        "sound_effects",
+        "audio_player"
+      ],
+      "permissions": [],
+      "risk": "media_playback",
+      "requiresUserAction": true,
+      "failureStates": [
+        "load_failed",
+        "unsupported_format"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "speech": {
+      "importName": "speech",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "speech-module",
+      "docFile": "speech-module.md",
+      "agentDocId": "speech-module-agent",
+      "agentDocFile": "speech-module-agent.md",
+      "capabilities": [
+        "text_to_speech",
+        "voice_listing"
+      ],
+      "permissions": [
+        "speech"
+      ],
+      "risk": "media_playback",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unavailable",
+        "voice_not_found"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "audio_recorder": {
+      "importName": "audio_recorder",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "audio-recorder-module",
+      "docFile": "audio-recorder-module.md",
+      "agentDocId": "audio-recorder-module-agent",
+      "agentDocFile": "audio-recorder-module-agent.md",
+      "capabilities": [
+        "microphone_capture",
+        "recording_control",
+        "level_metering"
+      ],
+      "permissions": [
+        "microphone"
+      ],
+      "risk": "user_content",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "already_recording",
+        "start_failed",
+        "unavailable"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "speech_recognition": {
+      "importName": "speech_recognition",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "speech-recognition-module",
+      "docFile": "speech-recognition-module.md",
+      "agentDocId": "speech-recognition-module-agent",
+      "agentDocFile": "speech-recognition-module-agent.md",
+      "capabilities": [
+        "live_transcription",
+        "file_transcription",
+        "locale_listing"
+      ],
+      "permissions": [
+        "speech",
+        "microphone"
+      ],
+      "risk": "user_content",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "unavailable",
+        "already_listening",
+        "recognition_failed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "qrcode": {
+      "importName": "qrcode",
+      "category": "mediaVision",
+      "docId": "qrcode-module",
+      "docFile": "qrcode-module.md",
+      "agentDocId": "qrcode-module-agent",
+      "agentDocFile": "qrcode-module-agent.md",
+      "capabilities": [
+        "qr_generation",
+        "png_export"
+      ],
+      "permissions": [],
+      "risk": "local_persistence",
+      "requiresUserAction": false,
+      "failureStates": [
+        "encode_failed",
+        "invalid_input"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "pdf": {
+      "importName": "pdf",
+      "operationProfile": "file_transform",
+      "category": "mediaVision",
+      "docId": "pdf-module",
+      "docFile": "pdf-module.md",
+      "agentDocId": "pdf-module-agent",
+      "agentDocFile": "pdf-module-agent.md",
+      "capabilities": [
+        "pdf_creation",
+        "text_extraction",
+        "page_rendering",
+        "quicklook_preview"
+      ],
+      "permissions": [],
+      "risk": "local_persistence",
+      "requiresUserAction": true,
+      "failureStates": [
+        "invalid_path",
+        "load_failed",
+        "render_failed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "native_image": {
+      "importName": "native_image",
+      "category": "mediaVision",
+      "docId": "native-image-module",
+      "docFile": "native-image-module.md",
+      "agentDocId": "native-image-module-agent",
+      "agentDocFile": "native-image-module-agent.md",
+      "capabilities": [
+        "image_inspection",
+        "native_image_processing",
+        "resize",
+        "thumbnail",
+        "crop",
+        "rotate",
+        "core_image_filters"
+      ],
+      "permissions": [],
+      "risk": "local_file_write",
+      "requiresUserAction": false,
+      "failureStates": [
+        "busy",
+        "cancelled",
+        "decode_failed",
+        "empty_image",
+        "encode_failed",
+        "file_denied",
+        "filter_failed",
+        "filter_limit",
+        "input_too_large",
+        "invalid_crop",
+        "invalid_destination",
+        "invalid_dimensions",
+        "invalid_filter",
+        "invalid_frame",
+        "invalid_quality",
+        "invalid_resize",
+        "invalid_rotation",
+        "invalid_source",
+        "io_error",
+        "pixel_limit",
+        "render_failed",
+        "session_expired",
+        "unsupported_format",
+        "unknown_command"
+      ],
+      "contract": {
+        "geometrySpace": "exif_normalized_visual_top_left",
+        "pipeline": [
+          "normalize_orientation",
+          "crop",
+          "resize",
+          "rotate",
+          "flip_horizontal",
+          "flip_vertical",
+          "filters",
+          "encode_without_metadata"
+        ],
+        "resizeModes": ["fit", "fill", "stretch"],
+        "outputFormats": ["jpg", "jpeg", "png", "heic", "heif", "tif", "tiff"],
+        "limits": {
+          "maximumInputBytes": 268435456,
+          "maximumDimension": 32768,
+          "minimumPixelBudget": 8000000,
+          "maximumPixelBudget": 40000000,
+          "maximumFilterCount": 16
+        },
+        "filters": {
+          "gaussian_blur": {
+            "nativeName": "CIGaussianBlur",
+            "parameters": {
+              "radius": {"nativeKey": "inputRadius", "minimum": 0, "maximum": 100}
+            }
+          },
+          "monochrome": {
+            "nativeName": "CIColorMonochrome",
+            "parameters": {
+              "intensity": {"nativeKey": "inputIntensity", "minimum": 0, "maximum": 1}
+            }
+          },
+          "sepia": {
+            "nativeName": "CISepiaTone",
+            "parameters": {
+              "intensity": {"nativeKey": "inputIntensity", "minimum": 0, "maximum": 1}
+            }
+          },
+          "vibrance": {
+            "nativeName": "CIVibrance",
+            "parameters": {
+              "amount": {"nativeKey": "inputAmount", "minimum": -1, "maximum": 1}
+            }
+          },
+          "exposure": {
+            "nativeName": "CIExposureAdjust",
+            "parameters": {
+              "ev": {"nativeKey": "inputEV", "minimum": -10, "maximum": 10}
+            }
+          },
+          "sharpen": {
+            "nativeName": "CISharpenLuminance",
+            "parameters": {
+              "sharpness": {"nativeKey": "inputSharpness", "minimum": 0, "maximum": 2}
+            }
+          }
+        }
+      },
+      "kind": "module",
+      "presentation": "api"
+    },
+    "weather": {
+      "importName": "weather",
+      "category": "networkData",
+      "docId": "weather-module",
+      "docFile": "weather-module.md",
+      "agentDocId": "weather-module-agent",
+      "agentDocFile": "weather-module-agent.md",
+      "capabilities": [
+        "current_conditions",
+        "daily_forecast",
+        "hourly_forecast"
+      ],
+      "permissions": [
+        "location"
+      ],
+      "risk": "network",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "unavailable",
+        "network_error"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "mail": {
+      "importName": "mail",
+      "category": "systemServices",
+      "docId": "mail-module",
+      "docFile": "mail-module.md",
+      "agentDocId": "mail-module-agent",
+      "agentDocFile": "mail-module-agent.md",
+      "capabilities": [
+        "mail_compose",
+        "attachment_send"
+      ],
+      "permissions": [],
+      "risk": "ui_prompt",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unavailable",
+        "cancelled",
+        "failed"
+      ],
+      "kind": "module",
+      "presentation": "compose_sheet"
+    },
+    "message": {
+      "importName": "message",
+      "category": "systemServices",
+      "docId": "message-module",
+      "docFile": "message-module.md",
+      "agentDocId": "message-module-agent",
+      "agentDocFile": "message-module-agent.md",
+      "capabilities": [
+        "sms_compose",
+        "imessage_compose"
+      ],
+      "permissions": [],
+      "risk": "ui_prompt",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unavailable",
+        "cancelled",
+        "failed"
+      ],
+      "kind": "module",
+      "presentation": "compose_sheet"
+    },
+    "translation": {
+      "importName": "translation",
+      "category": "systemServices",
+      "docId": "translation-module",
+      "docFile": "translation-module.md",
+      "agentDocId": "translation-module-agent",
+      "agentDocFile": "translation-module-agent.md",
+      "capabilities": [
+        "on_device_translation",
+        "language_listing"
+      ],
+      "permissions": [],
+      "risk": "local_ml",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unavailable",
+        "invalid_input",
+        "timeout"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "music": {
+      "importName": "music",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "music-module",
+      "docFile": "music-module.md",
+      "agentDocId": "music-module-agent",
+      "agentDocFile": "music-module-agent.md",
+      "capabilities": [
+        "music_playback",
+        "catalog_search"
+      ],
+      "permissions": [],
+      "risk": "media_playback",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "unavailable",
+        "timeout",
+        "empty_queue",
+        "not_found",
+        "subscription_required",
+        "playback_failed",
+        "invalid_input"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "shazam": {
+      "importName": "shazam",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "shazam-module",
+      "docFile": "shazam-module.md",
+      "agentDocId": "shazam-module-agent",
+      "agentDocFile": "shazam-module-agent.md",
+      "capabilities": [
+        "music_identification",
+        "microphone_recognition",
+        "file_recognition"
+      ],
+      "permissions": [
+        "microphone"
+      ],
+      "risk": "user_content",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "unavailable",
+        "no_match",
+        "timeout",
+        "shazamkit_auth",
+        "already_recognizing",
+        "cancelled",
+        "invalid_input",
+        "network_error"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "now_playing": {
+      "importName": "now_playing",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "now-playing-module",
+      "docFile": "now-playing-module.md",
+      "agentDocId": "now-playing-module-agent",
+      "agentDocFile": "now-playing-module-agent.md",
+      "capabilities": [
+        "now_playing_metadata",
+        "playback_progress"
+      ],
+      "permissions": [],
+      "risk": "system_write",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unavailable"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "vision": {
+      "importName": "vision",
+      "operationProfile": "file_transform",
+      "category": "mediaVision",
+      "docId": "vision-module",
+      "docFile": "vision-module.md",
+      "agentDocId": "vision-module-agent",
+      "agentDocFile": "vision-module-agent.md",
+      "capabilities": [
+        "ocr"
+      ],
+      "permissions": [],
+      "risk": "local_ml",
+      "requiresUserAction": false,
+      "failureStates": [
+        "empty_image",
+        "bridge_unavailable",
+        "capability_denied",
+        "invalid_or_oversized_image",
+        "busy",
+        "result_too_large",
+        "recognition_failed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "vision_helper": {
+      "importName": "vision_helper",
+      "operationProfile": "file_transform",
+      "category": "mediaVision",
+      "docId": "vision-helper-module",
+      "docFile": "vision-helper-module.md",
+      "agentDocId": "vision-helper-module-agent",
+      "agentDocFile": "vision-helper-module-agent.md",
+      "capabilities": [
+        "face_detection",
+        "barcode_detection",
+        "rectangle_detection",
+        "classification"
+      ],
+      "permissions": [],
+      "risk": "local_ml",
+      "requiresUserAction": false,
+      "failureStates": [
+        "empty_image",
+        "bridge_unavailable",
+        "capability_denied",
+        "invalid_or_oversized_image",
+        "busy",
+        "result_too_large",
+        "recognition_failed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "coreml": {
+      "importName": "coreml",
+      "operationProfile": "file_transform",
+      "category": "mediaVision",
+      "docId": "coreml-module",
+      "docFile": "coreml-module.md",
+      "agentDocId": "coreml-module-agent",
+      "agentDocFile": "coreml-module-agent.md",
+      "capabilities": [
+        "model_listing",
+        "model_loading",
+        "image_prediction"
+      ],
+      "permissions": [],
+      "risk": "local_ml",
+      "requiresUserAction": false,
+      "failureStates": [
+        "model_not_found",
+        "prediction_failed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "network": {
+      "importName": "network",
+      "category": "networkData",
+      "docId": "network-module",
+      "docFile": "network-module.md",
+      "agentDocId": "network-module-agent",
+      "agentDocFile": "network-module-agent.md",
+      "capabilities": [
+        "http",
+        "http_streaming",
+        "server_sent_events",
+        "download",
+        "connectivity"
+      ],
+      "permissions": [],
+      "risk": "network",
+      "requiresUserAction": false,
+      "failureStates": [
+        "offline",
+        "timeout",
+        "http_error",
+        "stream_error",
+        "response_too_large",
+        "cancelled"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "websocket": {
+      "importName": "websocket",
+      "category": "networkData",
+      "docId": "websocket-module",
+      "docFile": "websocket-module.md",
+      "agentDocId": "websocket-module-agent",
+      "agentDocFile": "websocket-module-agent.md",
+      "capabilities": [
+        "websocket_connect",
+        "send",
+        "receive",
+        "close"
+      ],
+      "permissions": [],
+      "risk": "network",
+      "requiresUserAction": false,
+      "failureStates": [
+        "offline",
+        "timeout",
+        "closed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "bluetooth": {
+      "importName": "bluetooth",
+      "operationProfile": "hardware_controller",
+      "category": "networkData",
+      "docId": "bluetooth-module",
+      "docFile": "bluetooth-module.md",
+      "agentDocId": "bluetooth-module-agent",
+      "agentDocFile": "bluetooth-module-agent.md",
+      "capabilities": [
+        "ble_scan",
+        "ble_connect",
+        "read",
+        "write",
+        "write_without_response",
+        "write_flow_control",
+        "write_length_query",
+        "ble_notify",
+        "ble_indicate",
+        "bounded_notification_polling"
+      ],
+      "permissions": [
+        "bluetooth"
+      ],
+      "risk": "hardware_session",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unsupported",
+        "denied",
+        "not_found",
+        "disconnected",
+        "bridge_unavailable",
+        "controller_busy",
+        "timed_out",
+        "operation_expired",
+        "not_notifiable",
+        "already_subscribed",
+        "notifications_conflict",
+        "subscription_limit",
+        "subscription_expired",
+        "notification_state_failed",
+        "bluetooth_unavailable",
+        "write_queue_full",
+        "payload_too_large",
+        "write_not_supported",
+        "unacknowledged_write",
+        "write_unavailable",
+        "timeout",
+        "cancelled",
+        "owner_ended",
+        "invalid_response"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "background": {
+      "importName": "background",
+      "operationProfile": "truthful_limited",
+      "category": "networkData",
+      "docId": "background-module",
+      "docFile": "background-module.md",
+      "agentDocId": "background-module-agent",
+      "agentDocFile": "background-module-agent.md",
+      "capabilities": [
+        "background_task",
+        "remaining_time",
+        "app_state",
+        "durable_scheduling_status"
+      ],
+      "permissions": [],
+      "risk": "background_execution",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unsupported",
+        "capability_denied",
+        "expired",
+        "unavailable"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "c_extensions": {
+      "importName": null,
+      "category": "networkData",
+      "docId": "c-extensions-module",
+      "docFile": "c-extensions-module.md",
+      "agentDocId": "c-extensions-module-agent",
+      "agentDocFile": "c-extensions-module-agent.md",
+      "capabilities": [
+        "bundled_extension_inventory",
+        "ios_compatibility_guidance"
+      ],
+      "permissions": [],
+      "risk": "reference_only",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unsupported_package"
+      ],
+      "kind": "reference",
+      "presentation": "reference"
+    },
+    "shortcuts": {
+      "importName": "shortcuts",
+      "category": "automationExtensions",
+      "docId": "shortcuts-module",
+      "docFile": "shortcuts-module.md",
+      "agentDocId": "shortcuts-module-agent",
+      "agentDocFile": "shortcuts-module-agent.md",
+      "capabilities": [
+        "run_shortcut",
+        "open_url",
+        "open_settings"
+      ],
+      "permissions": [],
+      "risk": "external_automation",
+      "requiresUserAction": true,
+      "failureStates": [
+        "cancelled",
+        "shortcut_not_found",
+        "url_failed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "objc_util": {
+      "importName": "objc_util",
+      "category": "automationExtensions",
+      "docId": "objc-util-module",
+      "docFile": "objc-util-module.md",
+      "agentDocId": "objc-util-module-agent",
+      "agentDocFile": "objc-util-module-agent.md",
+      "capabilities": [
+        "objective_c_runtime",
+        "system_framework_access"
+      ],
+      "permissions": [],
+      "risk": "advanced_runtime",
+      "requiresUserAction": false,
+      "failureStates": [
+        "selector_missing",
+        "framework_unavailable"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "keyboard": {
+      "importName": "keyboard",
+      "category": "automationExtensions",
+      "docId": "keyboard-module",
+      "docFile": "keyboard-module.md",
+      "agentDocId": "keyboard-module-agent",
+      "agentDocFile": "keyboard-module-agent.md",
+      "capabilities": [
+        "toolbar_buttons",
+        "insert_text",
+        "set_buttons"
+      ],
+      "permissions": [],
+      "risk": "editor_integration",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unavailable",
+        "invalid_button"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "http_server": {
+      "importName": "http_server",
+      "category": "networkData",
+      "docId": "http-server-module",
+      "docFile": "http-server-module.md",
+      "agentDocId": "http-server-module-agent",
+      "agentDocFile": "http-server-module-agent.md",
+      "capabilities": [
+        "local_http_server",
+        "file_serving",
+        "loopback_only",
+        "http_get_head",
+        "http_single_range",
+        "bounded_file_streaming",
+        "session_isolated_server"
+      ],
+      "permissions": [],
+      "risk": "network",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unknown_command",
+        "invalid_input",
+        "network_not_allowed",
+        "port_in_use",
+        "invalid_path",
+        "file_access_denied",
+        "invalid_root",
+        "symlink_not_allowed",
+        "server_limit",
+        "startup_timeout",
+        "listener_unavailable",
+        "listener_cancelled",
+        "miniapp_session_expired",
+        "unavailable"
+      ],
+      "bridgeContract": {
+        "version": 2,
+        "transport": "json_c_abi",
+        "responseEnvelope": {
+          "success": ["ok", "result"],
+          "failure": ["ok", "error", "code"]
+        },
+        "commands": {
+          "start": {
+            "request": {
+              "required": {},
+              "optional": {
+                "port": {"type": "integer", "default": 8080},
+                "root_dir": {"type": "nullable_path", "default": null}
+              }
+            },
+            "result": {
+              "shape": "object",
+              "required": {
+                "url": {"type": "string"},
+                "browser_url": {"type": "string"},
+                "port": {"type": "integer"},
+                "root_dir": {"type": "path"},
+                "server_id": {"type": "string"},
+                "bind_host": {"type": "string"},
+                "range_policy": {"type": "string"}
+              },
+              "optional": {}
+            }
+          },
+          "stop": {
+            "request": {"required": {}, "optional": {}},
+            "result": {"shape": "object", "required": {}, "optional": {}}
+          },
+          "status": {
+            "request": {"required": {}, "optional": {}},
+            "result": {
+              "shape": "object",
+              "required": {
+                "running": {"type": "boolean"},
+                "port": {"type": "integer"},
+                "url": {"type": "nullable_string"},
+                "root_dir": {"type": "string"},
+                "bind_host": {"type": "string"},
+                "range_policy": {"type": "string"},
+                "active_connections": {"type": "integer"},
+                "requests_served": {"type": "integer"},
+                "bytes_sent": {"type": "integer"}
+              },
+              "optional": {
+                "server_id": {"type": "string"},
+                "started_at": {"type": "string"},
+                "browser_url": {"type": "string"}
+              }
+            }
+          }
+        },
+        "errorCodes": [
+          "unknown_command",
+          "invalid_input",
+          "network_not_allowed",
+          "invalid_path",
+          "file_access_denied",
+          "invalid_root",
+          "symlink_not_allowed",
+          "server_limit",
+          "port_in_use",
+          "startup_timeout",
+          "listener_unavailable",
+          "listener_cancelled",
+          "miniapp_session_expired",
+          "unavailable"
+        ],
+        "transportErrorCodes": [
+          "bridge_unavailable",
+          "empty_response",
+          "invalid_input",
+          "invalid_native_response"
+        ],
+        "wireErrorCodes": [
+          "invalid_request",
+          "invalid_request_line",
+          "invalid_request_target",
+          "request_target_too_long",
+          "invalid_request_headers",
+          "request_headers_too_large",
+          "method_not_allowed",
+          "invalid_path",
+          "ambiguous_path",
+          "path_outside_root",
+          "file_not_found",
+          "invalid_root",
+          "symlink_not_allowed",
+          "hard_link_not_allowed",
+          "not_a_regular_file",
+          "range_not_satisfiable",
+          "multiple_ranges_not_supported",
+          "server_error"
+        ],
+        "limits": {
+          "maximumServers": 8,
+          "maximumConnectionsPerServer": 32,
+          "maximumHeaderBytes": 65536,
+          "maximumHeaderCount": 128,
+          "maximumRequestTargetBytes": 8192,
+          "maximumPathComponents": 128,
+          "maximumPathComponentBytes": 255,
+          "accessTokenHexLength": 32,
+          "socketReadChunkBytes": 8192,
+          "fileReadChunkBytes": 65536,
+          "idleTimeoutSeconds": 30,
+          "gracefulCloseTimeoutSeconds": 2,
+          "headerDeadlineSeconds": 10,
+          "startupTimeoutSeconds": 5,
+          "maximumBridgePayloadBytes": 65536,
+          "maximumCommandBytes": 64,
+          "minimumPort": 0,
+          "maximumPort": 65535,
+          "defaultPort": 8080
+        },
+        "policies": {
+          "bindHost": "127.0.0.1",
+          "browserHostSuffix": ".localhost",
+          "loopbackOnly": true,
+          "methods": ["GET", "HEAD"],
+          "rangePolicy": "single",
+          "accessPolicy": "unguessable_path_prefix",
+          "browserAccessPolicy": "unguessable_localhost_subdomain",
+          "urlModes": ["universal", "browser"],
+          "defaultURLMode": "universal",
+          "sessionIsolated": true,
+          "servingRootRequiresCapabilities": ["network", "file_system"],
+          "symbolicLinks": "reject",
+          "hardLinks": "reject",
+          "regularFilesOnly": true
+        }
+      },
+      "kind": "module",
+      "presentation": "api"
+    },
+    "ssh": {
+      "importName": "ssh",
+      "operationProfile": "network_file_operation",
+      "category": "networkData",
+      "docId": "ssh-module",
+      "docFile": "ssh-module.md",
+      "agentDocId": "ssh-module-agent",
+      "agentDocFile": "ssh-module-agent.md",
+      "capabilities": [
+        "ssh_exec",
+        "sftp_upload",
+        "sftp_download"
+      ],
+      "permissions": [],
+      "risk": "network",
+      "requiresUserAction": false,
+      "failureStates": [
+        "auth_failed",
+        "timeout",
+        "disconnected"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "background_download": {
+      "importName": "background_download",
+      "category": "networkData",
+      "docId": "background-download-module",
+      "docFile": "background-download-module.md",
+      "agentDocId": "background-download-module-agent",
+      "agentDocFile": "background-download-module-agent.md",
+      "capabilities": [
+        "background_download",
+        "background_upload",
+        "download_progress",
+        "transfer_pause_resume",
+        "durable_task_center",
+        "checksum_validation"
+      ],
+      "permissions": [],
+      "risk": "network",
+      "requiresUserAction": false,
+      "failureStates": [
+        "network_error",
+        "http_error",
+        "network_denied",
+        "redirect_denied",
+        "file_denied",
+        "file_changed",
+        "file_commit_failed",
+        "download_missing_file",
+        "upload_spool_unavailable",
+        "insufficient_storage",
+        "checksum_mismatch",
+        "resume_unavailable",
+        "finalization_missing",
+        "sensitive_headers_required",
+        "task_missing",
+        "persistence_failed",
+        "reconciliation_pending",
+        "duplicate_task",
+        "too_many_tasks",
+        "not_running",
+        "not_resumable",
+        "not_retryable",
+        "cancelled",
+        "invalid_input"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "ble_peripheral": {
+      "importName": "ble_peripheral",
+      "category": "networkData",
+      "docId": "ble-peripheral-module",
+      "docFile": "ble-peripheral-module.md",
+      "agentDocId": "ble-peripheral-module-agent",
+      "agentDocFile": "ble-peripheral-module-agent.md",
+      "capabilities": [
+        "ble_peripheral_advertising",
+        "ble_characteristic_update"
+      ],
+      "permissions": [],
+      "risk": "bluetooth",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unavailable",
+        "invalid_input",
+        "powered_off"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "video_recorder": {
+      "importName": "video_recorder",
+      "operationProfile": "hardware_controller",
+      "category": "mediaVision",
+      "docId": "video-recorder-module",
+      "docFile": "video-recorder-module.md",
+      "agentDocId": "video-recorder-module-agent",
+      "agentDocFile": "video-recorder-module-agent.md",
+      "capabilities": [
+        "video_recording"
+      ],
+      "permissions": [
+        "camera"
+      ],
+      "risk": "media_capture",
+      "requiresUserAction": true,
+      "failureStates": [
+        "denied",
+        "already_recording",
+        "unavailable"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "media_composer": {
+      "importName": "media_composer",
+      "operationProfile": "file_transform",
+      "category": "mediaVision",
+      "docId": "media-composer-module",
+      "docFile": "media-composer-module.md",
+      "agentDocId": "media-composer-module-agent",
+      "agentDocFile": "media-composer-module-agent.md",
+      "capabilities": [
+        "video_merge",
+        "audio_mux",
+        "media_export"
+      ],
+      "permissions": [],
+      "risk": "local_persistence",
+      "requiresUserAction": false,
+      "failureStates": [
+        "invalid_path",
+        "export_failed",
+        "compose_failed"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "audio_session": {
+      "importName": "audio_session",
+      "category": "mediaVision",
+      "docId": "audio-session-module",
+      "docFile": "audio-session-module.md",
+      "agentDocId": "audio-session-module-agent",
+      "agentDocFile": "audio-session-module-agent.md",
+      "capabilities": [
+        "audio_session_category",
+        "audio_route_query"
+      ],
+      "permissions": [],
+      "risk": "system_write",
+      "requiresUserAction": false,
+      "failureStates": [
+        "session_conflict",
+        "invalid_input"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "storekit": {
+      "importName": "storekit",
+      "operationProfile": "bounded_operation",
+      "category": "systemServices",
+      "docId": "storekit-module",
+      "docFile": "storekit-module.md",
+      "agentDocId": "storekit-module-agent",
+      "agentDocFile": "storekit-module-agent.md",
+      "capabilities": [
+        "iap_purchase",
+        "subscription_status",
+        "product_catalog"
+      ],
+      "permissions": [],
+      "risk": "monetization",
+      "requiresUserAction": true,
+      "failureStates": [
+        "cancelled",
+        "not_found",
+        "verification_failed",
+        "timeout"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "font_picker": {
+      "importName": "font_picker",
+      "category": "systemServices",
+      "docId": "font-picker-module",
+      "docFile": "font-picker-module.md",
+      "agentDocId": "font-picker-module-agent",
+      "agentDocFile": "font-picker-module-agent.md",
+      "capabilities": [
+        "font_picker_ui"
+      ],
+      "permissions": [],
+      "risk": "ui_prompt",
+      "requiresUserAction": true,
+      "failureStates": [
+        "cancelled",
+        "unavailable"
+      ],
+      "kind": "module",
+      "presentation": "blocking_sheet"
+    },
+    "alarm": {
+      "importName": "alarm",
+      "operationProfile": "bounded_operation",
+      "category": "systemServices",
+      "docId": "alarm-module",
+      "docFile": "alarm-module.md",
+      "agentDocId": "alarm-module-agent",
+      "agentDocFile": "alarm-module-agent.md",
+      "capabilities": [
+        "alarm_list",
+        "alarm_schedule",
+        "alarm_cancel"
+      ],
+      "permissions": ["alarms"],
+      "risk": "system_write",
+      "requiresUserAction": true,
+      "failureStates": [
+        "unavailable",
+        "denied",
+        "invalid_input"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "foundation_models": {
+      "importName": "foundation_models",
+      "category": "systemServices",
+      "docId": "foundation-models-module",
+      "docFile": "foundation-models-module.md",
+      "agentDocId": "foundation-models-module-agent",
+      "agentDocFile": "foundation-models-module-agent.md",
+      "capabilities": [
+        "on_device_generation",
+        "summarization",
+        "error_explanation"
+      ],
+      "permissions": [],
+      "risk": "local_ml",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unavailable",
+        "timeout",
+        "context_exceeded"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    },
+    "assistant": {
+      "importName": "assistant",
+      "operationProfile": "hardware_controller",
+      "category": "systemServices",
+      "docId": "assistant-module",
+      "docFile": "assistant-module.md",
+      "agentDocId": "assistant-module-agent",
+      "agentDocFile": "assistant-module-agent.md",
+      "capabilities": [
+        "assistant_tools",
+        "device_context_answers"
+      ],
+      "permissions": [],
+      "risk": "local_ml",
+      "requiresUserAction": false,
+      "failureStates": [
+        "unavailable",
+        "timeout",
+        "context_exceeded"
+      ],
+      "kind": "module",
+      "presentation": "api"
+    }
+  },
+  "entryKinds": [
+    "module",
+    "appui_bridge",
+    "topic",
+    "reference",
+    "runtime"
+  ],
+  "presentations": [
+    "api",
+    "blocking_sheet",
+    "compose_sheet",
+    "system_picker",
+    "reference",
+    "appui_component"
+  ],
+  "appuiBridges": {
+    "photo_picker": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "PhotoPicker",
+      "primaryEntry": "appui",
+      "docId": "photos-module",
+      "anchor": "appui-photo-picker",
+      "relatedModules": [
+        "photos"
+      ],
+      "category": "mediaVision",
+      "summary": "Inline Photos library picker inside AppUI forms."
+    },
+    "camera_picker": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "CameraPicker",
+      "primaryEntry": "appui",
+      "docId": "camera-module",
+      "anchor": "appui-camera-picker",
+      "relatedModules": [
+        "photos"
+      ],
+      "category": "mediaVision",
+      "summary": "Inline camera capture control for AppUI screens."
+    },
+    "file_importer": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "FileImporter",
+      "primaryEntry": "appui",
+      "docId": "file-picker-module",
+      "anchor": "file-importer",
+      "relatedModules": [],
+      "category": "systemServices",
+      "summary": "UIDocumentPicker bridge for arbitrary files in AppUI."
+    },
+    "share_link": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "ShareLink",
+      "primaryEntry": "appui",
+      "docId": "share-module",
+      "anchor": "share-link",
+      "relatedModules": [],
+      "category": "systemServices",
+      "summary": "System share sheet via AppUI ShareLink."
+    },
+    "map_view": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "MapView",
+      "primaryEntry": "appui",
+      "docId": "location-module",
+      "anchor": "map-view",
+      "relatedModules": [
+        "location",
+        "permission"
+      ],
+      "category": "deviceSensors",
+      "summary": "MapKit-backed map view for AppUI location workflows."
+    },
+    "web_view": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "WebView",
+      "primaryEntry": "appui",
+      "docId": "appui-ref-media",
+      "anchor": "webview",
+      "relatedModules": [],
+      "category": "mediaVision",
+      "summary": "Inline HTML/Web content in AppUI."
+    },
+    "video_player": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "VideoPlayer",
+      "primaryEntry": "appui",
+      "docId": "appui-ref-media",
+      "anchor": "video-player",
+      "relatedModules": [
+        "avplayer"
+      ],
+      "category": "mediaVision",
+      "summary": "Embedded AVPlayer view for AppUI; prefer over avplayer module in MiniApps."
+    },
+    "player_controller": {
+      "kind": "appui_bridge",
+      "presentation": "appui_component",
+      "appuiComponent": "PlayerController",
+      "primaryEntry": "appui",
+      "docId": "appui-ref-media",
+      "anchor": "player-controller",
+      "relatedModules": [
+        "avplayer"
+      ],
+      "category": "mediaVision",
+      "summary": "Playback controller paired with VideoPlayer in AppUI."
+    }
+  },
+  "topics": {
+    "camera": {
+      "kind": "topic",
+      "docId": "camera-module",
+      "docFile": "camera-module.md",
+      "primaryEntry": "photos",
+      "importName": "photos",
+      "appuiBridge": "camera_picker",
+      "relatedModules": [
+        "photos",
+        "permission"
+      ],
+      "category": "mediaVision",
+      "summary": "Camera capture via photos.capture_image or AppUI CameraPicker."
+    },
+    "file_picker": {
+      "kind": "topic",
+      "docId": "file-picker-module",
+      "docFile": "file-picker-module.md",
+      "primaryEntry": "appui",
+      "appuiBridge": "file_importer",
+      "relatedModules": [],
+      "category": "systemServices",
+      "summary": "File selection has no import module; use AppUI FileImporter."
+    },
+    "share": {
+      "kind": "topic",
+      "docId": "share-module",
+      "docFile": "share-module.md",
+      "primaryEntry": "appui",
+      "appuiBridge": "share_link",
+      "relatedModules": [],
+      "category": "systemServices",
+      "summary": "System share sheet has no import module; use AppUI ShareLink."
+    }
+  },
+  "runtimes": {
+    "appui": {
+      "kind": "runtime",
+      "docId": "appui-module",
+      "importName": "appui",
+      "summary": "Declarative MiniApp UI runtime."
+    },
+    "scene": {
+      "kind": "runtime",
+      "docId": "scene-module",
+      "importName": "scene",
+      "summary": "SpriteKit scene runtime for games and animations."
+    },
+    "widget": {
+      "kind": "runtime",
+      "docId": "widget-module",
+      "importName": "widget",
+      "summary": "WidgetKit timeline runtime."
+    },
+    "ui": {
+      "kind": "runtime",
+      "docId": "ui-module",
+      "importName": "ui",
+      "summary": "UIKit bridge runtime."
+    },
+    "aurora_system": {
+      "kind": "runtime",
+      "docId": "aurora-system",
+      "importName": "aurora_system",
+      "summary": "Aurora system graphics runtime."
+    },
+    "aurora_toolkit": {
+      "kind": "runtime",
+      "docId": "aurora-toolkit",
+      "importName": "aurora_toolkit",
+      "summary": "Aurora toolkit helpers."
+    },
+    "turtle": {
+      "kind": "runtime",
+      "docId": "turtle-module",
+      "importName": "turtle",
+      "summary": "Turtle graphics runtime."
+    }
+  },
+  "navigation": {
+    "iosNative": {
+      "collectionId": "ios-native",
+      "groups": [
+        {
+          "id": "quickstart",
+          "title": "快速上手",
+          "items": [
+            "ios-native"
+          ]
+        },
+        {
+          "id": "foundation",
+          "title": "基础与权限",
+          "items": [
+            "permission-module",
+            "storage-module",
+            "database-module",
+            "archive-module",
+            "keychain-module",
+            "clipboard-module",
+            "console-module",
+            "dialogs-module"
+          ]
+        },
+        {
+          "id": "device-sensors",
+          "title": "设备与传感器",
+          "items": [
+            "device-module",
+            "location-module",
+            "motion-module",
+            "haptics-module",
+            "biometric-module",
+            "health-module"
+          ]
+        },
+        {
+          "id": "ui-system",
+          "title": "界面与系统",
+          "items": [
+            "file-picker-module",
+            "share-module",
+            "font-picker-module",
+            "notification-module",
+            "live-activity-module",
+            "contacts-module",
+            "calendar-events-module"
+          ]
+        },
+        {
+          "id": "media",
+          "title": "媒体",
+          "subsections": [
+            {
+              "title": "采集",
+              "items": [
+                "photos-module",
+                "camera-module",
+                "video-recorder-module",
+                "audio-recorder-module"
+              ]
+            },
+            {
+              "title": "播放",
+              "items": [
+                "sound-module",
+                "avplayer-module",
+                "music-player-module",
+                "music-module",
+                "now-playing-module",
+                "audio-session-module"
+              ]
+            },
+            {
+              "title": "语音",
+              "items": [
+                "speech-module",
+                "speech-recognition-module",
+                "shazam-module"
+              ]
+            },
+            {
+              "title": "合成",
+              "items": [
+                "media-composer-module"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vision-docs",
+          "title": "视觉与文档",
+          "items": [
+            "native-image-module",
+            "vision-module",
+            "vision-helper-module",
+            "coreml-module",
+            "qrcode-module",
+            "pdf-module"
+          ]
+        },
+        {
+          "id": "connectivity",
+          "title": "连接与后台",
+          "subsections": [
+            {
+              "title": "联网",
+              "items": [
+                "network-module",
+                "websocket-module",
+                "weather-module"
+              ]
+            },
+            {
+              "title": "近场",
+              "items": [
+                "bluetooth-module",
+                "ble-peripheral-module"
+              ]
+            },
+            {
+              "title": "后台",
+              "items": [
+                "background-module",
+                "background-download-module"
+              ]
+            },
+            {
+              "title": "本地服务",
+              "items": [
+                "http-server-module",
+                "ssh-module"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "comms-ai",
+          "title": "通信与智能",
+          "items": [
+            "mail-module",
+            "message-module",
+            "translation-module",
+            "nfc-module",
+            "alarm-module",
+            "storekit-module",
+            "foundation-models-module",
+            "assistant-module"
+          ]
+        }
+      ]
+    },
+    "automationExtension": {
+      "collectionId": "automation-extension",
+      "groups": [
+        {
+          "id": "quickstart",
+          "title": "快速上手",
+          "items": [
+            "shortcuts-guide",
+            "js-api"
+          ]
+        },
+        {
+          "id": "modules",
+          "title": "模块",
+          "items": [
+            "shortcuts-module",
+            "keyboard-module",
+            "objc-util-module",
+            "c-extensions-module"
+          ]
+        },
+        {
+          "id": "reference",
+          "title": "参考",
+          "items": [
+            "modules-index",
+            "miniapp-native-capabilities"
+          ]
+        }
+      ]
+    }
+  },
+  "docAliases": {
+    "vision.md": "vision-module.md",
+    "vision-helper.md": "vision-helper-module.md",
+    "objc-util.md": "objc-util-module.md"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "authority": {
+    "direction": "schema-to-generated-artifacts",
+    "generated_stub": "pyboot/appui.pyi",
+    "public_signatures": "pyboot/appui_public_contract.pyi",
+    "registry": "pyboot/appui_schema.py"
+  },
+  "inputs": {
+    "pyboot/appui_native_semantics.json": "7f97176c596f7d5257292aad2d05828411d2076610116bd7e06e1639013711e1",
+    "pyboot/appui_public_contract.pyi": "5760b9169c7586aad18f52ce91ad94df799b9c1ee2a42e8fbaf029b599fd83a6",
+    "pyboot/appui_schema.py": "94f270d05288abff36c47ba24e2008563569e399c83e58f14a51e340d8c01392",
+    "pyboot/miniapp_capability_contract.json": "1675648ab28c3ded573c195e89818f9427e7542e20c2b6e84601190d84fd7c76",
+    "pyboot/swiftui_sdk_catalog.json": "077225b99bac2a35a9702f9be1bb6992060e57969be80858857c42ae5bd1d7f4"
+  },
+  "outputs": {
+    "docs/schemas/appui_api_schema.json": "aa6a7ea42a3920c40519a8873a93bbe023a949ce7258b7d47353800f91f70fb3",
+    "pyboot/appui.pyi": "5760b9169c7586aad18f52ce91ad94df799b9c1ee2a42e8fbaf029b599fd83a6",
+    "pyboot/appui_agent_index.json": "1fecb1beb445060e5bd865418df8b73cdae0a82b40ec148d95c08f9351dbf5c1",
+    "pyboot/appui_api_schema.json": "aa6a7ea42a3920c40519a8873a93bbe023a949ce7258b7d47353800f91f70fb3",
+    "pyboot/appui_contract_fixtures.json": "d32f3d6ba4862d2b0883bb5d292d48aa31e28bfa68cba2b6ade3f18f0b39a96b",
+    "pyboot/appui_native_contract.json": "6e9e7c6b0d14642837a9015872c9cc4df4088181c37a18addb6e6e6780d2720c",
+    "pyboot/appui_schema_contract.json": "2237225e9ecda8b20fa2616a282bec3b499fa08bca594c03a9776dba8c8c76fa",
+    "pythonide/Integrations/AppUIRenderer/AppUISchemaRegistry.generated.swift": "a4127835c10dca6bacb9b925902d6a4919c43ed8c3c1e91ecaca08bf44366ed3"
+  },
+  "schema": "pythonide.appui.contract-bundle.v1",
+  "statistics": {
+    "modifiers": 147,
+    "public_classes": 136,
+    "public_functions": 24,
+    "views": 89
+  },
+  "version": 1
+}

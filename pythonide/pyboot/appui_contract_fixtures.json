@@ -1,0 +1,3486 @@
+{
+  "modifiers": [
+    {
+      "fixtures": [
+        "schema-signature:accessibility_action"
+      ],
+      "kind": "modifier",
+      "modifier_id": 57907,
+      "name": "accessibility_action",
+      "parameters": [
+        "action",
+        "name",
+        "kind"
+      ],
+      "signature": "def accessibility_action(self, action: Callable[[], Any], name: Optional[str] = None, kind: str = 'default') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_add_traits"
+      ],
+      "kind": "modifier",
+      "modifier_id": 33899,
+      "name": "accessibility_add_traits",
+      "parameters": [
+        "traits"
+      ],
+      "signature": "def accessibility_add_traits(self, *traits: Union[str, Sequence[str]]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_adjustable_action"
+      ],
+      "kind": "modifier",
+      "modifier_id": 37394,
+      "name": "accessibility_adjustable_action",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def accessibility_adjustable_action(self, action: Callable[[str], Any]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_element"
+      ],
+      "kind": "modifier",
+      "modifier_id": 61737,
+      "name": "accessibility_element",
+      "parameters": [
+        "children"
+      ],
+      "signature": "def accessibility_element(self, children: str = 'contain') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_heading"
+      ],
+      "kind": "modifier",
+      "modifier_id": 37073,
+      "name": "accessibility_heading",
+      "parameters": [
+        "level"
+      ],
+      "signature": "def accessibility_heading(self, level: str = 'unspecified') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_hidden"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12313,
+      "name": "accessibility_hidden",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def accessibility_hidden(self, value: bool = True) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_hint"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35866,
+      "name": "accessibility_hint",
+      "parameters": [
+        "hint"
+      ],
+      "signature": "def accessibility_hint(self, hint: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_identifier"
+      ],
+      "kind": "modifier",
+      "modifier_id": 59211,
+      "name": "accessibility_identifier",
+      "parameters": [
+        "identifier"
+      ],
+      "signature": "def accessibility_identifier(self, identifier: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_input_labels"
+      ],
+      "kind": "modifier",
+      "modifier_id": 42717,
+      "name": "accessibility_input_labels",
+      "parameters": [
+        "labels"
+      ],
+      "signature": "def accessibility_input_labels(self, labels: Union[str, Sequence[str]]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_label"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12312,
+      "name": "accessibility_label",
+      "parameters": [
+        "label"
+      ],
+      "signature": "def accessibility_label(self, label: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_remove_traits"
+      ],
+      "kind": "modifier",
+      "modifier_id": 65139,
+      "name": "accessibility_remove_traits",
+      "parameters": [
+        "traits"
+      ],
+      "signature": "def accessibility_remove_traits(self, *traits: Union[str, Sequence[str]]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_responds_to_user_interaction"
+      ],
+      "kind": "modifier",
+      "modifier_id": 52973,
+      "name": "accessibility_responds_to_user_interaction",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def accessibility_responds_to_user_interaction(self, value: bool = True) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_sort_priority"
+      ],
+      "kind": "modifier",
+      "modifier_id": 34167,
+      "name": "accessibility_sort_priority",
+      "parameters": [
+        "priority"
+      ],
+      "signature": "def accessibility_sort_priority(self, priority: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:accessibility_value"
+      ],
+      "kind": "modifier",
+      "modifier_id": 64911,
+      "name": "accessibility_value",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def accessibility_value(self, value: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Open').alert('Info', actions=[Action('OK')])"
+      ],
+      "kind": "modifier",
+      "modifier_id": 64265,
+      "name": "alert",
+      "parameters": [
+        "title",
+        "message",
+        "is_presented",
+        "on_dismiss",
+        "actions",
+        "isPresented",
+        "onDismiss"
+      ],
+      "signature": "def alert(self, title: str, message: str = '', is_presented: bool = False, on_dismiss: Optional[Callable] = None, actions: Optional[Sequence[Union[\"View\", Action]]] = None, isPresented: Optional[bool] = None, onDismiss: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:alignment_guide"
+      ],
+      "kind": "modifier",
+      "modifier_id": 39481,
+      "name": "alignment_guide",
+      "parameters": [
+        "alignment",
+        "compute_value"
+      ],
+      "signature": "def alignment_guide(self, alignment: str = 'center', compute_value: Optional[float] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:animation"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12316,
+      "name": "animation",
+      "parameters": [
+        "type",
+        "value"
+      ],
+      "signature": "def animation(self, type: Animation, value: Optional[Any] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:aspect_ratio"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12310,
+      "name": "aspect_ratio",
+      "parameters": [
+        "ratio",
+        "content_mode",
+        "kwargs"
+      ],
+      "signature": "def aspect_ratio(self, ratio: Optional[float] = None, content_mode: str = 'fit', **kwargs: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:background"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12294,
+      "name": "background",
+      "parameters": [
+        "color",
+        "corner_radius",
+        "gradient",
+        "gradient_type",
+        "material",
+        "cornerRadius",
+        "gradientType",
+        "opacity",
+        "kwargs"
+      ],
+      "signature": "def background(self, color: Optional[ColorLike] = None, corner_radius: float = 0, gradient: Optional[Sequence[ColorLike]] = None, gradient_type: str = 'linear', material: Optional[str] = None, cornerRadius: Optional[float] = None, gradientType: Optional[str] = None, opacity: Optional[float] = None, **kwargs: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:background_extension_effect"
+      ],
+      "kind": "modifier",
+      "modifier_id": 61610,
+      "name": "background_extension_effect",
+      "parameters": [
+        "enabled",
+        "is_enabled",
+        "isEnabled"
+      ],
+      "signature": "def background_extension_effect(self, enabled: bool = True, is_enabled: Optional[bool] = None, isEnabled: Optional[bool] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:badge"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12315,
+      "name": "badge",
+      "parameters": [
+        "count"
+      ],
+      "signature": "def badge(self, count: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:blur"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12299,
+      "name": "blur",
+      "parameters": [
+        "radius"
+      ],
+      "signature": "def blur(self, radius: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:bold"
+      ],
+      "kind": "modifier",
+      "modifier_id": 43622,
+      "name": "bold",
+      "parameters": [],
+      "signature": "def bold(self) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:border"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12298,
+      "name": "border",
+      "parameters": [
+        "color",
+        "width"
+      ],
+      "signature": "def border(self, color: ColorLike, width: float = 1) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:brightness"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12300,
+      "name": "brightness",
+      "parameters": [
+        "amount"
+      ],
+      "signature": "def brightness(self, amount: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:button_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 51372,
+      "name": "button_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def button_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:clip_shape"
+      ],
+      "kind": "modifier",
+      "modifier_id": 58943,
+      "name": "clip_shape",
+      "parameters": [
+        "shape"
+      ],
+      "signature": "def clip_shape(self, shape: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:clipped"
+      ],
+      "kind": "modifier",
+      "modifier_id": 49177,
+      "name": "clipped",
+      "parameters": [],
+      "signature": "def clipped(self) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Open').confirmation_dialog('Choose', actions=[Action('Cancel')])"
+      ],
+      "kind": "modifier",
+      "modifier_id": 55376,
+      "name": "confirmation_dialog",
+      "parameters": [
+        "title",
+        "is_presented",
+        "actions",
+        "message",
+        "on_dismiss",
+        "isPresented",
+        "onDismiss"
+      ],
+      "signature": "def confirmation_dialog(self, title: str, is_presented: bool = False, actions: Optional[Sequence[Union[\"View\", Action]]] = None, message: str = '', on_dismiss: Optional[Callable] = None, isPresented: Optional[bool] = None, onDismiss: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:container_relative_frame"
+      ],
+      "kind": "modifier",
+      "modifier_id": 44478,
+      "name": "container_relative_frame",
+      "parameters": [
+        "axis",
+        "count",
+        "span",
+        "spacing"
+      ],
+      "signature": "def container_relative_frame(self, axis: str = 'vertical', count: int = 1, span: int = 1, spacing: float = 8) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:content_margins"
+      ],
+      "kind": "modifier",
+      "modifier_id": 60236,
+      "name": "content_margins",
+      "parameters": [
+        "edges",
+        "length",
+        "kwargs"
+      ],
+      "signature": "def content_margins(self, edges: Union[str, Sequence[str]] = 'all', length: Optional[float] = None, **kwargs: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:content_shape"
+      ],
+      "kind": "modifier",
+      "modifier_id": 63262,
+      "name": "content_shape",
+      "parameters": [
+        "shape"
+      ],
+      "signature": "def content_shape(self, shape: str = 'rect') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:content_transition"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12318,
+      "name": "content_transition",
+      "parameters": [
+        "type"
+      ],
+      "signature": "def content_transition(self, type: str = 'opacity') -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Row').context_menu([Button('Copy')])"
+      ],
+      "kind": "modifier",
+      "modifier_id": 48006,
+      "name": "context_menu",
+      "parameters": [
+        "content"
+      ],
+      "signature": "def context_menu(self, content: Optional[Sequence[Union[\"View\", Action]]] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:contrast"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12301,
+      "name": "contrast",
+      "parameters": [
+        "amount"
+      ],
+      "signature": "def contrast(self, amount: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:corner_radius"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12295,
+      "name": "corner_radius",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def corner_radius(self, value: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:date_picker_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 52159,
+      "name": "date_picker_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def date_picker_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:default_scroll_anchor"
+      ],
+      "kind": "modifier",
+      "modifier_id": 39711,
+      "name": "default_scroll_anchor",
+      "parameters": [
+        "anchor"
+      ],
+      "signature": "def default_scroll_anchor(self, anchor: str = 'top') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:disabled"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12311,
+      "name": "disabled",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def disabled(self, value: bool = True) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:drawing_group"
+      ],
+      "kind": "modifier",
+      "modifier_id": 40139,
+      "name": "drawing_group",
+      "parameters": [],
+      "signature": "def drawing_group(self) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:environment"
+      ],
+      "kind": "modifier",
+      "modifier_id": 52825,
+      "name": "environment",
+      "parameters": [
+        "key",
+        "value"
+      ],
+      "signature": "def environment_value(self, key: str, value: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:fill"
+      ],
+      "kind": "modifier",
+      "modifier_id": 51633,
+      "name": "fill",
+      "parameters": [
+        "color"
+      ],
+      "signature": "def fill(self, color: Union[ColorLike, ShapeStyle]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:fixed_size"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12309,
+      "name": "fixed_size",
+      "parameters": [
+        "horizontal",
+        "vertical"
+      ],
+      "signature": "def fixed_size(self, horizontal: bool = True, vertical: bool = True) -> Self:"
+    },
+    {
+      "fixtures": [
+        "TextField().focused(False)"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12320,
+      "name": "focused",
+      "parameters": [
+        "field_id",
+        "equals",
+        "fieldId",
+        "key"
+      ],
+      "signature": "def focused(self, field_id: Union[bool, str, Binding, None] = None, equals: Optional[Union[str, Binding]] = None, fieldId: Union[bool, str, Binding, None] = None, key: Optional[str] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:font"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12288,
+      "name": "font",
+      "parameters": [
+        "name",
+        "size",
+        "weight",
+        "design"
+      ],
+      "signature": "def font(self, name: Optional[str] = None, size: Optional[float] = None, weight: Optional[str] = None, design: Optional[str] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:foreground_color"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12293,
+      "name": "foreground_color",
+      "parameters": [
+        "color"
+      ],
+      "signature": "def foreground_color(self, color: ColorLike) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Gradient').foreground_style(ShapeStyle.linear_gradient(['red', 'blue']))"
+      ],
+      "kind": "modifier",
+      "modifier_id": 45172,
+      "name": "foreground_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def foreground_style(self, style: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:frame"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12305,
+      "name": "frame",
+      "parameters": [
+        "width",
+        "height",
+        "min_width",
+        "max_width",
+        "min_height",
+        "max_height",
+        "alignment",
+        "kwargs"
+      ],
+      "signature": "def frame(self, width: Optional[float] = None, height: Optional[float] = None, min_width: Optional[float] = None, max_width: Optional[Union[float, str]] = None, min_height: Optional[float] = None, max_height: Optional[Union[float, str]] = None, alignment: Optional[str] = None, **kwargs: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Open').full_screen_cover(is_presented=False, content=Text('Details'))"
+      ],
+      "kind": "modifier",
+      "modifier_id": 63180,
+      "name": "full_screen_cover",
+      "parameters": [
+        "is_presented",
+        "content",
+        "on_dismiss",
+        "isPresented",
+        "onDismiss"
+      ],
+      "signature": "def full_screen_cover(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:gauge_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 62541,
+      "name": "gauge_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def gauge_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:gesture_tree"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35121,
+      "name": "gesture_tree",
+      "parameters": [
+        "gesture",
+        "action",
+        "including"
+      ],
+      "signature": "def gesture(self, gesture: Gesture, action: Optional[Callable] = None, *, including: str = 'all') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:glass_effect"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12319,
+      "name": "glass_effect",
+      "parameters": [
+        "tint",
+        "interactive",
+        "shape",
+        "corner_radius",
+        "cornerRadius"
+      ],
+      "signature": "def glass_effect(self, tint: Optional[ColorLike] = None, interactive: bool = False, shape: str = 'capsule', corner_radius: Optional[float] = None, cornerRadius: Optional[float] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:glass_effect_id"
+      ],
+      "kind": "modifier",
+      "modifier_id": 46121,
+      "name": "glass_effect_id",
+      "parameters": [
+        "id"
+      ],
+      "signature": "def glass_effect_id(self, id: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:glass_effect_transition"
+      ],
+      "kind": "modifier",
+      "modifier_id": 45046,
+      "name": "glass_effect_transition",
+      "parameters": [
+        "transition"
+      ],
+      "signature": "def glass_effect_transition(self, transition: str = 'matched_geometry') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:glass_effect_union"
+      ],
+      "kind": "modifier",
+      "modifier_id": 38638,
+      "name": "glass_effect_union",
+      "parameters": [
+        "id"
+      ],
+      "signature": "def glass_effect_union(self, id: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:grayscale"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12303,
+      "name": "grayscale",
+      "parameters": [
+        "amount"
+      ],
+      "signature": "def grayscale(self, amount: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:hidden"
+      ],
+      "kind": "modifier",
+      "modifier_id": 39170,
+      "name": "hidden",
+      "parameters": [],
+      "signature": "def hidden(self) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:high_priority_gesture"
+      ],
+      "kind": "modifier",
+      "modifier_id": 61637,
+      "name": "high_priority_gesture",
+      "parameters": [
+        "gesture",
+        "callback",
+        "min_duration",
+        "including"
+      ],
+      "signature": "def high_priority_gesture(self, gesture: Union[str, Gesture] = 'tap', callback: Optional[Callable] = None, min_duration: float = 0.5, including: str = 'all') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:id"
+      ],
+      "kind": "modifier",
+      "modifier_id": 33508,
+      "name": "id",
+      "parameters": [
+        "key"
+      ],
+      "signature": "def id(self, key: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:ignores_safe_area"
+      ],
+      "kind": "modifier",
+      "modifier_id": 61833,
+      "name": "ignores_safe_area",
+      "parameters": [
+        "edges",
+        "regions"
+      ],
+      "signature": "def ignore_safe_area(self, edges: Union[str, Sequence[str]] = 'all', regions: str = 'all') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:image_scale"
+      ],
+      "kind": "modifier",
+      "modifier_id": 45398,
+      "name": "image_scale",
+      "parameters": [
+        "scale"
+      ],
+      "signature": "def image_scale(self, scale: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:inspector"
+      ],
+      "kind": "modifier",
+      "modifier_id": 52964,
+      "name": "inspector",
+      "parameters": [
+        "is_presented",
+        "content",
+        "on_dismiss"
+      ],
+      "signature": "def inspector(self, is_presented: bool = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:italic"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35759,
+      "name": "italic",
+      "parameters": [],
+      "signature": "def italic(self) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:keyboard_dismiss"
+      ],
+      "kind": "modifier",
+      "modifier_id": 36137,
+      "name": "keyboard_dismiss",
+      "parameters": [
+        "mode"
+      ],
+      "signature": "def keyboard_dismiss(self, mode: str = 'interactive') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:keyframe_animator"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12322,
+      "name": "keyframe_animator",
+      "parameters": [
+        "keyframes",
+        "effect",
+        "initial_value",
+        "repeating",
+        "curve",
+        "scale_range",
+        "opacity_range",
+        "rotation_range",
+        "offset_range",
+        "trigger"
+      ],
+      "signature": "def keyframe_animator(self, keyframes: Optional[Sequence[Union[float, Mapping[str, float]]]] = None, effect: str = 'scale_opacity', initial_value: float = 0.0, repeating: bool = True, curve: str = 'easeInOut', scale_range: float = 0.1, opacity_range: float = 0.2, rotation_range: float = 360.0, offset_range: float = 40.0, trigger: Optional[Any] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:layout_priority"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12308,
+      "name": "layout_priority",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def layout_priority(self, value: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:line_limit"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12289,
+      "name": "line_limit",
+      "parameters": [
+        "limit"
+      ],
+      "signature": "def line_limit(self, limit: Optional[int]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:list_row_background"
+      ],
+      "kind": "modifier",
+      "modifier_id": 48273,
+      "name": "list_row_background",
+      "parameters": [
+        "color"
+      ],
+      "signature": "def list_row_background(self, color: ColorLike) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:list_row_insets"
+      ],
+      "kind": "modifier",
+      "modifier_id": 64912,
+      "name": "list_row_insets",
+      "parameters": [
+        "top",
+        "leading",
+        "bottom",
+        "trailing"
+      ],
+      "signature": "def list_row_insets(self, top: float = 0, leading: float = 0, bottom: float = 0, trailing: float = 0) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:list_row_separator"
+      ],
+      "kind": "modifier",
+      "modifier_id": 54677,
+      "name": "list_row_separator",
+      "parameters": [
+        "visibility"
+      ],
+      "signature": "def list_row_separator(self, visibility: str = 'hidden') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:list_section_separator"
+      ],
+      "kind": "modifier",
+      "modifier_id": 40985,
+      "name": "list_section_separator",
+      "parameters": [
+        "visibility"
+      ],
+      "signature": "def list_section_separator(self, visibility: str = 'hidden') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:list_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 46783,
+      "name": "list_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def list_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:mask"
+      ],
+      "kind": "modifier",
+      "modifier_id": 33845,
+      "name": "mask",
+      "parameters": [
+        "content"
+      ],
+      "signature": "def mask(self, content: \"View\") -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:matched_geometry_effect"
+      ],
+      "kind": "modifier",
+      "modifier_id": 54565,
+      "name": "matched_geometry_effect",
+      "parameters": [
+        "ns_id",
+        "namespace",
+        "is_source",
+        "nsId",
+        "isSource"
+      ],
+      "signature": "def matched_geometry_effect(self, ns_id: Optional[str] = None, namespace: Optional[str] = None, is_source: bool = True, nsId: Optional[str] = None, isSource: Optional[bool] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:matched_transition_source"
+      ],
+      "kind": "modifier",
+      "modifier_id": 53203,
+      "name": "matched_transition_source",
+      "parameters": [
+        "id",
+        "namespace"
+      ],
+      "signature": "def matched_transition_source(self, id: Any, namespace: Optional[Union[str, Namespace]] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:minimum_scale_factor"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12292,
+      "name": "minimum_scale_factor",
+      "parameters": [
+        "factor"
+      ],
+      "signature": "def minimum_scale_factor(self, factor: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:multiline_text_alignment"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12290,
+      "name": "multiline_text_alignment",
+      "parameters": [
+        "alignment"
+      ],
+      "signature": "def multiline_text_alignment(self, alignment: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:navigation_bar_back_button_hidden"
+      ],
+      "kind": "modifier",
+      "modifier_id": 34521,
+      "name": "navigation_bar_back_button_hidden",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def navigation_bar_back_button_hidden(self, value: bool = True) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:navigation_bar_title_display_mode"
+      ],
+      "kind": "modifier",
+      "modifier_id": 49179,
+      "name": "navigation_bar_title_display_mode",
+      "parameters": [
+        "mode"
+      ],
+      "signature": "def navigation_bar_title_display_mode(self, mode: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Open').navigation_destination(is_presented=False, content=Text('Details'))"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35588,
+      "name": "navigation_destination",
+      "parameters": [
+        "is_presented",
+        "content",
+        "on_dismiss",
+        "isPresented",
+        "onDismiss"
+      ],
+      "signature": "def navigation_destination(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:navigation_title"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12314,
+      "name": "navigation_title",
+      "parameters": [
+        "title"
+      ],
+      "signature": "def navigation_title(self, title: Union[str, \"View\"]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:navigation_transition"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35744,
+      "name": "navigation_transition",
+      "parameters": [
+        "style",
+        "source_id",
+        "namespace",
+        "sourceID"
+      ],
+      "signature": "def navigation_transition(self, style: str = 'zoom', source_id: Optional[Any] = None, namespace: Optional[Union[str, Namespace]] = None, sourceID: Optional[Any] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:offset"
+      ],
+      "kind": "modifier",
+      "modifier_id": 2049,
+      "name": "offset",
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "signature": "def offset(self, x: float = 0, y: float = 0) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_appear"
+      ],
+      "kind": "modifier",
+      "modifier_id": 45554,
+      "name": "on_appear",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def on_appear(self, action: Callable) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_disappear"
+      ],
+      "kind": "modifier",
+      "modifier_id": 61142,
+      "name": "on_disappear",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def on_disappear(self, action: Callable) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_drag_gesture"
+      ],
+      "kind": "modifier",
+      "modifier_id": 61560,
+      "name": "on_drag_gesture",
+      "parameters": [
+        "on_changed",
+        "on_ended",
+        "onChanged",
+        "onEnded",
+        "minimum_distance",
+        "coordinate_space"
+      ],
+      "signature": "def on_drag(self, on_changed: Optional[Callable] = None, on_ended: Optional[Callable] = None, onChanged: Optional[Callable] = None, onEnded: Optional[Callable] = None, *, minimum_distance: float = 10.0, coordinate_space: str = 'local') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_drop"
+      ],
+      "kind": "modifier",
+      "modifier_id": 60945,
+      "name": "on_drop",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def on_drop(self, action: Callable) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_geometry"
+      ],
+      "kind": "modifier",
+      "modifier_id": 43215,
+      "name": "on_geometry",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def on_geometry(self, action: Callable) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_long_press_gesture"
+      ],
+      "kind": "modifier",
+      "modifier_id": 59944,
+      "name": "on_long_press_gesture",
+      "parameters": [
+        "action",
+        "min_duration",
+        "minDuration",
+        "on_pressing",
+        "onPressing",
+        "maximum_distance",
+        "maximumDistance"
+      ],
+      "signature": "def on_long_press(self, action: Optional[Callable] = None, min_duration: float = 0.5, minDuration: Optional[float] = None, on_pressing: Optional[Callable] = None, onPressing: Optional[Callable] = None, *, maximum_distance: float = 10.0, maximumDistance: Optional[float] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_magnification_gesture"
+      ],
+      "kind": "modifier",
+      "modifier_id": 60590,
+      "name": "on_magnification_gesture",
+      "parameters": [
+        "on_changed",
+        "on_ended",
+        "onChanged",
+        "onEnded",
+        "minimum_scale_delta"
+      ],
+      "signature": "def on_magnification(self, on_changed: Optional[Callable] = None, on_ended: Optional[Callable] = None, onChanged: Optional[Callable] = None, onEnded: Optional[Callable] = None, *, minimum_scale_delta: float = 0.01) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_rotation_gesture"
+      ],
+      "kind": "modifier",
+      "modifier_id": 60322,
+      "name": "on_rotation_gesture",
+      "parameters": [
+        "on_changed",
+        "on_ended",
+        "onChanged",
+        "onEnded",
+        "minimum_angle_delta"
+      ],
+      "signature": "def on_rotation(self, on_changed: Optional[Callable] = None, on_ended: Optional[Callable] = None, onChanged: Optional[Callable] = None, onEnded: Optional[Callable] = None, *, minimum_angle_delta: float = 0.01) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_scroll_geometry_change"
+      ],
+      "kind": "modifier",
+      "modifier_id": 54098,
+      "name": "on_scroll_geometry_change",
+      "parameters": [
+        "action",
+        "minimum_interval"
+      ],
+      "signature": "def on_scroll_geometry_change(self, action: Callable[[Dict[str, float]], Any], minimum_interval: float = 1 / 30) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_scroll_phase_change"
+      ],
+      "kind": "modifier",
+      "modifier_id": 38563,
+      "name": "on_scroll_phase_change",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def on_scroll_phase_change(self, action: Callable[[Dict[str, Any]], Any]) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_scroll_visibility_change"
+      ],
+      "kind": "modifier",
+      "modifier_id": 56966,
+      "name": "on_scroll_visibility_change",
+      "parameters": [
+        "action",
+        "threshold"
+      ],
+      "signature": "def on_scroll_visibility_change(self, action: Callable[[bool], Any], threshold: float = 0.5) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_submit"
+      ],
+      "kind": "modifier",
+      "modifier_id": 64643,
+      "name": "on_submit",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def on_submit(self, action: Callable) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:on_tap_gesture"
+      ],
+      "kind": "modifier",
+      "modifier_id": 51300,
+      "name": "on_tap_gesture",
+      "parameters": [
+        "action",
+        "count"
+      ],
+      "signature": "def on_tap(self, action: Callable, count: int = 1) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:opacity"
+      ],
+      "kind": "modifier",
+      "modifier_id": 2048,
+      "name": "opacity",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def opacity(self, value: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:overlay"
+      ],
+      "kind": "modifier",
+      "modifier_id": 56787,
+      "name": "overlay",
+      "parameters": [
+        "content"
+      ],
+      "signature": "def overlay(self, content: \"View\") -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:padding"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12304,
+      "name": "padding",
+      "parameters": [
+        "value",
+        "edges",
+        "horizontal",
+        "vertical",
+        "top",
+        "bottom",
+        "leading",
+        "trailing",
+        "kwargs"
+      ],
+      "signature": "def padding(self, value: Optional[float] = None, edges: Optional[Union[str, Sequence[str]]] = None, *, horizontal: Optional[float] = None, vertical: Optional[float] = None, top: Optional[float] = None, bottom: Optional[float] = None, leading: Optional[float] = None, trailing: Optional[float] = None, **kwargs: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:phase_animator"
+      ],
+      "kind": "modifier",
+      "modifier_id": 52215,
+      "name": "phase_animator",
+      "parameters": [
+        "phases",
+        "effect",
+        "scale_range",
+        "opacity_range",
+        "duration",
+        "animation"
+      ],
+      "signature": "def phase_animator(self, phases: Optional[Sequence[float]] = None, effect: str = 'scale_opacity', scale_range: float = 0.1, opacity_range: float = 0.2, duration: float = 0.6, animation: str = 'easeInOut') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:picker_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 36992,
+      "name": "picker_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def picker_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Open').popover(is_presented=False, content=Text('Details'))"
+      ],
+      "kind": "modifier",
+      "modifier_id": 53053,
+      "name": "popover",
+      "parameters": [
+        "is_presented",
+        "content",
+        "on_dismiss",
+        "isPresented",
+        "onDismiss"
+      ],
+      "signature": "def popover(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:position"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12306,
+      "name": "position",
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "signature": "def position(self, x: float = 0, y: float = 0) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:progress_view_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 38531,
+      "name": "progress_view_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def progress_view_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:refreshable"
+      ],
+      "kind": "modifier",
+      "modifier_id": 62887,
+      "name": "refreshable",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def refreshable(self, action: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:resizable"
+      ],
+      "kind": "modifier",
+      "modifier_id": 40019,
+      "name": "resizable",
+      "parameters": [],
+      "signature": "def resizable(self) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:rotation_3d_effect"
+      ],
+      "kind": "modifier",
+      "modifier_id": 63424,
+      "name": "rotation_3d_effect",
+      "parameters": [
+        "degrees",
+        "x",
+        "y",
+        "z"
+      ],
+      "signature": "def rotation_3d_effect(self, degrees: float, x: float = 0, y: float = 0, z: float = 0) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:rotation_effect"
+      ],
+      "kind": "modifier",
+      "modifier_id": 2052,
+      "name": "rotation_effect",
+      "parameters": [
+        "degrees"
+      ],
+      "signature": "def rotation_effect(self, degrees: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:safe_area_bar"
+      ],
+      "kind": "modifier",
+      "modifier_id": 56364,
+      "name": "safe_area_bar",
+      "parameters": [
+        "edge",
+        "content",
+        "alignment",
+        "spacing",
+        "safeAreaEdge"
+      ],
+      "signature": "def safe_area_bar(self, edge: str = 'bottom', content: Optional[\"View\"] = None, alignment: str = 'center', spacing: Optional[float] = None, safeAreaEdge: Optional[str] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:safe_area_inset"
+      ],
+      "kind": "modifier",
+      "modifier_id": 41513,
+      "name": "safe_area_inset",
+      "parameters": [
+        "edge",
+        "content",
+        "spacing"
+      ],
+      "signature": "def safe_area_inset(self, edge: str = 'bottom', content: Optional[\"View\"] = None, spacing: Optional[float] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:saturation"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12302,
+      "name": "saturation",
+      "parameters": [
+        "amount"
+      ],
+      "signature": "def saturation(self, amount: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scale_effect"
+      ],
+      "kind": "modifier",
+      "modifier_id": 2051,
+      "name": "scale_effect",
+      "parameters": [
+        "scale"
+      ],
+      "signature": "def scale_effect(self, scale: float) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scroll_clip_disabled"
+      ],
+      "kind": "modifier",
+      "modifier_id": 48027,
+      "name": "scroll_clip_disabled",
+      "parameters": [
+        "disabled"
+      ],
+      "signature": "def scroll_clip_disabled(self, disabled: bool = True) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scroll_content_background"
+      ],
+      "kind": "modifier",
+      "modifier_id": 44629,
+      "name": "scroll_content_background",
+      "parameters": [
+        "visibility"
+      ],
+      "signature": "def scroll_content_background(self, visibility: str = 'hidden') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scroll_edge_effect_hidden"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35740,
+      "name": "scroll_edge_effect_hidden",
+      "parameters": [
+        "hidden",
+        "edges"
+      ],
+      "signature": "def scroll_edge_effect_hidden(self, hidden: bool = True, edges: Union[str, Sequence[str]] = 'all') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scroll_edge_effect_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35096,
+      "name": "scroll_edge_effect_style",
+      "parameters": [
+        "style",
+        "edges"
+      ],
+      "signature": "def scroll_edge_effect_style(self, style: str = 'automatic', edges: Union[str, Sequence[str]] = 'all') -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Row').scroll_position(id='row')"
+      ],
+      "kind": "modifier",
+      "modifier_id": 32770,
+      "name": "scroll_position",
+      "parameters": [
+        "id",
+        "anchor"
+      ],
+      "signature": "def scroll_position(self, id: Optional[Union[str, Binding]] = None, *, anchor: Optional[str] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scroll_target_behavior"
+      ],
+      "kind": "modifier",
+      "modifier_id": 63414,
+      "name": "scroll_target_behavior",
+      "parameters": [
+        "mode"
+      ],
+      "signature": "def scroll_target_behavior(self, mode: str = 'view_aligned') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scroll_target_layout"
+      ],
+      "kind": "modifier",
+      "modifier_id": 62554,
+      "name": "scroll_target_layout",
+      "parameters": [
+        "enabled"
+      ],
+      "signature": "def scroll_target_layout(self, enabled: bool = True) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:scroll_transition"
+      ],
+      "kind": "modifier",
+      "modifier_id": 53486,
+      "name": "scroll_transition",
+      "parameters": [
+        "axis",
+        "transition"
+      ],
+      "signature": "def scroll_transition(self, axis: str = 'vertical', transition: str = 'identity') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:search_toolbar_behavior"
+      ],
+      "kind": "modifier",
+      "modifier_id": 37114,
+      "name": "search_toolbar_behavior",
+      "parameters": [
+        "behavior"
+      ],
+      "signature": "def search_toolbar_behavior(self, behavior: str = 'minimize') -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Results').searchable(text='')"
+      ],
+      "kind": "modifier",
+      "modifier_id": 38619,
+      "name": "searchable",
+      "parameters": [
+        "text",
+        "on_change",
+        "onChange",
+        "placement",
+        "prompt",
+        "on_submit",
+        "onSubmit"
+      ],
+      "signature": "def searchable(self, text: Union[str, Binding] = '', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, placement: str = 'automatic', prompt: Optional[str] = None, on_submit: Optional[Callable] = None, onSubmit: Optional[Callable] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:sensory_feedback"
+      ],
+      "kind": "modifier",
+      "modifier_id": 49627,
+      "name": "sensory_feedback",
+      "parameters": [
+        "style",
+        "trigger"
+      ],
+      "signature": "def sensory_feedback(self, style: str = 'impact', trigger: Optional[str] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:shadow"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12297,
+      "name": "shadow",
+      "parameters": [
+        "color",
+        "radius",
+        "x",
+        "y"
+      ],
+      "signature": "def shadow(self, color: Optional[ColorLike] = None, radius: float = 5, x: float = 0, y: float = 2) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Open').sheet(is_presented=False, content=Text('Details'))"
+      ],
+      "kind": "modifier",
+      "modifier_id": 44074,
+      "name": "sheet",
+      "parameters": [
+        "is_presented",
+        "content",
+        "on_dismiss",
+        "detents",
+        "drag_indicator",
+        "interactive_dismiss_disabled",
+        "isPresented",
+        "onDismiss",
+        "dragIndicator",
+        "interactiveDismissDisabled",
+        "selected_detent",
+        "on_selected_detent_change",
+        "corner_radius",
+        "presentation_background",
+        "background_interaction",
+        "background_interaction_up_through",
+        "content_interaction",
+        "compact_adaptation",
+        "sizing"
+      ],
+      "signature": "def sheet(self, is_presented: Union[bool, Binding] = False, content: Optional[Union[\"View\", Callable[[], \"View\"]]] = None, on_dismiss: Optional[Callable] = None, detents: Optional[Union[ PresentationDetent, str, float, Mapping[str, float], Sequence[Union[ PresentationDetent, str, float, Mapping[str, float] ]], ]] = None, drag_indicator: Optional[str] = None, interactive_dismiss_disabled: bool = False, isPresented: Optional[Union[bool, Binding]] = None, onDismiss: Optional[Callable] = None, dragIndicator: Optional[str] = None, interactiveDismissDisabled: Optional[bool] = None, *, selected_detent: Optional[Union[ PresentationDetent, str, Mapping[str, float], Binding ]] = None, on_selected_detent_change: Optional[Callable[[str], Any]] = None, corner_radius: Optional[float] = None, presentation_background: Optional[ColorLike] = None, background_interaction: str = 'automatic', background_interaction_up_through: Optional[Union[str, float, Mapping[str, float]]] = None, content_interaction: str = 'automatic', compact_adaptation: str = 'automatic', sizing: str = 'automatic') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:simultaneous_gesture"
+      ],
+      "kind": "modifier",
+      "modifier_id": 50102,
+      "name": "simultaneous_gesture",
+      "parameters": [
+        "gesture",
+        "callback",
+        "on_changed",
+        "min_duration",
+        "including"
+      ],
+      "signature": "def simultaneous_gesture(self, gesture: Union[str, Gesture] = 'tap', callback: Optional[Callable] = None, on_changed: Optional[Callable] = None, min_duration: float = 0.5, including: str = 'all') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:strikethrough"
+      ],
+      "kind": "modifier",
+      "modifier_id": 54845,
+      "name": "strikethrough",
+      "parameters": [
+        "active",
+        "color"
+      ],
+      "signature": "def strikethrough(self, active: bool = True, color: Optional[ColorLike] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:stroke"
+      ],
+      "kind": "modifier",
+      "modifier_id": 43981,
+      "name": "stroke",
+      "parameters": [
+        "color",
+        "line_width",
+        "kwargs"
+      ],
+      "signature": "def stroke(self, color: Union[ColorLike, ShapeStyle], line_width: float = 1, **kwargs: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:submit_label"
+      ],
+      "kind": "modifier",
+      "modifier_id": 52799,
+      "name": "submit_label",
+      "parameters": [
+        "label"
+      ],
+      "signature": "def submit_label(self, label: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "Text('Row').swipe_actions(actions=[Action('Delete')])"
+      ],
+      "kind": "modifier",
+      "modifier_id": 50322,
+      "name": "swipe_actions",
+      "parameters": [
+        "edge",
+        "content",
+        "actions"
+      ],
+      "signature": "def swipe_actions(self, edge: str = 'trailing', content: Optional[Sequence[Union[\"View\", Action]]] = None, actions: Optional[Sequence[Union[\"View\", Action]]] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:symbol_effect"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12321,
+      "name": "symbol_effect",
+      "parameters": [
+        "effect",
+        "is_active",
+        "value"
+      ],
+      "signature": "def symbol_effect(self, effect: str = 'bounce', is_active: bool = True, value: Optional[Any] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:symbol_rendering_mode"
+      ],
+      "kind": "modifier",
+      "modifier_id": 39348,
+      "name": "symbol_rendering_mode",
+      "parameters": [
+        "mode"
+      ],
+      "signature": "def symbol_rendering_mode(self, mode: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:tab_bar_minimize_behavior"
+      ],
+      "kind": "modifier",
+      "modifier_id": 60363,
+      "name": "tab_bar_minimize_behavior",
+      "parameters": [
+        "behavior"
+      ],
+      "signature": "def tab_bar_minimize_behavior(self, behavior: str = 'automatic') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:tab_view_bottom_accessory"
+      ],
+      "kind": "modifier",
+      "modifier_id": 32982,
+      "name": "tab_view_bottom_accessory",
+      "parameters": [
+        "content",
+        "enabled",
+        "is_enabled",
+        "isEnabled"
+      ],
+      "signature": "def tab_view_bottom_accessory(self, content: Optional[\"View\"] = None, enabled: bool = True, is_enabled: Optional[bool] = None, isEnabled: Optional[bool] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:tab_view_search_activation"
+      ],
+      "kind": "modifier",
+      "modifier_id": 60407,
+      "name": "tab_view_search_activation",
+      "parameters": [
+        "activation"
+      ],
+      "signature": "def tab_view_search_activation(self, activation: str = 'search_tab_selection') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:tab_view_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 64025,
+      "name": "tab_view_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def tab_view_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:task"
+      ],
+      "kind": "modifier",
+      "modifier_id": 39968,
+      "name": "task",
+      "parameters": [
+        "action"
+      ],
+      "signature": "def task(self, action: Callable) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:text_field_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 45475,
+      "name": "text_field_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def text_field_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:tint"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12296,
+      "name": "tint",
+      "parameters": [
+        "color"
+      ],
+      "signature": "def tint(self, color: ColorLike) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:toggle_style"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35769,
+      "name": "toggle_style",
+      "parameters": [
+        "style"
+      ],
+      "signature": "def toggle_style(self, style: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:toolbar"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35387,
+      "name": "toolbar",
+      "parameters": [
+        "items"
+      ],
+      "signature": "def toolbar(self, items: Any) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:toolbar_background"
+      ],
+      "kind": "modifier",
+      "modifier_id": 35497,
+      "name": "toolbar_background",
+      "parameters": [
+        "visibility",
+        "bars"
+      ],
+      "signature": "def toolbar_background(self, visibility: str = 'visible', bars: str = 'navigation_bar') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:toolbar_color_scheme"
+      ],
+      "kind": "modifier",
+      "modifier_id": 62399,
+      "name": "toolbar_color_scheme",
+      "parameters": [
+        "scheme",
+        "bars"
+      ],
+      "signature": "def toolbar_color_scheme(self, scheme: str = 'dark', bars: str = 'navigation_bar') -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:transition"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12317,
+      "name": "transition",
+      "parameters": [
+        "type"
+      ],
+      "signature": "def transition(self, type: Transition) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:truncation_mode"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12291,
+      "name": "truncation_mode",
+      "parameters": [
+        "mode"
+      ],
+      "signature": "def truncation_mode(self, mode: str) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:underline"
+      ],
+      "kind": "modifier",
+      "modifier_id": 37256,
+      "name": "underline",
+      "parameters": [
+        "active",
+        "color"
+      ],
+      "signature": "def underline(self, active: bool = True, color: Optional[ColorLike] = None) -> Self:"
+    },
+    {
+      "fixtures": [
+        "schema-signature:z_index"
+      ],
+      "kind": "modifier",
+      "modifier_id": 12307,
+      "name": "z_index",
+      "parameters": [
+        "value"
+      ],
+      "signature": "def z_index(self, value: float) -> Self:"
+    }
+  ],
+  "schema": "pythonide.appui.contract-fixtures.v1",
+  "source": "pyboot/appui_api_schema.json",
+  "statistics": {
+    "modifiers": 147,
+    "total": 236,
+    "views": 89
+  },
+  "version": 1,
+  "views": [
+    {
+      "bridge_type": "alert",
+      "fixtures": [
+        "Alert('Info', actions=[Action('OK')])"
+      ],
+      "kind": "view",
+      "name": "Alert",
+      "parameters": [
+        "title",
+        "message",
+        "is_presented",
+        "actions",
+        "isPresented",
+        "on_dismiss",
+        "onDismiss"
+      ],
+      "signature": "Alert(title: str = '', message: Optional[str] = None, is_presented: Union[bool, Binding] = False, actions: Optional[Sequence[Union[View, Action]]] = None, isPresented: Optional[Union[bool, Binding]] = None, on_dismiss: Optional[Callable[[], Any]] = None, onDismiss: Optional[Callable[[], Any]] = None)",
+      "type_id": 19506033
+    },
+    {
+      "bridge_type": "async_image",
+      "fixtures": [
+        "AsyncImage(url=\"https://example.com/image.png\")"
+      ],
+      "kind": "view",
+      "name": "AsyncImage",
+      "parameters": [
+        "url",
+        "placeholder",
+        "error_view",
+        "content_mode",
+        "on_success",
+        "on_failure",
+        "source",
+        "cache_key",
+        "cache_version",
+        "cache_policy",
+        "reload_token",
+        "request_headers",
+        "target_size",
+        "on_progress",
+        "on_error_detail",
+        "on_result",
+        "budget"
+      ],
+      "signature": "AsyncImage(url: str = '', placeholder: Optional[View] = None, error_view: Optional[View] = None, content_mode: str = 'fit', on_success: Optional[Callable] = None, on_failure: Optional[Callable] = None, *, source: Optional[MediaSource] = None, cache_key: Optional[str] = None, cache_version: Optional[str] = None, cache_policy: Optional[Union[CachePolicy, str, Mapping[str, Any]]] = None, reload_token: Optional[Any] = None, request_headers: Optional[Mapping[str, str]] = None, target_size: Optional[Tuple[float, float]] = None, on_progress: Optional[Callable[[Mapping[str, Any]], None]] = None, on_error_detail: Optional[Callable[[AppUIError], None]] = None, on_result: Optional[Callable[[OperationResult], None]] = None, budget: Optional[Union[ResourceBudget, Mapping[str, Any]]] = None)",
+      "type_id": 269332422
+    },
+    {
+      "bridge_type": "attributed_text",
+      "fixtures": [
+        "AttributedText([AttributedSpan('Hello', bold=True)])"
+      ],
+      "kind": "view",
+      "name": "AttributedText",
+      "parameters": [
+        "spans"
+      ],
+      "signature": "AttributedText(spans: Optional[Sequence[Union[AttributedSpan, Mapping[str, Any]]]] = None)",
+      "type_id": 456374137
+    },
+    {
+      "bridge_type": "badge",
+      "fixtures": [
+        "schema-signature:Badge"
+      ],
+      "kind": "view",
+      "name": "Badge",
+      "parameters": [
+        "count",
+        "text"
+      ],
+      "signature": "Badge(count: Optional[int] = None, text: Optional[str] = None)",
+      "type_id": 1747234221
+    },
+    {
+      "bridge_type": "button",
+      "fixtures": [
+        "schema-signature:Button"
+      ],
+      "kind": "view",
+      "name": "Button",
+      "parameters": [
+        "title",
+        "action",
+        "role",
+        "content",
+        "system_image",
+        "image",
+        "systemImage"
+      ],
+      "signature": "Button(title: Optional[Union[str, View]] = None, action: Optional[Callable] = None, role: Optional[str] = None, content: Optional[ViewChild] = None, system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "type_id": 1911671636
+    },
+    {
+      "bridge_type": "camera_picker",
+      "fixtures": [
+        "CameraPicker()"
+      ],
+      "kind": "view",
+      "name": "CameraPicker",
+      "parameters": [
+        "source",
+        "media_type",
+        "on_captured",
+        "label",
+        "mediaType",
+        "onCaptured",
+        "on_cancel",
+        "on_error",
+        "quality",
+        "allows_editing",
+        "video_quality",
+        "maximum_duration",
+        "kwargs"
+      ],
+      "signature": "CameraPicker(source: str = 'camera', media_type: str = 'photo', on_captured: Optional[Callable] = None, label: Optional[View] = None, mediaType: Optional[str] = None, onCaptured: Optional[Callable] = None, *, on_cancel: Optional[Callable[[], Any]] = None, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, quality: float = 0.9, allows_editing: bool = False, video_quality: str = 'high', maximum_duration: Optional[float] = None, **kwargs: Any)",
+      "type_id": 816459499
+    },
+    {
+      "bridge_type": "canvas",
+      "fixtures": [
+        "Canvas(commands=[])"
+      ],
+      "kind": "view",
+      "name": "Canvas",
+      "parameters": [
+        "width",
+        "height",
+        "commands",
+        "context"
+      ],
+      "signature": "Canvas(width: float = 300, height: float = 300, commands: Optional[Sequence[Dict[str, Any]]] = None, context: Optional[DrawingContext] = None)",
+      "type_id": 1852312433
+    },
+    {
+      "bridge_type": "capsule",
+      "fixtures": [
+        "schema-signature:Capsule"
+      ],
+      "kind": "view",
+      "name": "Capsule",
+      "parameters": [],
+      "signature": "Capsule()",
+      "type_id": 1993183000
+    },
+    {
+      "bridge_type": "chart",
+      "fixtures": [
+        "Chart(data=[])"
+      ],
+      "kind": "view",
+      "name": "Chart",
+      "parameters": [
+        "data",
+        "x",
+        "y",
+        "type",
+        "color",
+        "series",
+        "x_type",
+        "interpolation",
+        "stacking",
+        "symbol",
+        "symbol_size",
+        "show_legend",
+        "show_x_axis",
+        "show_y_axis",
+        "y_domain",
+        "selection",
+        "on_selection_change",
+        "on_select",
+        "scrollable_axes",
+        "visible_domain",
+        "annotation_key",
+        "area_opacity",
+        "marks",
+        "selection_x"
+      ],
+      "signature": "Chart(data: Optional[Sequence[Dict[str, Any]]] = None, x: str = 'x', y: str = 'y', type: str = 'bar', color: Optional[ColorLike] = None, series: Optional[str] = None, *, x_type: str = 'auto', interpolation: str = 'linear', stacking: str = 'standard', symbol: Optional[str] = None, symbol_size: Optional[float] = None, show_legend: bool = True, show_x_axis: bool = True, show_y_axis: bool = True, y_domain: Optional[Sequence[float]] = None, selection: Optional[Union[ChartCoordinate, Binding]] = None, on_selection_change: Optional[Callable[[Any], Any]] = None, on_select: Optional[Callable[[Optional[Dict[str, Any]]], Any]] = None, scrollable_axes: Optional[str] = None, visible_domain: Optional[float] = None, annotation_key: Optional[str] = None, area_opacity: float = 0.3, marks: Optional[Sequence[ChartMark]] = None, selection_x: Optional[str] = None)",
+      "type_id": 1937952666
+    },
+    {
+      "bridge_type": "circle",
+      "fixtures": [
+        "schema-signature:Circle"
+      ],
+      "kind": "view",
+      "name": "Circle",
+      "parameters": [],
+      "signature": "Circle()",
+      "type_id": 524288528
+    },
+    {
+      "bridge_type": "close_button",
+      "fixtures": [
+        "schema-signature:CloseButton"
+      ],
+      "kind": "view",
+      "name": "CloseButton",
+      "parameters": [
+        "title",
+        "system_image",
+        "systemImage"
+      ],
+      "signature": "CloseButton(title: str = '', system_image: str = 'xmark', systemImage: Optional[str] = None)",
+      "type_id": 1407534314
+    },
+    {
+      "bridge_type": "color",
+      "fixtures": [
+        "schema-signature:Color"
+      ],
+      "kind": "view",
+      "name": "Color",
+      "parameters": [
+        "value",
+        "red",
+        "green",
+        "blue",
+        "opacity"
+      ],
+      "signature": "Color(value: Optional[ColorLike] = None, red: Optional[float] = None, green: Optional[float] = None, blue: Optional[float] = None, opacity: float = 1.0)",
+      "type_id": 1887612249
+    },
+    {
+      "bridge_type": "color_picker",
+      "fixtures": [
+        "ColorPicker(selection=State(color='#FF0000').bind.color)"
+      ],
+      "kind": "view",
+      "name": "ColorPicker",
+      "parameters": [
+        "label",
+        "selection",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "ColorPicker(label: str = '', selection: Optional[Union[str, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 1122956802
+    },
+    {
+      "bridge_type": "confirmation_dialog",
+      "fixtures": [
+        "ConfirmationDialog('Choose', actions=[Action('Cancel')])"
+      ],
+      "kind": "view",
+      "name": "ConfirmationDialog",
+      "parameters": [
+        "title",
+        "message",
+        "is_presented",
+        "actions",
+        "isPresented",
+        "on_dismiss",
+        "onDismiss"
+      ],
+      "signature": "ConfirmationDialog(title: str = '', message: Optional[str] = None, is_presented: Union[bool, Binding] = False, actions: Optional[Sequence[Union[View, Action]]] = None, isPresented: Optional[Union[bool, Binding]] = None, on_dismiss: Optional[Callable[[], Any]] = None, onDismiss: Optional[Callable[[], Any]] = None)",
+      "type_id": 1872071994
+    },
+    {
+      "bridge_type": "content_unavailable_view",
+      "fixtures": [
+        "schema-signature:ContentUnavailableView"
+      ],
+      "kind": "view",
+      "name": "ContentUnavailableView",
+      "parameters": [
+        "title",
+        "system_image",
+        "description",
+        "systemImage"
+      ],
+      "signature": "ContentUnavailableView(title: str = '', system_image: Optional[str] = None, description: Optional[str] = None, systemImage: Optional[str] = None)",
+      "type_id": 1188396693
+    },
+    {
+      "bridge_type": "control_group",
+      "fixtures": [
+        "schema-signature:ControlGroup"
+      ],
+      "kind": "view",
+      "name": "ControlGroup",
+      "parameters": [
+        "label",
+        "content",
+        "children"
+      ],
+      "signature": "ControlGroup(label: str = '', content: Optional[Sequence[View]] = None, children: Optional[Sequence[View]] = None)",
+      "type_id": 113131014
+    },
+    {
+      "bridge_type": "date_picker",
+      "fixtures": [
+        "DatePicker(selection=State(date='2026-08-04').bind.date)"
+      ],
+      "kind": "view",
+      "name": "DatePicker",
+      "parameters": [
+        "label",
+        "selection",
+        "components",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "DatePicker(label: str = '', selection: Optional[Union[str, Binding]] = None, components: str = 'date', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 733004853
+    },
+    {
+      "bridge_type": "disclosure_group",
+      "fixtures": [
+        "DisclosureGroup('Details', is_expanded=State(open=False).bind.open)"
+      ],
+      "kind": "view",
+      "name": "DisclosureGroup",
+      "parameters": [
+        "label",
+        "is_expanded",
+        "content",
+        "isExpanded",
+        "children",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "DisclosureGroup(label: str = '', is_expanded: Optional[Union[bool, Binding]] = None, content: Optional[ViewChild] = None, isExpanded: Optional[Union[bool, Binding]] = None, children: Optional[ViewChild] = None, on_change: Optional[Callable[[bool], None]] = None, onChange: Optional[Callable[[bool], None]] = None)",
+      "type_id": 369879553
+    },
+    {
+      "bridge_type": "divider",
+      "fixtures": [
+        "schema-signature:Divider"
+      ],
+      "kind": "view",
+      "name": "Divider",
+      "parameters": [],
+      "signature": "Divider()",
+      "type_id": 539526761
+    },
+    {
+      "bridge_type": "edit_button",
+      "fixtures": [
+        "schema-signature:EditButton"
+      ],
+      "kind": "view",
+      "name": "EditButton",
+      "parameters": [],
+      "signature": "EditButton()",
+      "type_id": 1054712479
+    },
+    {
+      "bridge_type": "ellipse",
+      "fixtures": [
+        "schema-signature:Ellipse"
+      ],
+      "kind": "view",
+      "name": "Ellipse",
+      "parameters": [],
+      "signature": "Ellipse()",
+      "type_id": 2024188145
+    },
+    {
+      "bridge_type": "environment_reader",
+      "fixtures": [
+        "schema-signature:EnvironmentReader"
+      ],
+      "kind": "view",
+      "name": "EnvironmentReader",
+      "parameters": [
+        "content",
+        "values",
+        "on_change",
+        "keys",
+        "onChange",
+        "children"
+      ],
+      "signature": "EnvironmentReader(content: Optional[ViewChild] = None, values: Optional[Union[Binding, Mapping[str, Any]]] = None, on_change: Optional[Callable[[Dict[str, Any]], Any]] = None, keys: Optional[Union[str, Sequence[str]]] = None, onChange: Optional[Callable[[Dict[str, Any]], Any]] = None, children: Optional[ViewChild] = None)",
+      "type_id": 837957959
+    },
+    {
+      "bridge_type": "file_importer",
+      "fixtures": [
+        "FileImporter()"
+      ],
+      "kind": "view",
+      "name": "FileImporter",
+      "parameters": [
+        "allowed_types",
+        "allows_multiple",
+        "copy",
+        "on_picked",
+        "label",
+        "allowedTypes",
+        "allowsMultiple",
+        "onPicked",
+        "on_error",
+        "kwargs"
+      ],
+      "signature": "FileImporter(allowed_types: Optional[Union[str, Sequence[str]]] = None, allows_multiple: bool = False, copy: bool = True, on_picked: Optional[Callable] = None, label: Optional[View] = None, allowedTypes: Optional[Union[str, Sequence[str]]] = None, allowsMultiple: Optional[bool] = None, onPicked: Optional[Callable] = None, *, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, **kwargs: Any)",
+      "type_id": 88072171
+    },
+    {
+      "bridge_type": "for_each",
+      "fixtures": [
+        "ForEach([], row_builder=lambda item: Text(str(item)))"
+      ],
+      "kind": "view",
+      "name": "ForEach",
+      "parameters": [
+        "data",
+        "row_builder",
+        "key",
+        "rowBuilder",
+        "content",
+        "edit_actions",
+        "on_move",
+        "on_delete",
+        "editActions",
+        "onMove",
+        "onDelete"
+      ],
+      "signature": "ForEach(data: Any, row_builder: Optional[Callable] = None, key: Optional[Union[str, Callable]] = None, rowBuilder: Optional[Callable] = None, content: Optional[Callable] = None, edit_actions: Optional[Union[str, Sequence[str]]] = None, on_move: Optional[Callable] = None, on_delete: Optional[Callable] = None, editActions: Optional[Union[str, Sequence[str]]] = None, onMove: Optional[Callable] = None, onDelete: Optional[Callable] = None)",
+      "type_id": 1565271619
+    },
+    {
+      "bridge_type": "form",
+      "fixtures": [
+        "schema-signature:Form"
+      ],
+      "kind": "view",
+      "name": "Form",
+      "parameters": [
+        "content"
+      ],
+      "signature": "Form(content: Optional[Sequence[View]] = None)",
+      "type_id": 264618757
+    },
+    {
+      "bridge_type": "gauge",
+      "fixtures": [
+        "schema-signature:Gauge"
+      ],
+      "kind": "view",
+      "name": "Gauge",
+      "parameters": [
+        "value",
+        "min_value",
+        "max_value",
+        "label",
+        "minValue",
+        "maxValue"
+      ],
+      "signature": "Gauge(value: float = 0.0, min_value: float = 0.0, max_value: float = 1.0, label: str = '', minValue: Optional[float] = None, maxValue: Optional[float] = None)",
+      "type_id": 1025567642
+    },
+    {
+      "bridge_type": "geometry_reader",
+      "fixtures": [
+        "schema-signature:GeometryReader"
+      ],
+      "kind": "view",
+      "name": "GeometryReader",
+      "parameters": [
+        "content",
+        "on_change",
+        "onChange",
+        "children",
+        "on_geometry",
+        "onGeometry"
+      ],
+      "signature": "GeometryReader(content: Optional[ViewChild] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, children: Optional[ViewChild] = None, on_geometry: Optional[Callable] = None, onGeometry: Optional[Callable] = None)",
+      "type_id": 1929343259
+    },
+    {
+      "bridge_type": "grid",
+      "fixtures": [
+        "schema-signature:Grid"
+      ],
+      "kind": "view",
+      "name": "Grid",
+      "parameters": [
+        "content",
+        "alignment",
+        "horizontal_spacing",
+        "vertical_spacing",
+        "horizontalSpacing",
+        "verticalSpacing"
+      ],
+      "signature": "Grid(content: Optional[Sequence[View]] = None, alignment: str = 'center', horizontal_spacing: Optional[float] = None, vertical_spacing: Optional[float] = None, horizontalSpacing: Optional[float] = None, verticalSpacing: Optional[float] = None)",
+      "type_id": 1936582525
+    },
+    {
+      "bridge_type": "grid_row",
+      "fixtures": [
+        "schema-signature:GridRow"
+      ],
+      "kind": "view",
+      "name": "GridRow",
+      "parameters": [
+        "content",
+        "alignment"
+      ],
+      "signature": "GridRow(content: Optional[Sequence[View]] = None, alignment: Optional[str] = None)",
+      "type_id": 138733321
+    },
+    {
+      "bridge_type": "group",
+      "fixtures": [
+        "schema-signature:Group"
+      ],
+      "kind": "view",
+      "name": "Group",
+      "parameters": [
+        "content"
+      ],
+      "signature": "Group(content: Optional[Sequence[View]] = None)",
+      "type_id": 2064949621
+    },
+    {
+      "bridge_type": "group_box",
+      "fixtures": [
+        "schema-signature:GroupBox"
+      ],
+      "kind": "view",
+      "name": "GroupBox",
+      "parameters": [
+        "label",
+        "content",
+        "children"
+      ],
+      "signature": "GroupBox(label: Optional[str] = None, content: Optional[ViewChild] = None, children: Optional[Sequence[View]] = None)",
+      "type_id": 1163447032
+    },
+    {
+      "bridge_type": "hstack",
+      "fixtures": [
+        "schema-signature:HStack"
+      ],
+      "kind": "view",
+      "name": "HStack",
+      "parameters": [
+        "content",
+        "alignment",
+        "spacing"
+      ],
+      "signature": "HStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "type_id": 421054346
+    },
+    {
+      "bridge_type": "image",
+      "fixtures": [
+        "schema-signature:Image"
+      ],
+      "kind": "view",
+      "name": "Image",
+      "parameters": [
+        "name",
+        "system_name",
+        "systemName"
+      ],
+      "signature": "Image(name: Optional[str] = None, system_name: Optional[str] = None, systemName: Optional[str] = None)",
+      "type_id": 1407836655
+    },
+    {
+      "bridge_type": "inline_picker",
+      "fixtures": [
+        "InlinePickerStyle(['A'], selection=State(choice='A').bind.choice)"
+      ],
+      "kind": "view",
+      "name": "InlinePickerStyle",
+      "parameters": [
+        "options",
+        "selection",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "InlinePickerStyle(options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, selection: Optional[Union[Any, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 1835882349
+    },
+    {
+      "bridge_type": "label",
+      "fixtures": [
+        "schema-signature:Label"
+      ],
+      "kind": "view",
+      "name": "Label",
+      "parameters": [
+        "title",
+        "system_image",
+        "image",
+        "systemImage"
+      ],
+      "signature": "Label(title: str = '', system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "type_id": 410236248
+    },
+    {
+      "bridge_type": "labeled_content",
+      "fixtures": [
+        "schema-signature:LabeledContent"
+      ],
+      "kind": "view",
+      "name": "LabeledContent",
+      "parameters": [
+        "label",
+        "value",
+        "content"
+      ],
+      "signature": "LabeledContent(label: str = '', value: Optional[str] = None, content: Optional[View] = None)",
+      "type_id": 1823249425
+    },
+    {
+      "bridge_type": "lazy_hgrid",
+      "fixtures": [
+        "LazyHGrid(rows=[GridItem.fixed(44)], content=[])"
+      ],
+      "kind": "view",
+      "name": "LazyHGrid",
+      "parameters": [
+        "rows",
+        "content",
+        "spacing",
+        "children"
+      ],
+      "signature": "LazyHGrid(rows: Optional[Sequence[Union[GridItem, Mapping[str, Any]]]] = None, content: Optional[ViewChild] = None, spacing: Optional[float] = None, children: Optional[ViewChild] = None)",
+      "type_id": 539658276
+    },
+    {
+      "bridge_type": "lazy_hstack",
+      "fixtures": [
+        "schema-signature:LazyHStack"
+      ],
+      "kind": "view",
+      "name": "LazyHStack",
+      "parameters": [
+        "content",
+        "alignment",
+        "spacing"
+      ],
+      "signature": "LazyHStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "type_id": 1159213285
+    },
+    {
+      "bridge_type": "lazy_vgrid",
+      "fixtures": [
+        "LazyVGrid(columns=[GridItem.adaptive(120)], content=[])"
+      ],
+      "kind": "view",
+      "name": "LazyVGrid",
+      "parameters": [
+        "columns",
+        "content",
+        "spacing",
+        "children"
+      ],
+      "signature": "LazyVGrid(columns: Optional[Sequence[Union[GridItem, Mapping[str, Any]]]] = None, content: Optional[ViewChild] = None, spacing: Optional[float] = None, children: Optional[ViewChild] = None)",
+      "type_id": 2147131847
+    },
+    {
+      "bridge_type": "lazy_vstack",
+      "fixtures": [
+        "schema-signature:LazyVStack"
+      ],
+      "kind": "view",
+      "name": "LazyVStack",
+      "parameters": [
+        "content",
+        "alignment",
+        "spacing"
+      ],
+      "signature": "LazyVStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "type_id": 2093241102
+    },
+    {
+      "bridge_type": "link",
+      "fixtures": [
+        "schema-signature:Link"
+      ],
+      "kind": "view",
+      "name": "Link",
+      "parameters": [
+        "title",
+        "url"
+      ],
+      "signature": "Link(title: str = '', url: str = '')",
+      "type_id": 1809950651
+    },
+    {
+      "bridge_type": "list",
+      "fixtures": [
+        "List([], edit_mode='automatic')"
+      ],
+      "kind": "view",
+      "name": "List",
+      "parameters": [
+        "content",
+        "selection",
+        "on_change",
+        "edit_mode",
+        "onChange",
+        "editMode"
+      ],
+      "signature": "List(content: Optional[Sequence[View]] = None, selection: Optional[Union[str, Sequence[str], Binding]] = None, on_change: Optional[Callable] = None, edit_mode: Optional[Union[str, bool]] = None, onChange: Optional[Callable] = None, editMode: Optional[Union[str, bool]] = None)",
+      "type_id": 428197458
+    },
+    {
+      "bridge_type": "map_view",
+      "fixtures": [
+        "MapView(region=State(region={}).bind.region)"
+      ],
+      "kind": "view",
+      "name": "MapView",
+      "parameters": [
+        "latitude",
+        "longitude",
+        "span",
+        "markers",
+        "map_style",
+        "mapStyle",
+        "region",
+        "on_region_change",
+        "selection",
+        "on_selection_change",
+        "on_marker_tap",
+        "overlays",
+        "shows_user_location",
+        "controls",
+        "interaction_modes",
+        "camera_frequency",
+        "shows_traffic",
+        "elevation"
+      ],
+      "signature": "MapView(latitude: float = 37.7749, longitude: float = -122.4194, span: float = 0.05, markers: Optional[Sequence[Dict[str, Any]]] = None, map_style: str = 'automatic', mapStyle: Optional[str] = None, *, region: Optional[Union[Mapping[str, Any], Binding]] = None, on_region_change: Optional[Callable[[Dict[str, float]], Any]] = None, selection: Optional[Union[str, Binding]] = None, on_selection_change: Optional[Callable[[Optional[str]], Any]] = None, on_marker_tap: Optional[Callable[[Dict[str, Any]], Any]] = None, overlays: Optional[Sequence[Dict[str, Any]]] = None, shows_user_location: bool = False, controls: Optional[Sequence[str]] = None, interaction_modes: Any = 'all', camera_frequency: str = 'on_end', shows_traffic: bool = False, elevation: str = 'automatic')",
+      "type_id": 171762681
+    },
+    {
+      "bridge_type": "menu",
+      "fixtures": [
+        "Menu('More', content=[Button('Open')])"
+      ],
+      "kind": "view",
+      "name": "Menu",
+      "parameters": [
+        "title",
+        "content",
+        "children",
+        "system_image",
+        "image",
+        "systemImage"
+      ],
+      "signature": "Menu(title: str = '', content: Optional[Sequence[Union[View, Action]]] = None, children: Optional[Sequence[Union[View, Action]]] = None, system_image: Optional[str] = None, image: Optional[str] = None, systemImage: Optional[str] = None)",
+      "type_id": 541590745
+    },
+    {
+      "bridge_type": "multi_date_picker",
+      "fixtures": [
+        "MultiDatePicker(selection=State(dates=[]).bind.dates)"
+      ],
+      "kind": "view",
+      "name": "MultiDatePicker",
+      "parameters": [
+        "title",
+        "on_change",
+        "onChange",
+        "selection",
+        "value"
+      ],
+      "signature": "MultiDatePicker(title: str = '', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, selection: Optional[Union[str, Sequence[str], Binding]] = None, value: Optional[Union[str, Sequence[str], Binding]] = None)",
+      "type_id": 429008949
+    },
+    {
+      "bridge_type": "navigation_link",
+      "fixtures": [
+        "schema-signature:NavigationLink"
+      ],
+      "kind": "view",
+      "name": "NavigationLink",
+      "parameters": [
+        "title",
+        "destination",
+        "label"
+      ],
+      "signature": "NavigationLink(title: Optional[str] = None, destination: Optional[View] = None, label: Optional[View] = None)",
+      "type_id": 1899247870
+    },
+    {
+      "bridge_type": "navigation_split_view",
+      "fixtures": [
+        "NavigationSplitView(column_visibility=State(column='all').bind.column)"
+      ],
+      "kind": "view",
+      "name": "NavigationSplitView",
+      "parameters": [
+        "sidebar",
+        "detail",
+        "supplementary",
+        "column_visibility",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "NavigationSplitView(sidebar: Optional[View] = None, detail: Optional[View] = None, supplementary: Optional[View] = None, column_visibility: Union[str, Binding] = 'all', on_change: Optional[Callable[[str], Any]] = None, onChange: Optional[Callable[[str], Any]] = None)",
+      "type_id": 846268376
+    },
+    {
+      "bridge_type": "navigation_stack",
+      "fixtures": [
+        "NavigationStack(content=Text('Home'), path=NavigationPath())"
+      ],
+      "kind": "view",
+      "name": "NavigationStack",
+      "parameters": [
+        "content",
+        "path",
+        "destinations"
+      ],
+      "signature": "NavigationStack(content: Optional[View] = None, path: Optional[NavigationPath] = None, destinations: Optional[Dict[str, Callable]] = None)",
+      "type_id": 1372651098
+    },
+    {
+      "bridge_type": "overlay",
+      "fixtures": [
+        "schema-signature:Overlay"
+      ],
+      "kind": "view",
+      "name": "Overlay",
+      "parameters": [
+        "content",
+        "overlay",
+        "alignment"
+      ],
+      "signature": "Overlay(content: Optional[View] = None, overlay: Optional[View] = None, alignment: str = 'center')",
+      "type_id": 224006693
+    },
+    {
+      "bridge_type": "paste_button",
+      "fixtures": [
+        "schema-signature:PasteButton"
+      ],
+      "kind": "view",
+      "name": "PasteButton",
+      "parameters": [
+        "on_paste",
+        "onPaste"
+      ],
+      "signature": "PasteButton(on_paste: Optional[Callable] = None, onPaste: Optional[Callable] = None)",
+      "type_id": 973355598
+    },
+    {
+      "bridge_type": "path",
+      "fixtures": [
+        "Path(commands=[{'move': [0, 0]}])"
+      ],
+      "kind": "view",
+      "name": "Path",
+      "parameters": [
+        "commands",
+        "fill",
+        "stroke",
+        "line_width"
+      ],
+      "signature": "Path(commands: Optional[Sequence[Dict[str, Any]]] = None, fill: Optional[ColorLike] = None, stroke: Optional[ColorLike] = None, line_width: Optional[float] = None)",
+      "type_id": 1444525381
+    },
+    {
+      "bridge_type": "photo_picker",
+      "fixtures": [
+        "PhotoPicker()"
+      ],
+      "kind": "view",
+      "name": "PhotoPicker",
+      "parameters": [
+        "selection_limit",
+        "filter",
+        "on_picked",
+        "label",
+        "selectionLimit",
+        "onPicked",
+        "on_error",
+        "onError",
+        "kwargs"
+      ],
+      "signature": "PhotoPicker(selection_limit: int = 1, filter: str = 'images', on_picked: Optional[Callable] = None, label: Optional[View] = None, selectionLimit: Optional[int] = None, onPicked: Optional[Callable] = None, *, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, onError: Optional[Callable[[Dict[str, Any]], Any]] = None, **kwargs: Any)",
+      "type_id": 844079064
+    },
+    {
+      "bridge_type": "picker",
+      "fixtures": [
+        "Picker('Color', selection=State(color='red').bind.color, options=[Option('red', 'red', 'Red')])"
+      ],
+      "kind": "view",
+      "name": "Picker",
+      "parameters": [
+        "label",
+        "selection",
+        "options",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "Picker(label: str = '', selection: Optional[Union[Any, Binding]] = None, options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 782577129
+    },
+    {
+      "bridge_type": "popover",
+      "fixtures": [
+        "Popover(is_presented=False, content=Text('Details'))"
+      ],
+      "kind": "view",
+      "name": "Popover",
+      "parameters": [
+        "is_presented",
+        "content",
+        "trigger",
+        "isPresented",
+        "on_dismiss",
+        "onDismiss"
+      ],
+      "signature": "Popover(is_presented: Union[bool, Binding] = False, content: Optional[Union[View, Sequence[View], Callable[[], View]]] = None, trigger: Optional[View] = None, isPresented: Optional[Union[bool, Binding]] = None, on_dismiss: Optional[Callable[[], Any]] = None, onDismiss: Optional[Callable[[], Any]] = None)",
+      "type_id": 1349058763
+    },
+    {
+      "bridge_type": "progress_view",
+      "fixtures": [
+        "schema-signature:ProgressView"
+      ],
+      "kind": "view",
+      "name": "ProgressView",
+      "parameters": [
+        "label",
+        "value",
+        "total"
+      ],
+      "signature": "ProgressView(label: Optional[str] = None, value: Optional[float] = None, total: float = 1.0)",
+      "type_id": 787699673
+    },
+    {
+      "bridge_type": "rectangle",
+      "fixtures": [
+        "schema-signature:Rectangle"
+      ],
+      "kind": "view",
+      "name": "Rectangle",
+      "parameters": [],
+      "signature": "Rectangle()",
+      "type_id": 41586722
+    },
+    {
+      "bridge_type": "refreshable",
+      "fixtures": [
+        "schema-signature:Refreshable"
+      ],
+      "kind": "view",
+      "name": "Refreshable",
+      "parameters": [
+        "on_refresh",
+        "onRefresh",
+        "content"
+      ],
+      "signature": "Refreshable(on_refresh: Optional[Callable] = None, onRefresh: Optional[Callable] = None, content: Optional[ViewChild] = None)",
+      "type_id": 1350456458
+    },
+    {
+      "bridge_type": "rename_button",
+      "fixtures": [
+        "schema-signature:RenameButton"
+      ],
+      "kind": "view",
+      "name": "RenameButton",
+      "parameters": [
+        "action"
+      ],
+      "signature": "RenameButton(action: Optional[Callable] = None)",
+      "type_id": 1649658199
+    },
+    {
+      "bridge_type": "rounded_rectangle",
+      "fixtures": [
+        "schema-signature:RoundedRectangle"
+      ],
+      "kind": "view",
+      "name": "RoundedRectangle",
+      "parameters": [
+        "corner_radius",
+        "cornerRadius"
+      ],
+      "signature": "RoundedRectangle(corner_radius: float = 10, cornerRadius: Optional[float] = None)",
+      "type_id": 219268132
+    },
+    {
+      "bridge_type": "safe_area_inset",
+      "fixtures": [
+        "schema-signature:SafeAreaInset"
+      ],
+      "kind": "view",
+      "name": "SafeAreaInset",
+      "parameters": [
+        "edge",
+        "content"
+      ],
+      "signature": "SafeAreaInset(edge: str = 'bottom', content: Optional[View] = None)",
+      "type_id": 712319002
+    },
+    {
+      "bridge_type": "scroll_view",
+      "fixtures": [
+        "ScrollView(content=[], axes='vertical')"
+      ],
+      "kind": "view",
+      "name": "ScrollView",
+      "parameters": [
+        "content",
+        "axes",
+        "shows_indicators",
+        "showsIndicators"
+      ],
+      "signature": "ScrollView(content: Optional[ViewChild] = None, axes: str = 'vertical', shows_indicators: bool = True, showsIndicators: Optional[bool] = None)",
+      "type_id": 495261511
+    },
+    {
+      "bridge_type": "scroll_view_reader",
+      "fixtures": [
+        "ScrollViewReader(content=[], anchor='top')"
+      ],
+      "kind": "view",
+      "name": "ScrollViewReader",
+      "parameters": [
+        "content",
+        "axes",
+        "shows_indicators",
+        "scroll_to",
+        "anchor",
+        "showsIndicators",
+        "scrollTo",
+        "children"
+      ],
+      "signature": "ScrollViewReader(content: Optional[ViewChild] = None, axes: str = 'vertical', shows_indicators: bool = True, scroll_to: Optional[str] = None, anchor: str = 'top', showsIndicators: Optional[bool] = None, scrollTo: Optional[str] = None, children: Optional[ViewChild] = None)",
+      "type_id": 1896261579
+    },
+    {
+      "bridge_type": "search_field",
+      "fixtures": [
+        "SearchField(text=State(query='').bind.query)"
+      ],
+      "kind": "view",
+      "name": "SearchField",
+      "parameters": [
+        "text",
+        "placeholder",
+        "on_change",
+        "onChange",
+        "on_submit",
+        "onSubmit"
+      ],
+      "signature": "SearchField(text: Union[str, Binding] = '', placeholder: str = 'Search', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, on_submit: Optional[Callable] = None, onSubmit: Optional[Callable] = None)",
+      "type_id": 1835148481
+    },
+    {
+      "bridge_type": "section",
+      "fixtures": [
+        "schema-signature:Section"
+      ],
+      "kind": "view",
+      "name": "Section",
+      "parameters": [
+        "content",
+        "header",
+        "footer",
+        "children",
+        "key"
+      ],
+      "signature": "Section(content: Optional[ViewChild] = None, *, header: Optional[Union[str, View]] = None, footer: Optional[Union[str, View]] = None, children: Optional[ViewChild] = None, key: Optional[str] = None)",
+      "type_id": 433476724
+    },
+    {
+      "bridge_type": "secure_field",
+      "fixtures": [
+        "SecureField('Password', text=State(password='').bind.password)"
+      ],
+      "kind": "view",
+      "name": "SecureField",
+      "parameters": [
+        "placeholder",
+        "text",
+        "on_change",
+        "on_submit",
+        "onChange",
+        "onSubmit"
+      ],
+      "signature": "SecureField(placeholder: str = '', text: Union[str, Binding] = '', on_change: Optional[Callable] = None, on_submit: Optional[Callable] = None, onChange: Optional[Callable] = None, onSubmit: Optional[Callable] = None)",
+      "type_id": 1546701120
+    },
+    {
+      "bridge_type": "segmented_control",
+      "fixtures": [
+        "SegmentedControl(['A', 'B'], selection=State(tab='A').bind.tab)"
+      ],
+      "kind": "view",
+      "name": "SegmentedControl",
+      "parameters": [
+        "options",
+        "selection",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "SegmentedControl(options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, selection: Optional[Union[Any, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 1150040383
+    },
+    {
+      "bridge_type": "share_link",
+      "fixtures": [
+        "ShareLink(item='Hello')"
+      ],
+      "kind": "view",
+      "name": "ShareLink",
+      "parameters": [
+        "item",
+        "subject",
+        "message",
+        "items",
+        "label"
+      ],
+      "signature": "ShareLink(item: str = '', subject: Optional[str] = None, message: Optional[str] = None, *, items: Optional[Sequence[ShareItem]] = None, label: Optional[View] = None)",
+      "type_id": 1469488390
+    },
+    {
+      "bridge_type": "sign_in_with_apple",
+      "fixtures": [
+        "schema-signature:SignInWithAppleButton"
+      ],
+      "kind": "view",
+      "name": "SignInWithAppleButton",
+      "parameters": [
+        "type",
+        "on_complete",
+        "onComplete"
+      ],
+      "signature": "SignInWithAppleButton(type: str = 'signIn', on_complete: Optional[Callable] = None, onComplete: Optional[Callable] = None)",
+      "type_id": 224080439
+    },
+    {
+      "bridge_type": "slider",
+      "fixtures": [
+        "Slider(value=0.5, minimum=0, maximum=1)"
+      ],
+      "kind": "view",
+      "name": "Slider",
+      "parameters": [
+        "value",
+        "minimum",
+        "maximum",
+        "step",
+        "label",
+        "on_change",
+        "onChange",
+        "min_value",
+        "max_value",
+        "minValue",
+        "maxValue"
+      ],
+      "signature": "Slider(value: Union[float, Binding] = 0.0, minimum: float = 0.0, maximum: float = 1.0, step: Optional[float] = None, label: str = '', on_change: Optional[Callable] = None, onChange: Optional[Callable] = None, min_value: Optional[float] = None, max_value: Optional[float] = None, minValue: Optional[float] = None, maxValue: Optional[float] = None)",
+      "type_id": 70285166
+    },
+    {
+      "bridge_type": "spacer",
+      "fixtures": [
+        "schema-signature:Spacer"
+      ],
+      "kind": "view",
+      "name": "Spacer",
+      "parameters": [
+        "min_length",
+        "minLength"
+      ],
+      "signature": "Spacer(min_length: Optional[float] = None, minLength: Optional[float] = None)",
+      "type_id": 1641755527
+    },
+    {
+      "bridge_type": "stepper",
+      "fixtures": [
+        "Stepper('Count', value=State(count=0).bind.count)"
+      ],
+      "kind": "view",
+      "name": "Stepper",
+      "parameters": [
+        "label",
+        "value",
+        "minimum",
+        "maximum",
+        "step",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "Stepper(label: str = '', value: Union[int, Binding] = 0, minimum: int = 0, maximum: int = 100, step: int = 1, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 744999815
+    },
+    {
+      "bridge_type": "swipe_actions",
+      "fixtures": [
+        "SwipeActions(content=Text('Row'), trailing=[Action('Delete')])"
+      ],
+      "kind": "view",
+      "name": "SwipeActions",
+      "parameters": [
+        "content",
+        "leading",
+        "trailing"
+      ],
+      "signature": "SwipeActions(content: Optional[View] = None, leading: Optional[Sequence[Union[View, Action]]] = None, trailing: Optional[Sequence[Union[View, Action]]] = None)",
+      "type_id": 1461308184
+    },
+    {
+      "bridge_type": "tab",
+      "fixtures": [
+        "Tab('Home', tag=0)"
+      ],
+      "kind": "view",
+      "name": "Tab",
+      "parameters": [
+        "title",
+        "system_image",
+        "image",
+        "content",
+        "badge",
+        "tag",
+        "systemImage",
+        "role",
+        "key"
+      ],
+      "signature": "Tab(title: str = '', system_image: Optional[str] = None, image: Optional[str] = None, content: Optional[View] = None, badge: Optional[Union[int, str]] = None, tag: Optional[Union[int, str]] = None, systemImage: Optional[str] = None, role: Optional[str] = None, key: Optional[str] = None)",
+      "type_id": 866238563
+    },
+    {
+      "bridge_type": "tab_view",
+      "fixtures": [
+        "TabView(tabs=[Tab('Home', tag=0)])"
+      ],
+      "kind": "view",
+      "name": "TabView",
+      "parameters": [
+        "tabs",
+        "selection",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "TabView(tabs: Optional[Sequence[\"Tab\"]] = None, selection: Optional[Union[int, str, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 668363369
+    },
+    {
+      "bridge_type": "table",
+      "fixtures": [
+        "Table(data=[], columns=[TableColumn('name', 'Name')])"
+      ],
+      "kind": "view",
+      "name": "Table",
+      "parameters": [
+        "data",
+        "columns",
+        "on_select",
+        "onSelect"
+      ],
+      "signature": "Table(data: Optional[Sequence[Dict[str, Any]]] = None, columns: Optional[Sequence[Union[TableColumn, Mapping[str, Any]]]] = None, on_select: Optional[Callable] = None, onSelect: Optional[Callable] = None)",
+      "type_id": 1627220726
+    },
+    {
+      "bridge_type": "text",
+      "fixtures": [
+        "Text(\"Hello\")"
+      ],
+      "kind": "view",
+      "name": "Text",
+      "parameters": [
+        "content"
+      ],
+      "signature": "Text(content: str = '')",
+      "type_id": 1724291469
+    },
+    {
+      "bridge_type": "text_editor",
+      "fixtures": [
+        "TextEditor(State(text='').bind.text)"
+      ],
+      "kind": "view",
+      "name": "TextEditor",
+      "parameters": [
+        "text",
+        "on_change",
+        "onChange",
+        "selection",
+        "on_selection_change",
+        "find_presented",
+        "on_find_presented_change",
+        "find_disabled",
+        "replace_disabled",
+        "writing_tools_behavior",
+        "keyboard_type",
+        "autocapitalization",
+        "autocorrection_disabled",
+        "onSelectionChange",
+        "findPresented",
+        "onFindPresentedChange"
+      ],
+      "signature": "TextEditor(text: Union[str, Binding] = '', on_change: Optional[Callable[[str], Any]] = None, onChange: Optional[Callable[[str], Any]] = None, *, selection: Optional[Union[Binding, TextSelection, Mapping[str, Union[int, str]], Tuple[int, int]]] = None, on_selection_change: Optional[Callable[[Dict[str, int]], Any]] = None, find_presented: Union[bool, Binding] = False, on_find_presented_change: Optional[Callable[[bool], Any]] = None, find_disabled: bool = False, replace_disabled: bool = False, writing_tools_behavior: str = 'automatic', keyboard_type: str = 'default', autocapitalization: str = 'sentences', autocorrection_disabled: bool = False, onSelectionChange: Optional[Callable[[Dict[str, int]], Any]] = None, findPresented: Optional[Union[bool, Binding]] = None, onFindPresentedChange: Optional[Callable[[bool], Any]] = None)",
+      "type_id": 1932253471
+    },
+    {
+      "bridge_type": "text_field",
+      "fixtures": [
+        "TextField('Name', text=State(name='').bind.name)"
+      ],
+      "kind": "view",
+      "name": "TextField",
+      "parameters": [
+        "placeholder",
+        "text",
+        "on_change",
+        "on_submit",
+        "keyboard_type",
+        "autocapitalization",
+        "autocorrection_disabled",
+        "submit_label",
+        "onChange",
+        "onSubmit",
+        "keyboardType",
+        "autoCapitalization",
+        "autocorrectionDisabled",
+        "submitLabel",
+        "value",
+        "kwargs"
+      ],
+      "signature": "TextField(placeholder: str = '', text: Union[str, Binding] = '', on_change: Optional[Callable] = None, on_submit: Optional[Callable] = None, keyboard_type: Optional[str] = None, autocapitalization: Optional[str] = None, autocorrection_disabled: bool = False, submit_label: Optional[str] = None, onChange: Optional[Callable] = None, onSubmit: Optional[Callable] = None, keyboardType: Optional[str] = None, autoCapitalization: Optional[str] = None, autocorrectionDisabled: Optional[bool] = None, submitLabel: Optional[str] = None, value: Optional[Union[str, Binding]] = None, **kwargs: Any)",
+      "type_id": 1371338347
+    },
+    {
+      "bridge_type": "text_field_link",
+      "fixtures": [
+        "schema-signature:TextFieldLink"
+      ],
+      "kind": "view",
+      "name": "TextFieldLink",
+      "parameters": [
+        "title",
+        "prompt",
+        "on_submit",
+        "onSubmit"
+      ],
+      "signature": "TextFieldLink(title: str = '', prompt: str = '', on_submit: Optional[Callable] = None, onSubmit: Optional[Callable] = None)",
+      "type_id": 1233292716
+    },
+    {
+      "bridge_type": "timeline_view",
+      "fixtures": [
+        "schema-signature:TimelineView"
+      ],
+      "kind": "view",
+      "name": "TimelineView",
+      "parameters": [
+        "interval",
+        "content"
+      ],
+      "signature": "TimelineView(interval: float = 1.0, content: Optional[View] = None)",
+      "type_id": 796036453
+    },
+    {
+      "bridge_type": "toggle",
+      "fixtures": [
+        "Toggle('Enabled', is_on=State(enabled=False).bind.enabled)"
+      ],
+      "kind": "view",
+      "name": "Toggle",
+      "parameters": [
+        "label",
+        "is_on",
+        "on_change",
+        "isOn",
+        "onChange",
+        "value"
+      ],
+      "signature": "Toggle(label: str = '', is_on: Union[bool, Binding] = False, on_change: Optional[Callable] = None, isOn: Optional[Union[bool, Binding]] = None, onChange: Optional[Callable] = None, value: Optional[Union[bool, Binding]] = None)",
+      "type_id": 1847446242
+    },
+    {
+      "bridge_type": "toolbar_item",
+      "fixtures": [
+        "schema-signature:ToolbarItem"
+      ],
+      "kind": "view",
+      "name": "ToolbarItem",
+      "parameters": [
+        "placement",
+        "content",
+        "role"
+      ],
+      "signature": "ToolbarItem(placement: str = 'automatic', content: Optional[View] = None, role: Optional[str] = None)",
+      "type_id": 2052423522
+    },
+    {
+      "bridge_type": "toolbar_spacer",
+      "fixtures": [
+        "schema-signature:ToolbarSpacer"
+      ],
+      "kind": "view",
+      "name": "ToolbarSpacer",
+      "parameters": [
+        "sizing",
+        "placement"
+      ],
+      "signature": "ToolbarSpacer(sizing: str = 'fixed', placement: str = 'automatic')",
+      "type_id": 572014512
+    },
+    {
+      "bridge_type": "vstack",
+      "fixtures": [
+        "schema-signature:VStack"
+      ],
+      "kind": "view",
+      "name": "VStack",
+      "parameters": [
+        "content",
+        "alignment",
+        "spacing"
+      ],
+      "signature": "VStack(content: Optional[Sequence[View]] = None, alignment: str = 'center', spacing: Optional[float] = None)",
+      "type_id": 549758049
+    },
+    {
+      "bridge_type": "video_player",
+      "fixtures": [
+        "VideoPlayer(url=\"https://example.com/video.mp4\")"
+      ],
+      "kind": "view",
+      "name": "VideoPlayer",
+      "parameters": [
+        "url",
+        "autoplay",
+        "loop",
+        "show_controls",
+        "presentation",
+        "allows_fullscreen",
+        "allows_pip",
+        "allows_airplay",
+        "video_gravity",
+        "enters_fullscreen_when_playback_begins",
+        "exits_fullscreen_when_playback_ends",
+        "showControls",
+        "allowsFullscreen",
+        "allowsPiP",
+        "allowsPictureInPicture",
+        "allowsAirPlay",
+        "videoGravity",
+        "entersFullscreenWhenPlaybackBegins",
+        "exitsFullscreenWhenPlaybackEnds",
+        "allows_picture_in_picture",
+        "player",
+        "player_id",
+        "pause_on_disappear",
+        "source"
+      ],
+      "signature": "VideoPlayer(url: str = '', autoplay: bool = False, loop: bool = False, show_controls: bool = True, presentation: str = 'inline', allows_fullscreen: bool = True, allows_pip: bool = True, allows_airplay: bool = True, video_gravity: str = 'resizeAspect', enters_fullscreen_when_playback_begins: bool = False, exits_fullscreen_when_playback_ends: bool = True, showControls: Optional[bool] = None, allowsFullscreen: Optional[bool] = None, allowsPiP: Optional[bool] = None, allowsPictureInPicture: Optional[bool] = None, allowsAirPlay: Optional[bool] = None, videoGravity: Optional[str] = None, entersFullscreenWhenPlaybackBegins: Optional[bool] = None, exitsFullscreenWhenPlaybackEnds: Optional[bool] = None, allows_picture_in_picture: Optional[bool] = None, player: Optional[PlayerController] = None, player_id: Optional[str] = None, pause_on_disappear: Optional[bool] = None, *, source: Optional[MediaSource] = None)",
+      "type_id": 585922776
+    },
+    {
+      "bridge_type": "view_that_fits",
+      "fixtures": [
+        "schema-signature:ViewThatFits"
+      ],
+      "kind": "view",
+      "name": "ViewThatFits",
+      "parameters": [
+        "content"
+      ],
+      "signature": "ViewThatFits(content: Optional[Sequence[View]] = None)",
+      "type_id": 283888
+    },
+    {
+      "bridge_type": "web_view",
+      "fixtures": [
+        "WebView(url=\"https://example.com\")"
+      ],
+      "kind": "view",
+      "name": "WebView",
+      "parameters": [
+        "url",
+        "html",
+        "base_url",
+        "allows_javascript",
+        "allows_navigation_gestures",
+        "allows_link_preview",
+        "custom_user_agent",
+        "allowed_hosts",
+        "data_store",
+        "navigation_state",
+        "on_navigation_change",
+        "on_message",
+        "on_error",
+        "command",
+        "on_command_result",
+        "allows_downloads",
+        "on_download",
+        "on_download_error",
+        "progress_minimum_interval",
+        "budget"
+      ],
+      "signature": "WebView(url: Optional[str] = None, html: Optional[str] = None, *, base_url: Optional[str] = None, allows_javascript: bool = True, allows_navigation_gestures: bool = True, allows_link_preview: bool = True, custom_user_agent: Optional[str] = None, allowed_hosts: Optional[Sequence[str]] = None, data_store: str = 'default', navigation_state: Optional[Union[Mapping[str, Any], Binding]] = None, on_navigation_change: Optional[Callable[[Dict[str, Any]], Any]] = None, on_message: Optional[Callable[[Dict[str, Any]], Any]] = None, on_error: Optional[Callable[[Dict[str, Any]], Any]] = None, command: Any = None, on_command_result: Optional[Callable[[Dict[str, Any]], Any]] = None, allows_downloads: bool = False, on_download: Optional[Callable[[str], Any]] = None, on_download_error: Optional[Callable[[Dict[str, Any]], Any]] = None, progress_minimum_interval: float = 0.1, budget: Optional[Union[ResourceBudget, Mapping[str, Any]]] = None)",
+      "type_id": 1561741721
+    },
+    {
+      "bridge_type": "wheel_picker",
+      "fixtures": [
+        "WheelPicker(['A'], selection=State(choice='A').bind.choice)"
+      ],
+      "kind": "view",
+      "name": "WheelPicker",
+      "parameters": [
+        "options",
+        "selection",
+        "on_change",
+        "onChange"
+      ],
+      "signature": "WheelPicker(options: Optional[Sequence[Union[str, int, float, bool, Option, Mapping[str, Any]]]] = None, selection: Optional[Union[Any, Binding]] = None, on_change: Optional[Callable] = None, onChange: Optional[Callable] = None)",
+      "type_id": 1690416975
+    },
+    {
+      "bridge_type": "zstack",
+      "fixtures": [
+        "schema-signature:ZStack"
+      ],
+      "kind": "view",
+      "name": "ZStack",
+      "parameters": [
+        "content",
+        "alignment"
+      ],
+      "signature": "ZStack(content: Optional[Sequence[View]] = None, alignment: str = 'center')",
+      "type_id": 1460036634
+    }
+  ]
+}

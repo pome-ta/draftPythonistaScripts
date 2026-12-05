@@ -1,0 +1,2736 @@
+{
+  "schema": "pythonide.widget.api.v1",
+  "version": 1,
+  "module": "widget",
+  "status": "public",
+  "description": "PythonIDE Widget V3 public API. Scripts use Widget() plus explicit semantic primitives.",
+  "publicApiMode": "widget_v3_only",
+  "preferredEntrypoint": "Widget",
+  "families": [
+    "small",
+    "medium",
+    "large",
+    "circular",
+    "rectangular",
+    "inline"
+  ],
+  "defaultAgentFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "accessoryFamilies": [
+    "circular",
+    "rectangular",
+    "inline"
+  ],
+  "types": {
+    "ColorLike": "string color, [lightColor, darkColor], or widget.color.fixed/adaptive/role object",
+    "WidgetBackground": "system, clear/transparent/none, ColorLike, or {'gradient': [color, color], 'direction': string}",
+    "Frame": "dictionary with width, height, minWidth, maxWidth, minHeight, maxHeight, alignment",
+    "NumberList": "list[int|float]",
+    "Family": "small|medium|large|circular|rectangular|inline",
+    "LayoutMode": "auto|fixed",
+    "RichTextPart": "string, (text, color[, weight[, size]]), or {text/content, color, weight, size, design}",
+    "PathPoint": "(x, y), [x, y], or {'x': x, 'y': y}; relative 0..1 by default"
+  },
+  "renderEnvelope": {
+    "schemaVersion": 3,
+    "kind": "semantic",
+    "marker": "__PYTHONIDE_WIDGET_V3__",
+    "fields": [
+      "schemaVersion",
+      "kind",
+      "family",
+      "semantic",
+      "assets",
+      "commands",
+      "parameters",
+      "timeline",
+      "logs"
+    ],
+    "semantic": {
+      "schema": "pythonide.widget.semantic.v3",
+      "version": 3,
+      "status": "internal_contract",
+      "description": "Family-filtered semantic document generated from Widget() before V2 lowering. It separates props, style, layout, behavior, children, and named slots so Swift V3 can adapt overflow and appearances without Python-side visual measuring.",
+      "nodeShape": {
+        "kind": "semantic primitive or mapped container/render primitive",
+        "sourceType": "original V2 node type when applicable",
+        "role": "semantic role such as title, value, line, image",
+        "slot": "semantic placement slot when set",
+        "props": "data/content fields",
+        "style": "colors, typography, shape, chart style",
+        "layout": "spacing, padding, frame, alignment, priority, placement",
+        "behavior": "url, actionSpec, animation, identity, accessibility",
+        "children": "ordered semantic child nodes",
+        "slots": "overlay/mask child groups"
+      },
+      "overflow": {
+        "policy": "adaptive"
+      }
+    }
+  },
+  "moduleApi": {
+    "constants": {
+      "SMALL": {
+        "type": "Family",
+        "value": "small",
+        "public": true
+      },
+      "MEDIUM": {
+        "type": "Family",
+        "value": "medium",
+        "public": true
+      },
+      "LARGE": {
+        "type": "Family",
+        "value": "large",
+        "public": true
+      },
+      "CIRCULAR": {
+        "type": "Family",
+        "value": "circular",
+        "public": true
+      },
+      "RECTANGULAR": {
+        "type": "Family",
+        "value": "rectangular",
+        "public": true
+      },
+      "INLINE": {
+        "type": "Family",
+        "value": "inline",
+        "public": true
+      }
+    },
+    "runtimeValues": {
+      "family": {
+        "type": "Family",
+        "public": true,
+        "agentRecommended": true
+      },
+      "storage": {
+        "type": "object",
+        "public": true,
+        "agentUseWithCare": true
+      },
+      "color": {
+        "type": "WidgetColorProxy",
+        "public": true,
+        "agentRecommended": true,
+        "description": "Structured V3 colors: color.fixed(value), color.adaptive(light, dark), color.role(name)."
+      },
+      "context": {
+        "type": "WidgetContext",
+        "public": true,
+        "agentRecommended": true,
+        "description": "Current WidgetKit family and canvas size context."
+      },
+      "entry": {
+        "type": "WidgetTimelineEntryProxy",
+        "public": true,
+        "agentRecommended": true,
+        "description": "Current WidgetKit timeline entry fields for native data-update animations."
+      },
+      "param": {
+        "type": "object",
+        "public": true,
+        "agentRecommended": true,
+        "description": "Studio-editable widget parameter declarations."
+      },
+      "state": {
+        "type": "_WidgetStateProxy",
+        "public": true,
+        "agentRecommended": true,
+        "description": "StateRef factory. Use widget.state.int/bool/str/list and pass generated actions to button/toggle."
+      },
+      "action": {
+        "type": "WidgetActionProxy",
+        "public": true,
+        "agentRecommended": true,
+        "description": "Native widget AppIntent action helpers for safe state updates, refresh, and app/deep-link actions."
+      }
+    },
+    "functions": {
+      "save_image": {
+        "public": true,
+        "agentRecommended": true,
+        "parameters": [
+          {
+            "name": "source",
+            "type": "file path|http(s) URL|bytes",
+            "required": true
+          },
+          {
+            "name": "name",
+            "type": "str",
+            "required": true
+          }
+        ],
+        "returns": "str"
+      },
+      "family_value": {
+        "public": true,
+        "agentRecommended": true,
+        "parameters": [
+          {
+            "name": "default",
+            "type": "Any",
+            "default": null
+          },
+          {
+            "name": "**values",
+            "type": "dict[Family|alias, Any]"
+          }
+        ],
+        "returns": "Any"
+      },
+      "history": {
+        "public": true,
+        "agentRecommended": true,
+        "parameters": [
+          {
+            "name": "key",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "value",
+            "type": "Any",
+            "default": null
+          },
+          {
+            "name": "limit",
+            "type": "int",
+            "default": 7
+          },
+          {
+            "name": "bucket",
+            "type": "str|null",
+            "keywordOnly": true,
+            "default": "day"
+          },
+          {
+            "name": "default",
+            "type": "Any",
+            "keywordOnly": true,
+            "default": null
+          }
+        ],
+        "returns": "list|Any"
+      },
+      "cache_json": {
+        "public": true,
+        "agentRecommended": true,
+        "parameters": [
+          {
+            "name": "url",
+            "type": "str",
+            "required": true
+          },
+          {
+            "name": "ttl",
+            "type": "float|null",
+            "keywordOnly": true,
+            "default": 3600
+          },
+          {
+            "name": "default",
+            "type": "Any",
+            "keywordOnly": true,
+            "default": null
+          },
+          {
+            "name": "params",
+            "type": "dict|null",
+            "keywordOnly": true,
+            "default": null
+          },
+          {
+            "name": "headers",
+            "type": "dict[str,str]|null",
+            "keywordOnly": true,
+            "default": null
+          },
+          {
+            "name": "key",
+            "type": "str|null",
+            "keywordOnly": true,
+            "default": null
+          },
+          {
+            "name": "timeout",
+            "type": "float",
+            "keywordOnly": true,
+            "default": 8
+          }
+        ],
+        "returns": "Any"
+      },
+      "schema": {
+        "public": true,
+        "agentHidden": true,
+        "parameters": [],
+        "returns": "dict",
+        "notes": [
+          "Full runtime schema. Agent generation should use agent_schema() instead."
+        ]
+      },
+      "agent_schema": {
+        "public": true,
+        "agentHidden": true,
+        "agentRecommended": false,
+        "parameters": [],
+        "returns": "dict",
+        "notes": [
+          "Internal schema projection helper. Agents receive this through pythonide_docs instead of calling it in generated scripts."
+        ]
+      },
+      "validate_layout": {
+        "public": true,
+        "agentHidden": true,
+        "agentRecommended": false,
+        "parameters": [
+          {
+            "name": "document",
+            "type": "dict|Widget",
+            "required": true,
+            "notes": "V3 semantic document, widget envelope, or Widget instance."
+          },
+          {
+            "name": "family",
+            "type": "Family|null",
+            "default": null
+          }
+        ],
+        "returns": "dict"
+      },
+      "intent": {
+        "public": true,
+        "agentHidden": true,
+        "agentRecommended": false,
+        "parameters": [
+          {
+            "name": "action",
+            "type": "str|callable|null",
+            "default": null
+          },
+          {
+            "name": "kind",
+            "type": "str|null",
+            "keywordOnly": true,
+            "default": null
+          },
+          {
+            "name": "requires_app_launch",
+            "type": "bool|null",
+            "keywordOnly": true,
+            "default": null
+          },
+          {
+            "name": "**kwargs",
+            "type": "dict[str, Any]"
+          }
+        ],
+        "returns": "WidgetIntentSpec",
+        "notes": [
+          "Creates a typed Widget V3 AppIntent action descriptor. Prefer StateRef helpers for simple state changes."
+        ]
+      }
+    }
+  },
+  "classes": {
+    "Widget": {
+      "public": true,
+      "agentRecommended": true,
+      "constructor": {
+        "parameters": [
+          {
+            "name": "background",
+            "type": "WidgetBackground|null",
+            "default": null
+          },
+          {
+            "name": "padding",
+            "type": "float|null",
+            "default": null
+          },
+          {
+            "name": "style",
+            "type": "str|null",
+            "keywordOnly": true,
+            "default": null,
+            "status": "public"
+          }
+        ]
+      },
+      "methods": {
+        "title": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "content",
+              "type": "str|int|float",
+              "required": true
+            }
+          ]
+        },
+        "caption": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "content",
+              "type": "str|int|float",
+              "required": true
+            }
+          ]
+        },
+        "body": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "content",
+              "type": "str|int|float",
+              "required": true
+            }
+          ]
+        },
+        "value": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "str|int|float|StateRef",
+              "required": true
+            },
+            {
+              "name": "unit",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "subtitle",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "format",
+              "type": "str|null",
+              "default": null
+            }
+          ],
+          "notes": [
+            "Final public form: w.value(count, format=\"{} 次\"). StateRef identity is generated automatically."
+          ]
+        },
+        "change": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "primary",
+              "type": "str|int|float",
+              "required": true
+            },
+            {
+              "name": "secondary",
+              "type": "str|int|float|null",
+              "default": null
+            },
+            {
+              "name": "direction",
+              "type": "up|down|neutral|null",
+              "default": null
+            }
+          ]
+        },
+        "symbol": {
+          "node": "icon",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "name",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "rendering",
+              "type": "monochrome|hierarchical|palette|multicolor|null",
+              "default": null
+            },
+            {
+              "name": "palette",
+              "type": "list[ColorLike]|null",
+              "default": null
+            },
+            {
+              "name": "variant",
+              "type": "fill|slash|circle|square|null",
+              "default": null
+            },
+            {
+              "name": "scale",
+              "type": "small|medium|large|null",
+              "default": null
+            }
+          ]
+        },
+        "svg": {
+          "node": "svg",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "name",
+              "type": "asset name|local SVG path|http(s) SVG URL|null",
+              "default": null
+            },
+            {
+              "name": "width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "content_mode",
+              "type": "fit|fill",
+              "default": "fit"
+            },
+            {
+              "name": "light",
+              "type": "asset name|local SVG path|http(s) SVG URL|null",
+              "default": null
+            },
+            {
+              "name": "dark",
+              "type": "asset name|local SVG path|http(s) SVG URL|null",
+              "default": null
+            }
+          ]
+        },
+        "badge": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "text",
+              "type": "str|int|float",
+              "required": true
+            },
+            {
+              "name": "icon",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "tone",
+              "type": "str",
+              "default": "accent"
+            },
+            {
+              "name": "style",
+              "type": "plain|soft",
+              "default": "plain"
+            }
+          ]
+        },
+        "line": {
+          "node": "lineChart",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "data",
+              "type": "NumberList",
+              "required": true
+            },
+            {
+              "name": "labels",
+              "type": "list[str|int|float]|null",
+              "default": null
+            },
+            {
+              "name": "colors",
+              "type": "list[ColorLike]|null",
+              "default": null
+            }
+          ],
+          "agentHidden": true
+        },
+        "bar": {
+          "node": "barChart",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "data",
+              "type": "NumberList",
+              "required": true
+            },
+            {
+              "name": "labels",
+              "type": "list[str|int|float]|null",
+              "default": null
+            },
+            {
+              "name": "colors",
+              "type": "list[ColorLike]|null",
+              "default": null
+            }
+          ],
+          "agentHidden": true
+        },
+        "ring": {
+          "node": "ringChart",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "float",
+              "required": true
+            },
+            {
+              "name": "total",
+              "type": "float",
+              "default": 1
+            },
+            {
+              "name": "label",
+              "type": "str|null",
+              "default": null
+            }
+          ],
+          "agentHidden": true
+        },
+        "row": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "spacing",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "align",
+              "type": "str|null",
+              "default": null
+            }
+          ]
+        },
+        "column": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "spacing",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "align",
+              "type": "str|null",
+              "default": null
+            }
+          ]
+        },
+        "layer": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "align",
+              "type": "str",
+              "default": "center"
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "background",
+              "type": "WidgetBackground|null",
+              "default": null
+            },
+            {
+              "name": "corner_radius",
+              "type": "float|null",
+              "default": null
+            }
+          ]
+        },
+        "surface": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "role",
+              "type": "panel|plain|clear|str",
+              "default": "panel"
+            },
+            {
+              "name": "spacing",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "align",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "background",
+              "type": "WidgetBackground|null",
+              "default": null
+            },
+            {
+              "name": "corner_radius",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "border_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "border_width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "shadow_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "shadow_radius",
+              "type": "float|null",
+              "default": null
+            }
+          ]
+        },
+        "section": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "title",
+              "type": "str|int|float|null",
+              "default": null
+            },
+            {
+              "name": "spacing",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "subtitle",
+              "type": "str|int|float|null",
+              "default": null
+            },
+            {
+              "name": "style",
+              "type": "panel|soft|group|null",
+              "default": null,
+              "agentHidden": true
+            }
+          ]
+        },
+        "list": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "items",
+              "type": "list[str|tuple|dict]",
+              "required": true
+            },
+            {
+              "name": "title",
+              "type": "str|int|float|null",
+              "default": null
+            },
+            {
+              "name": "limit",
+              "type": "int|null",
+              "default": null
+            },
+            {
+              "name": "empty_text",
+              "type": "str|int|float|null",
+              "default": null
+            },
+            {
+              "name": "dividers",
+              "type": "bool",
+              "default": false
+            }
+          ]
+        },
+        "countdown": {
+          "node": "timer",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "title",
+              "type": "str|int|float|null",
+              "default": "Countdown"
+            },
+            {
+              "name": "target",
+              "type": "datetime|str|null",
+              "default": null
+            },
+            {
+              "name": "subtitle",
+              "type": "str|int|float|null",
+              "default": null
+            },
+            {
+              "name": "icon",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "tone",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "accent",
+              "type": "ColorLike|null",
+              "default": null
+            }
+          ]
+        },
+        "region": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "slot",
+              "type": "str",
+              "default": "center"
+            },
+            {
+              "name": "spacing",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "align",
+              "type": "str|null",
+              "default": null
+            }
+          ]
+        },
+        "text": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "content",
+              "type": "str|int|float",
+              "required": true
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "weight",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "align",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "max_lines",
+              "type": "int|null",
+              "default": null
+            },
+            {
+              "name": "design",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "font_width",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null
+            },
+            {
+              "name": "minimum_scale_factor",
+              "type": "float|null",
+              "default": null
+            }
+          ],
+          "agentRules": [
+            "Use max_lines for labels longer than 12 characters.",
+            "Use minimum_scale_factor for important single-line values."
+          ]
+        },
+        "rich_text": {
+          "node": "richText",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "parts",
+              "type": "list[RichTextPart]",
+              "required": true
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "weight",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "align",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "max_lines",
+              "type": "int|null",
+              "default": null
+            },
+            {
+              "name": "design",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "font_width",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null,
+              "agentHidden": true
+            },
+            {
+              "name": "minimum_scale_factor",
+              "type": "float|null",
+              "default": null
+            }
+          ],
+          "agentRules": [
+            "Use rich_text when one logical line needs multiple colors or weights without increasing node count."
+          ]
+        },
+        "spacer": {
+          "node": "spacer",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "length",
+              "type": "float|null",
+              "default": null
+            }
+          ]
+        },
+        "divider": {
+          "node": "divider",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            }
+          ]
+        },
+        "shape": {
+          "node": "shape",
+          "status": "public",
+          "advancedSemantic": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "kind",
+              "type": "rectangle|rounded_rectangle|circle|capsule",
+              "default": "rectangle"
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "corner_radius",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null
+            },
+            {
+              "name": "border_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "border_width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "shadow_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "shadow_radius",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "shadow_x",
+              "type": "float",
+              "default": 0
+            },
+            {
+              "name": "shadow_y",
+              "type": "float",
+              "default": 2
+            }
+          ]
+        },
+        "progress": {
+          "description": "Add a low-level progress bar. Compose labels, icons, and layout manually with text(), row(), column(), and grid().",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "float",
+              "required": true
+            },
+            {
+              "name": "total",
+              "type": "float",
+              "default": 1
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "track_color",
+              "type": "ColorLike|null",
+              "default": null
+            }
+          ],
+          "returns": "_WidgetNodeHandle",
+          "node": "progress",
+          "semanticBlock": true,
+          "notes": "Emits one V3 semantic progress node; title/value/bar layout is renderer-owned."
+        },
+        "line_chart": {
+          "node": "lineChart",
+          "status": "public",
+          "agentHidden": false,
+          "parameters": [
+            {
+              "name": "values",
+              "type": "NumberList",
+              "required": true
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "min_value",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "max_value",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "fill",
+              "type": "bool",
+              "default": true
+            },
+            {
+              "name": "show_points",
+              "type": "bool",
+              "default": true
+            },
+            {
+              "name": "line_width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "track_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null
+            },
+            {
+              "name": "baseline",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "threshold",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "labels",
+              "type": "list|dict|null",
+              "default": null
+            },
+            {
+              "name": "label_color",
+              "type": "ColorLike|null",
+              "default": null
+            }
+          ],
+          "agentRecommended": true
+        },
+        "bar_chart": {
+          "node": "barChart",
+          "status": "public",
+          "agentHidden": false,
+          "parameters": [
+            {
+              "name": "values",
+              "type": "NumberList",
+              "required": true
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "min_value",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "max_value",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "spacing",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "corner_radius",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "track_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null
+            },
+            {
+              "name": "baseline",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "threshold",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "labels",
+              "type": "list|dict|null",
+              "default": null
+            },
+            {
+              "name": "label_color",
+              "type": "ColorLike|null",
+              "default": null
+            }
+          ],
+          "agentRecommended": true
+        },
+        "ring_chart": {
+          "node": "ringChart",
+          "status": "public",
+          "agentHidden": false,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "float",
+              "required": true
+            },
+            {
+              "name": "total",
+              "type": "float",
+              "default": 1
+            },
+            {
+              "name": "label",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "track_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "line_width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null
+            }
+          ],
+          "agentRecommended": true
+        },
+        "date": {
+          "node": "timer",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "target",
+              "type": "datetime|str|null",
+              "default": null
+            },
+            {
+              "name": "style",
+              "type": "str",
+              "default": "date"
+            }
+          ]
+        },
+        "time": {
+          "node": "timer",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "target",
+              "type": "datetime|str|null",
+              "default": null
+            }
+          ]
+        },
+        "relative_time": {
+          "node": "timer",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "target",
+              "type": "datetime|str|null",
+              "default": null
+            }
+          ]
+        },
+        "timer_text": {
+          "node": "timer",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "target",
+              "type": "datetime|str|null",
+              "default": null
+            }
+          ]
+        },
+        "background_image": {
+          "node": "layout.backgroundImage",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "asset",
+              "type": "asset name|local path|http(s) URL",
+              "required": true
+            },
+            {
+              "name": "content_mode",
+              "type": "fit|fill",
+              "default": "fill"
+            },
+            {
+              "name": "dim",
+              "type": "bool|float|null",
+              "default": null
+            },
+            {
+              "name": "scrim",
+              "type": "bool|bottom|top|leading|trailing|full|null",
+              "default": null
+            },
+            {
+              "name": "scrim_opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "focal",
+              "type": "center|top|bottom|leading|trailing|topLeading|topTrailing|bottomLeading|bottomTrailing",
+              "default": "center"
+            },
+            {
+              "name": "overlay_color",
+              "type": "ColorLike",
+              "default": "#000000"
+            }
+          ]
+        },
+        "background": {
+          "node": "layout.background",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "WidgetBackground",
+              "required": true
+            }
+          ],
+          "returns": "Widget"
+        },
+        "image": {
+          "node": "image",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "name",
+              "type": "asset name|http(s) URL",
+              "required": true
+            },
+            {
+              "name": "width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "corner_radius",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "content_mode",
+              "type": "fit|fill|null",
+              "default": null
+            }
+          ]
+        },
+        "button": {
+          "node": "button",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "title",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "action",
+              "type": "str|WidgetIntentSpec|null",
+              "default": null
+            },
+            {
+              "name": "url",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "background",
+              "type": "WidgetBackground|null",
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "style",
+              "type": "plain|prominent|soft|null",
+              "keywordOnly": true,
+              "default": null
+            },
+            {
+              "name": "layout",
+              "type": "overlay|row|column|null",
+              "keywordOnly": true,
+              "default": null
+            }
+          ],
+          "notes": [
+            "title may be omitted when using button as a custom control container inside canvas/layer/grid."
+          ]
+        },
+        "link": {
+          "node": "text",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "title",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "url",
+              "type": "str",
+              "required": true
+            },
+            {
+              "name": "icon",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            }
+          ]
+        },
+        "toggle": {
+          "node": "toggle",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "title",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "is_on",
+              "type": "bool|str",
+              "default": false,
+              "agentHidden": true
+            },
+            {
+              "name": "state",
+              "type": "BoolStateRef|null",
+              "keywordOnly": true,
+              "default": null
+            },
+            {
+              "name": "value",
+              "type": "bool|str|null",
+              "keywordOnly": true,
+              "default": null,
+              "agentHidden": true
+            },
+            {
+              "name": "action",
+              "type": "str|WidgetIntentSpec|null",
+              "default": null,
+              "agentHidden": true
+            },
+            {
+              "name": "url",
+              "type": "str|null",
+              "default": null
+            },
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "background",
+              "type": "WidgetBackground|null",
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "style",
+              "type": "plain|prominent|soft|null",
+              "keywordOnly": true,
+              "default": null
+            },
+            {
+              "name": "layout",
+              "type": "overlay|row|column|null",
+              "keywordOnly": true,
+              "default": null
+            }
+          ],
+          "notes": [
+            "Final public form: w.toggle(title, state=done). The toggle action is inferred from the bool StateRef.",
+            "title may be omitted when custom children draw the toggle content."
+          ]
+        },
+        "grid": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "advancedSemantic": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "columns",
+              "type": "int",
+              "default": 2
+            },
+            {
+              "name": "spacing",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "rows",
+              "type": "int|null",
+              "default": null
+            },
+            {
+              "name": "equal",
+              "type": "bool",
+              "default": false
+            },
+            {
+              "name": "fill",
+              "type": "bool",
+              "default": false
+            }
+          ]
+        },
+        "validate": {
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "family",
+              "type": "Family|null",
+              "default": null
+            }
+          ],
+          "returns": "dict"
+        },
+        "render": {
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "url",
+              "type": "str|null",
+              "default": null
+            }
+          ],
+          "returns": "None"
+        },
+        "canvas": {
+          "node": "canvas",
+          "status": "public",
+          "advancedSemantic": true,
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "coordinate_space",
+              "type": "relative|points",
+              "default": "relative"
+            },
+            {
+              "name": "align",
+              "type": "str",
+              "default": "center"
+            },
+            {
+              "name": "background",
+              "type": "WidgetBackground|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "corner_radius",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "border_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "border_width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null,
+              "agentHidden": true
+            },
+            {
+              "name": "fill",
+              "type": "bool",
+              "default": false
+            }
+          ],
+          "notes": [
+            "Use for poster-like exact placement or custom vector decoration. Prefer normal layout primitives unless exact drawing is needed."
+          ]
+        },
+        "path": {
+          "node": "path",
+          "status": "public",
+          "advancedSemantic": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "points",
+              "type": "list[PathPoint]",
+              "required": true
+            },
+            {
+              "name": "stroke",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "fill",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "line_width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "closed",
+              "type": "bool",
+              "default": false
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "coordinate_space",
+              "type": "relative|points",
+              "default": "relative"
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null,
+              "agentHidden": true
+            }
+          ],
+          "notes": [
+            "Relative points use 0..1 coordinates inside the path drawing area or canvas."
+          ]
+        },
+        "timeline": {
+          "description": "Set this widget's timeline refresh policy.",
+          "parameters": [
+            {
+              "name": "entries"
+            },
+            {
+              "name": "update",
+              "default": "after"
+            },
+            {
+              "name": "after"
+            },
+            {
+              "name": "interval"
+            }
+          ]
+        },
+        "context": {
+          "node": "-",
+          "status": "public",
+          "agentRecommended": false,
+          "parameters": []
+        },
+        "container_background": {
+          "node": "appearance",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "WidgetBackground|null",
+              "default": null
+            },
+            {
+              "name": "removable",
+              "type": "bool|null",
+              "default": null
+            }
+          ]
+        },
+        "content_margins": {
+          "node": "appearance",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "default": true
+            }
+          ]
+        },
+        "transparent_background": {
+          "node": "appearance",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "default": true
+            }
+          ]
+        },
+        "when": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "*families",
+              "type": "str"
+            },
+            {
+              "name": "layout",
+              "type": "layer|row|column",
+              "default": "layer"
+            }
+          ]
+        },
+        "unless": {
+          "node": "layout",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "*families",
+              "type": "str"
+            },
+            {
+              "name": "layout",
+              "type": "layer|row|column",
+              "default": "layer"
+            }
+          ]
+        },
+        "rect": {
+          "node": "shape",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "corner_radius",
+              "type": "float|null",
+              "default": null
+            }
+          ]
+        },
+        "circle": {
+          "node": "shape",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "opacity",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "padding",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "frame",
+              "type": "Frame|null",
+              "default": null,
+              "agentHidden": true
+            },
+            {
+              "name": "border_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "border_width",
+              "type": "float|null",
+              "default": null
+            }
+          ]
+        },
+        "dynamic_date": {
+          "node": "timer",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "date",
+              "type": "datetime|str|float|int"
+            },
+            {
+              "name": "style",
+              "type": "timer|date|time|relative",
+              "default": "relative"
+            }
+          ]
+        },
+        "flip": {
+          "node": "vflip",
+          "status": "public",
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "str|int|float|state"
+            },
+            {
+              "name": "previous",
+              "type": "str|int|float|null",
+              "default": null
+            },
+            {
+              "name": "width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "size",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "duration",
+              "type": "float",
+              "default": 0.55
+            },
+            {
+              "name": "direction",
+              "type": "up|down|left|right",
+              "default": "up"
+            },
+            {
+              "name": "perspective",
+              "type": "float",
+              "default": 0.62
+            },
+            {
+              "name": "shadow_opacity",
+              "type": "float",
+              "default": 0.18
+            }
+          ]
+        },
+        "table": {
+          "node": "table",
+          "status": "public",
+          "container": true,
+          "agentRecommended": true,
+          "parameters": [
+            {
+              "name": "rows",
+              "type": "int",
+              "required": true
+            },
+            {
+              "name": "columns",
+              "type": "int",
+              "required": true
+            },
+            {
+              "name": "line_color",
+              "type": "ColorLike|null",
+              "default": null
+            },
+            {
+              "name": "line_width",
+              "type": "float|hairline",
+              "default": "hairline"
+            },
+            {
+              "name": "line_cap",
+              "type": "butt|round|square",
+              "default": "butt"
+            },
+            {
+              "name": "line_join",
+              "type": "miter|round|bevel",
+              "default": "miter"
+            },
+            {
+              "name": "width",
+              "type": "float|null",
+              "default": null
+            },
+            {
+              "name": "height",
+              "type": "float|null",
+              "default": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "modifiers": {
+    "shadow": [
+      "color",
+      "radius",
+      "x",
+      "y"
+    ],
+    "background": [
+      "value"
+    ],
+    "overlay": [
+      "color",
+      "opacity"
+    ],
+    "clip": [
+      "kind",
+      "corner_radius"
+    ],
+    "clip_shape": [
+      "kind",
+      "corner_radius"
+    ],
+    "mask": [
+      "kind",
+      "corner_radius"
+    ],
+    "reverse_mask": [
+      "kind",
+      "corner_radius"
+    ],
+    "link": [
+      "url"
+    ],
+    "accessibility": [
+      "label",
+      "value",
+      "hint",
+      "hidden"
+    ],
+    "capsule": [
+      "tone",
+      "padding"
+    ],
+    "soft_background": [
+      "tone",
+      "corner_radius",
+      "padding"
+    ],
+    "slot": [
+      "value"
+    ],
+    "frame": [
+      "width",
+      "height",
+      "minWidth",
+      "maxWidth",
+      "minHeight",
+      "maxHeight",
+      "alignment"
+    ],
+    "font": [
+      "value",
+      "size",
+      "weight",
+      "**sizes"
+    ],
+    "font_size": [
+      "size"
+    ],
+    "font_style": [
+      "style"
+    ],
+    "font_weight": [
+      "weight"
+    ],
+    "font_width": [
+      "width"
+    ],
+    "monospaced": [
+      "enabled"
+    ],
+    "monospaced_digit": [
+      "enabled"
+    ],
+    "compressed": [
+      "enabled"
+    ],
+    "color": [
+      "value"
+    ],
+    "tone": [
+      "value"
+    ],
+    "height": [
+      "value",
+      "small",
+      "medium",
+      "large",
+      "rectangular",
+      "circular",
+      "inline"
+    ],
+    "width": [
+      "value",
+      "small",
+      "medium",
+      "large",
+      "rectangular",
+      "circular",
+      "inline"
+    ],
+    "padding": [
+      "value",
+      "horizontal",
+      "vertical",
+      "top",
+      "leading",
+      "bottom",
+      "trailing"
+    ],
+    "align": [
+      "value"
+    ],
+    "corner_radius": [
+      "value"
+    ],
+    "opacity": [
+      "value"
+    ],
+    "guide_lines": [
+      "count",
+      "color"
+    ],
+    "grid": [
+      "count",
+      "color"
+    ],
+    "points": [
+      "enabled"
+    ],
+    "fill": [
+      "enabled"
+    ],
+    "line_width": [
+      "value"
+    ],
+    "track_color": [
+      "value"
+    ],
+    "bar_spacing": [
+      "value"
+    ],
+    "segment_colors": [
+      "colors"
+    ],
+    "line_limit": [
+      "value"
+    ],
+    "min_scale": [
+      "value"
+    ],
+    "offset": [
+      "x",
+      "y"
+    ],
+    "layout_priority": [
+      "value"
+    ],
+    "fixed_size": [
+      "horizontal",
+      "vertical"
+    ],
+    "hide": [
+      "*families"
+    ],
+    "overlay_view": [
+      "align"
+    ],
+    "mask_view": [
+      "align"
+    ],
+    "place": [
+      "x",
+      "y",
+      "unit"
+    ],
+    "position": [
+      "x",
+      "y",
+      "unit"
+    ],
+    "pixel_perfect_center": [
+      "enabled"
+    ],
+    "stroke": [
+      "color",
+      "width",
+      "dash",
+      "cap",
+      "join",
+      "miter_limit"
+    ],
+    "animation": [
+      "value",
+      "duration",
+      "value_by"
+    ],
+    "content_transition": [
+      "value"
+    ],
+    "transition": [
+      "value",
+      "edge"
+    ],
+    "id": [
+      "value"
+    ],
+    "button_style": [
+      "value"
+    ],
+    "toggle_style": [
+      "value"
+    ],
+    "pressed": [
+      "**style"
+    ],
+    "normal": [
+      "**style"
+    ],
+    "intent": [
+      "action"
+    ],
+    "rendering": [
+      "mode",
+      "colors"
+    ],
+    "palette": [
+      "colors"
+    ],
+    "variant": [
+      "value"
+    ],
+    "accentable": [
+      "enabled"
+    ],
+    "privacy_sensitive": [
+      "enabled"
+    ],
+    "redacted": [
+      "reason"
+    ],
+    "baseline": [
+      "value",
+      "color"
+    ],
+    "threshold": [
+      "value",
+      "color"
+    ],
+    "labels": [
+      "start",
+      "end",
+      "color"
+    ],
+    "importance": [
+      "value"
+    ],
+    "preserve": [
+      "enabled"
+    ],
+    "overflow": [
+      "action",
+      "importance",
+      "preserve"
+    ],
+    "plain": [],
+    "control_style": [
+      "value"
+    ],
+    "control_layout": [
+      "value"
+    ],
+    "rotation": [
+      "degrees"
+    ],
+    "rotate": [
+      "degrees"
+    ],
+    "scale": [
+      "value"
+    ]
+  },
+  "familyBudgets": {
+    "small": {
+      "maxNodes": 20,
+      "maxTextNodes": 6,
+      "maxDepth": 4,
+      "maxTextSize": 34,
+      "maxTextLength": 28,
+      "maxOffset": 18,
+      "maxGridColumns": 2,
+      "contentWidth": 158,
+      "contentHeight": 158,
+      "maxHStackChildren": 4,
+      "avoidNodes": []
+    },
+    "medium": {
+      "maxNodes": 28,
+      "maxTextNodes": 10,
+      "maxDepth": 5,
+      "maxTextSize": 38,
+      "maxTextLength": 42,
+      "maxOffset": 26,
+      "maxGridColumns": 4,
+      "contentWidth": 338,
+      "contentHeight": 158,
+      "maxHStackChildren": 6,
+      "avoidNodes": []
+    },
+    "large": {
+      "maxNodes": 40,
+      "maxTextNodes": 16,
+      "maxDepth": 6,
+      "maxTextSize": 42,
+      "maxTextLength": 56,
+      "maxOffset": 32,
+      "maxGridColumns": 4,
+      "contentWidth": 338,
+      "contentHeight": 354,
+      "maxHStackChildren": 7,
+      "avoidNodes": []
+    },
+    "circular": {
+      "maxNodes": 8,
+      "maxTextNodes": 2,
+      "maxDepth": 3,
+      "maxTextSize": 16,
+      "maxTextLength": 10,
+      "maxOffset": 6,
+      "maxGridColumns": 1,
+      "contentWidth": 64,
+      "contentHeight": 64,
+      "maxHStackChildren": 2,
+      "avoidNodes": [
+        "surface",
+        "image",
+        "divider",
+        "sparkline",
+        "lineChart",
+        "barChart"
+      ]
+    },
+    "rectangular": {
+      "maxNodes": 14,
+      "maxTextNodes": 4,
+      "maxDepth": 4,
+      "maxTextSize": 18,
+      "maxTextLength": 18,
+      "maxOffset": 8,
+      "maxGridColumns": 2,
+      "contentWidth": 160,
+      "contentHeight": 56,
+      "maxHStackChildren": 4,
+      "avoidNodes": [
+        "surface",
+        "image",
+        "barChart"
+      ]
+    },
+    "inline": {
+      "maxNodes": 4,
+      "maxTextNodes": 2,
+      "maxDepth": 2,
+      "maxTextSize": 14,
+      "maxTextLength": 16,
+      "maxOffset": 4,
+      "maxGridColumns": 1,
+      "contentWidth": 220,
+      "contentHeight": 22,
+      "maxHStackChildren": 2,
+      "avoidNodes": [
+        "surface",
+        "image",
+        "divider",
+        "progress",
+        "gauge",
+        "ringChart",
+        "sparkline",
+        "lineChart",
+        "barChart",
+        "column",
+        "layer",
+        "grid"
+      ]
+    }
+  },
+  "agentPolicy": {
+    "defaultStyle": "semantic_system",
+    "recommendedConstructor": "Widget(style='system')",
+    "recommendedMethods": [
+      "title",
+      "caption",
+      "value",
+      "change",
+      "line",
+      "bar",
+      "ring",
+      "progress",
+      "badge",
+      "symbol",
+      "image",
+      "list",
+      "section",
+      "row",
+      "column",
+      "spacer",
+      "divider",
+      "date",
+      "time",
+      "relative_time",
+      "timer_text",
+      "button",
+      "toggle",
+      "link",
+      "validate",
+      "render"
+    ],
+    "notForAgentGeneration": [
+      "preview",
+      "schema",
+      "reload_user_widgets",
+      "reload_test_widgets",
+      "headline",
+      "subheadline",
+      "label",
+      "detail",
+      "footnote",
+      "note",
+      "number",
+      "currency",
+      "percent",
+      "sf_symbol",
+      "status",
+      "tag",
+      "pill",
+      "area",
+      "spark",
+      "bars",
+      "donut",
+      "radial",
+      "meter",
+      "gauge",
+      "sparkline",
+      "timer",
+      "icon",
+      "photo",
+      "avatar",
+      "thumbnail",
+      "rectangle",
+      "capsule",
+      "emoji",
+      "top",
+      "top_leading",
+      "top_trailing",
+      "leading",
+      "center",
+      "trailing",
+      "bottom",
+      "bottom_leading",
+      "bottom_trailing",
+      "soft_background",
+      "slot",
+      "offset",
+      "fixed_size"
+    ],
+    "defaultFamilies": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "accessoryFamilies": [
+      "circular",
+      "rectangular",
+      "inline"
+    ],
+    "familyRule": "Agent-generated Home Screen widgets use semantic family adaptation and validate small, medium, and large by default. Limit validation to one family only when the user intentionally restricts support; add accessory families when Lock Screen or StandBy output is requested.",
+    "singleFamilyRule": "If the user explicitly requests one Home Screen family, generate and validate that family only while keeping content within that family's content_width/content_height budget.",
+    "manualLayoutRule": "Use semantic primitives first: title(), caption(), value(), change(), metric-like documented roles, badge(), symbol(), line(), bar(), ring(), progress(), and list(). Use row()/column()/section() only for a real custom arrangement. Use Canvas, paths, tables, layers, low-level shapes, and absolute placement only when the user explicitly requests precise custom composition.",
+    "containerUsageRule": "APIs returning _ContainerContext such as row(), column(), grid(), layer(), section(), surface(), region(), when(), unless(), and list() are Python context managers. Add children inside `with w.row(...):`; never pass child nodes as positional arguments.",
+    "defaultPaddingRule": "Root widget padding and semantic spacing are automatic. Agents must not add padding() by default; use it only for an explicit user-requested inset or a specific local adjustment.",
+    "densityRule": "Preserve one primary focus in small, add useful supporting information in medium, and use large for genuinely richer detail. Remove decoration and secondary facts before shrinking primary content.",
+    "sizeBudgetRule": "Let the semantic renderer adapt ordinary content across Home Screen families. Read w.context or widget.context and its content_width/content_height budget; use family_value(), when(), unless(), explicit frames, offsets, or Canvas calculations only after preview evidence proves a custom family-specific adjustment is required.",
+    "appearanceRule": "Prefer Widget(style='system'), semantic tone/color roles, the native container background, and renderer-owned light/dark/tinted adaptation. Do not add fixed hex colors or a custom root background unless the user explicitly requests a brand treatment and previews prove contrast.",
+    "validationRule": "Use python(action='widget_preview', families='small,medium,large') for Home Screen output, then validate real production-equivalent previews in light and dark appearance and tinted/accented rendering when supported. IR existence or a nonblank image alone is not visual proof.",
+    "valueRule": "Use value() for the primary value. Use semantic caption/change/list roles for supporting content; do not repeat value() merely to make every row visually prominent.",
+    "advancedModifiers": [
+      "plain",
+      "control_style",
+      "control_layout",
+      "rotation",
+      "scale",
+      "place"
+    ]
+  },
+  "agentDefaults": {
+    "prefer": [
+      "Widget(style='system')",
+      "title",
+      "caption",
+      "value",
+      "change",
+      "line",
+      "bar",
+      "ring",
+      "progress",
+      "badge",
+      "symbol",
+      "image",
+      "list",
+      "row",
+      "column",
+      "section",
+      "history",
+      "cache_json",
+      "link",
+      "toggle"
+    ],
+    "avoid": [
+      "undocumented parameters",
+      "default padding()",
+      "fixed root light/dark color pairs unless explicitly requested",
+      "low-level primitives when a semantic primitive expresses the same information",
+      "manual absolute coordinates outside Canvas",
+      "looping value() for list items",
+      "capsule or soft backgrounds unless requested",
+      "AppUI components",
+      "large base64 payloads",
+      "names absent from the Widget V3 public schema"
+    ],
+    "advancedModifiers": [
+      "padding",
+      "background",
+      "overlay",
+      "clip",
+      "mask",
+      "link",
+      "accessibility",
+      "overlay_view",
+      "mask_view",
+      "place"
+    ],
+    "requiredValidation": "python(action='widget_preview', path=..., families='small,medium,large') for edited Home Screen widget files by default. Restrict the family list only when the user explicitly requests fewer surfaces; add accessory or all for Lock Screen and StandBy work. Widget diagnostics are blocking. Widget suggestions are non-blocking unless the result is visibly crowded or clipped."
+  }
+}
